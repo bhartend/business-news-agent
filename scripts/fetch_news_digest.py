@@ -7,6 +7,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
 import feedparser
@@ -43,6 +44,33 @@ IST = ZoneInfo("Asia/Kolkata")
 TODAY_IST = datetime.datetime.now(IST).date()
 
 
+def normalize_keys(item: dict) -> dict:
+    """Lowercase all keys in a dict so LLM casing drift (e.g. Noise_vs_signal) doesn't drop fields."""
+    if not isinstance(item, dict):
+        return {}
+    return {str(k).strip().lower(): v for k, v in item.items()}
+
+
+def normalize_url(url: str) -> str:
+    """Normalize a URL for deduplication while preserving meaningful query params (e.g. YouTube ?v=)."""
+    cleaned = url.strip()
+    if not cleaned:
+        return ""
+    parsed = urlsplit(cleaned)
+    filtered_query = [
+        (k, v)
+        for k, v in parse_qsl(parsed.query, keep_blank_values=True)
+        if not k.lower().startswith("utm_")
+    ]
+    return urlunsplit((
+        parsed.scheme.lower(),
+        parsed.netloc.lower(),
+        parsed.path.rstrip("/") or "/",
+        urlencode(filtered_query),
+        "",
+    ))
+
+
 def get_uploads_playlist_id(youtube, handle: str) -> str | None:
     resp = youtube.channels().list(part="contentDetails", forHandle=handle).execute()
     items = resp.get("items", [])
@@ -71,7 +99,7 @@ def get_video_transcript(video_id: str) -> str:
             return ""
 
 
-def get_todays_videos(youtube, handle: str) -> list[dict]:
+def get_todays_videos(youtube, handle: str, seen_urls: set[str] | None = None) -> list[dict]:
     playlist_id = get_uploads_playlist_id(youtube, handle)
     if not playlist_id:
         print(f"Skipping {handle}: channel not found.")
@@ -80,6 +108,9 @@ def get_todays_videos(youtube, handle: str) -> list[dict]:
     resp = youtube.playlistItems().list(
         part="snippet", playlistId=playlist_id, maxResults=50
     ).execute()
+
+    if seen_urls is None:
+        seen_urls = set()
 
     videos = []
     for item in resp.get("items", []):
@@ -91,6 +122,13 @@ def get_todays_videos(youtube, handle: str) -> list[dict]:
             continue
 
         video_id = snippet["resourceId"]["videoId"]
+        video_url = f"https://www.youtube.com/watch?v={video_id}"
+        norm_url = normalize_url(video_url)
+        if norm_url and norm_url in seen_urls:
+            continue
+        if norm_url:
+            seen_urls.add(norm_url)
+
         title = snippet.get("title", "").strip()
         description = snippet.get("description", "").strip()
         transcript_text = get_video_transcript(video_id)
@@ -100,7 +138,7 @@ def get_todays_videos(youtube, handle: str) -> list[dict]:
             "title": title,
             "description": description[:1000],
             "transcript": transcript_text,
-            "url": f"https://www.youtube.com/watch?v={video_id}",
+            "url": video_url,
             "published_ist": published_utc.astimezone(IST).strftime("%I:%M %p IST"),
         })
         if len(videos) >= MAX_VIDEOS_PER_CHANNEL:
@@ -111,33 +149,46 @@ def get_todays_videos(youtube, handle: str) -> list[dict]:
 def fetch_todays_rss_articles() -> list[dict]:
     """Pull same-day headlines and clean text snippets from Indian financial RSS feeds."""
     articles = []
+    seen_urls: set[str] = set()
     for source_name, feed_url in RSS_FEEDS.items():
         try:
             parsed = feedparser.parse(feed_url)
             count = 0
             for entry in parsed.entries:
                 pub_raw = entry.get("published") or entry.get("updated") or ""
-                if pub_raw:
-                    try:
-                        pub_dt = parsedate_to_datetime(pub_raw).astimezone(IST)
-                        if pub_dt.date() != TODAY_IST:
-                            continue
-                    except Exception:
-                        pass
+                if not pub_raw:
+                    continue
+                try:
+                    pub_dt = parsedate_to_datetime(pub_raw)
+                    if pub_dt.tzinfo is None:
+                        pub_dt = pub_dt.replace(tzinfo=datetime.timezone.utc)
+                    if pub_dt.astimezone(IST).date() != TODAY_IST:
+                        continue
+                except Exception:
+                    print(f"Skipping RSS item from {source_name}: unparseable date {pub_raw!r}")
+                    continue
 
                 title = entry.get("title", "").strip()
+                if not title:
+                    continue
+
+                link = entry.get("link", "").strip()
+                norm_url = normalize_url(link)
+                if norm_url and norm_url in seen_urls:
+                    continue
+                if norm_url:
+                    seen_urls.add(norm_url)
+
                 raw_summary = entry.get("summary", "") or entry.get("description", "")
                 clean_summary = BeautifulSoup(raw_summary, "html.parser").get_text(" ", strip=True)
-                link = entry.get("link", "").strip()
 
-                if title:
-                    articles.append({
-                        "source": source_name,
-                        "title": title,
-                        "summary": clean_summary[:500],
-                        "url": link,
-                    })
-                    count += 1
+                articles.append({
+                    "source": source_name,
+                    "title": title,
+                    "summary": clean_summary[:500],
+                    "url": link,
+                })
+                count += 1
                 if count >= MAX_RSS_ITEMS_PER_FEED:
                     break
         except Exception as exc:
@@ -270,9 +321,9 @@ def summarize_per_source(
     for handle, vids in videos_by_channel.items():
         if not vids:
             continue
-        res = extract_from_channel(client, handle, vids)
-        mentions = res.get("panelist_stock_mentions", [])
-        catalysts = res.get("macro_and_corporate_catalysts", [])
+        res = normalize_keys(extract_from_channel(client, handle, vids))
+        mentions = [normalize_keys(m) for m in res.get("panelist_stock_mentions", []) if isinstance(m, dict)]
+        catalysts = [normalize_keys(c) for c in res.get("macro_and_corporate_catalysts", []) if isinstance(c, dict)]
         print(f"  -> {handle}: extracted {len(mentions)} stock mention(s), {len(catalysts)} catalyst(s).")
 
         for m in mentions:
@@ -289,10 +340,10 @@ def summarize_per_source(
 
     # 2. Process RSS feeds in their own call
     if rss_articles:
-        res = extract_from_rss(client, rss_articles)
-        mood_summary = res.get("market_mood_summary", "").strip()
-        mentions = res.get("panelist_stock_mentions", [])
-        catalysts = res.get("macro_and_corporate_catalysts", [])
+        res = normalize_keys(extract_from_rss(client, rss_articles))
+        mood_summary = str(res.get("market_mood_summary", "")).strip()
+        mentions = [normalize_keys(m) for m in res.get("panelist_stock_mentions", []) if isinstance(m, dict)]
+        catalysts = [normalize_keys(c) for c in res.get("macro_and_corporate_catalysts", []) if isinstance(c, dict)]
         print(f"  -> RSS Feeds: extracted {len(mentions)} stock mention(s), {len(catalysts)} catalyst(s).")
 
         for m in mentions:
@@ -323,15 +374,16 @@ def send_email_digest(digest: dict) -> None:
         print("Email secrets not configured; skipping email delivery.")
         return
 
+    digest = normalize_keys(digest)
     catalysts_html = "".join(
-        f"<li><b>{c['headline']}</b> ({c['impact']}): {c['details']}</li>"
-        for c in digest.get("macro_and_corporate_catalysts", [])
+        f"<li><b>{c.get('headline', '')}</b> ({c.get('impact', '')}): {c.get('details', '')}</li>"
+        for c in (normalize_keys(item) for item in digest.get("macro_and_corporate_catalysts", []))
     )
     stocks_html = "".join(
-        f"<tr><td><b>{s['ticker_or_company']}</b></td><td>{s['channel']}</td>"
-        f"<td>{s['stance']}</td><td>{s['target_or_levels']}</td>"
-        f"<td>{s['rationale']}</td><td>{s['noise_vs_signal']}</td></tr>"
-        for s in digest.get("panelist_stock_mentions", [])
+        f"<tr><td><b>{s.get('ticker_or_company', '')}</b></td><td>{s.get('channel', '')}</td>"
+        f"<td>{s.get('stance', '')}</td><td>{s.get('target_or_levels', 'N/A')}</td>"
+        f"<td>{s.get('rationale', '')}</td><td>{s.get('noise_vs_signal', '')}</td></tr>"
+        for s in (normalize_keys(item) for item in digest.get("panelist_stock_mentions", []))
     )
 
     html = f"""
@@ -372,9 +424,10 @@ def main() -> None:
     gemini_client = genai.Client(api_key=gemini_key)
 
     videos_by_channel: dict[str, list[dict]] = {}
+    seen_video_urls: set[str] = set()
     total_videos = 0
     for handle in CHANNEL_HANDLES:
-        vids = get_todays_videos(youtube, handle)
+        vids = get_todays_videos(youtube, handle, seen_urls=seen_video_urls)
         print(f"{handle}: {len(vids)} video(s) found today.")
         videos_by_channel[handle] = vids
         total_videos += len(vids)

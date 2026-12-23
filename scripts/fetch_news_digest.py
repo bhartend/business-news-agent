@@ -21,7 +21,8 @@ CHANNEL_HANDLES = [
     "@BizTak",
 ]
 
-MAX_VIDEOS_PER_CHANNEL = 3  # Keeps total daily video duration well under the 8-hour free limit
+MAX_VIDEOS_PER_CHANNEL = 1  # Keeps total across 6 channels under the 10-video-per-request limit
+MAX_TOTAL_VIDEOS = 10
 IST = ZoneInfo("Asia/Kolkata")
 TODAY_IST = datetime.datetime.now(IST).date()
 
@@ -182,6 +183,7 @@ def main() -> None:
         print(f"No segments found for {TODAY_IST.isoformat()}.")
         return
 
+    all_videos = all_videos[:MAX_TOTAL_VIDEOS]
     print(f"Found {len(all_videos)} videos. Sending to Gemini...")
     digest = summarize_videos_with_gemini(gemini_client, all_videos)
 

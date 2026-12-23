@@ -8,15 +8,16 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from google import genai
+from google.genai import types
 from googleapiclient.discovery import build
 
-# Add your target Indian business news channel handles here
+# Target Indian business news channel handles
 CHANNEL_HANDLES = [
     "@ZeeBusiness",
     "@CNBCAwaaz",
-    "@CNBCTV18",
+    "@cnbctv18digital",
     "@ETNow",
-    "@NDTVProfit",
+    "@NDTVProfitIndia",
     "@BizTak",
 ]
 
@@ -65,7 +66,6 @@ def get_todays_videos(youtube, handle: str) -> list[dict]:
 
 
 def summarize_videos_with_gemini(client: genai.Client, videos: list[dict]) -> dict:
-    # Build multimodal prompt containing text instructions + YouTube URLs
     video_list_text = "\n".join(
         f"- [{v['channel']}] {v['title']} ({v['published_ist']}): {v['url']}"
         for v in videos
@@ -101,17 +101,18 @@ Return STRICT, valid JSON matching this schema (no markdown fences):
 }}
 """
 
-    content_parts = [{"type": "text", "text": prompt}]
+    content_parts = [prompt]
     for v in videos:
-        content_parts.append({"type": "video", "uri": v["url"]})
+        content_parts.append(
+            types.Part.from_uri(file_uri=v["url"], mime_type="video/*")
+        )
 
-    # Using Interactions API with gemini-3.8-flash (or swap to gemini-3.5-flash-lite if hitting quota)
-    interaction = client.interactions.create(
-        model="gemini-3.8-flash",
-        input=content_parts,
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=content_parts,
     )
 
-    raw_text = interaction.output_text.strip()
+    raw_text = response.text.strip()
     if raw_text.startswith("```"):
         raw_text = raw_text.strip("`").removeprefix("json").strip()
     return json.loads(raw_text)

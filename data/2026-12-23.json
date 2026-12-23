@@ -1,26 +1,26 @@
 {
   "date": "2026-12-23",
-  "market_mood_summary": "Indian equity markets staged a sharp recovery from intra-day lows, with the Sensex rebounding over 500 points and the Nifty reclaiming the 25,400 mark. Despite earlier concerns over missing out on a 'Santa Rally', strong buying interest in sectors like PSU Banks, Realty, EMS, and Electric Vehicles helped steady the indices.",
+  "market_mood_summary": "Indian equity markets staged a sharp recovery from intra-day lows, with the Sensex rebounding over 500 points and Nifty climbing back above 25,400. Despite earlier pressures like weak Santa Rally expectations and FII selling, sentiment was supported by positive regulatory moves such as SEBI's SME IPO and FPI disclosure relaxations, alongside a strong rally in PSU banks, realty, and pharma stocks.",
   "macro_and_corporate_catalysts": [
     {
-      "headline": "Government Import Duty Announcements & Anti-Dumping Measures",
+      "headline": "SEBI Board Meeting Approves Major SME IPO and FPI Rule Changes",
       "impact": "Bullish",
-      "details": "New import-related steps, including anti-dumping duties on Chinese refrigerant and decorative paper imports alongside the extension of the electronics import framework for 2027, provided strong domestic manufacturing tailwinds."
+      "details": "SME IPO application amount reduced to ₹1 Lakh, relief given on promoter lock-in and OFS rules, and additional disclosure norms for FPIs removed."
     },
     {
-      "headline": "Surge in Electric Bus Adoption and Order Books",
+      "headline": "Government Anti-Dumping Duties and Import Framework Extension",
       "impact": "Bullish",
-      "details": "E-bus sales reached 10.01% of total new bus sales (5,291 units registered in 8 months between April-November), driven by government scheme-led pushes benefiting players like Olectra Greentech and JBM Auto."
+      "details": "Import-related announcements include anti-dumping duties on Chinese refrigerant and decorative paper imports, and an extension of the electronics import framework for 2027, benefiting stocks like SRF, Navin Fluorine, Hindalco, and Dixon Technologies."
     },
     {
-      "headline": "Motilal Oswal Bullish Report on EMS Sector",
+      "headline": "E-Bus Adoption and Sales Surge in FY27",
       "impact": "Bullish",
-      "details": "Brokerage maintained 'Buy' ratings on 6 EMS stocks including Kaynes Technology, citing growth potential of up to 35%, alongside Dixon Technologies, Syrma SGS, and Amber Enterprises."
+      "details": "Electric bus sales share reached 10.01% between April and November, with 5,291 e-buses registered in 8 months, driving heavy momentum in players like JBM Auto and Olectra Greentech."
     },
     {
-      "headline": "Nifty Pharma 2026 Outperformance & 2027 Outlook",
+      "headline": "Parliamentary Debate on Supplementary Demands",
       "impact": "Neutral",
-      "details": "Nifty Pharma surged nearly 40% in 2026 driven by key corporate moves like Sun Pharma's $11.75 billion Organon acquisition and US tariff updates, with analysts expecting normalisation rather than single-theme dominance in 2027."
+      "details": "The Centre's ₹1.57 lakh crore extra supplementary spending faced scrutiny in Parliament regarding fiscal discipline, fertilizer subsidies, and MGNREGA allocations."
     }
   ],
   "panelist_stock_mentions": [
@@ -28,64 +28,40 @@
       "ticker_or_company": "BHEL",
       "channel": "@ETNow",
       "stance": "Buy",
-      "target_or_levels": "Target: ₹480-500, Stop Loss: ₹430",
-      "rationale": "Technical breakout positioning with anticipated upside momentum.",
+      "target_or_levels": "Target: ₹480–500 | Stop-Loss: ₹430",
+      "rationale": "Analyst recommendation based on technical chart outlook and recovery potential.",
       "noise_vs_signal": "Low Signal (intraday trading call)"
     },
     {
-      "ticker_or_company": "Glenmark",
+      "ticker_or_company": "Glenmark Pharmaceuticals",
       "channel": "@ETNow",
       "stance": "Buy",
-      "target_or_levels": "Target: ₹3,500-3,600, Stop Loss: ₹3,200",
-      "rationale": "Strong sectoral pharma momentum and chart structure.",
+      "target_or_levels": "Target: ₹3,500–3,600 | Stop-Loss: ₹3,200",
+      "rationale": "Strong sectoral momentum in pharma alongside broader market appreciation.",
       "noise_vs_signal": "Low Signal (intraday trading call)"
     },
     {
       "ticker_or_company": "Kaynes Technology",
       "channel": "@CNBCAwaaz",
       "stance": "Buy",
-      "target_or_levels": "Up to 35% potential upside",
-      "rationale": "Motilal Oswal bullish report highlighting strong growth triggers in the EMS sector.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Olectra Greentech",
-      "channel": "@CNBCAwaaz",
-      "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Robust order book of over 8,000 electric buses and accelerating EV adoption rates.",
+      "rationale": "Motilal Oswal bullish report on EMS sector with up to 35% upside potential for Kaynes.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "JBM Auto",
-      "channel": "@CNBCAwaaz",
+      "channel": "@CNBC-TV18",
       "stance": "Buy",
-      "target_or_levels": "N/A",
-      "rationale": "Surging e-bus market share touching upper circuits on heavy industry policy tailwinds.",
+      "target_or_levels": "Upper Circuit Hit (20%)",
+      "rationale": "Benefiting directly from accelerated e-bus adoption and government e-drive schemes.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "SRF",
-      "channel": "@NDTVProfitIndia",
+      "ticker_or_company": "Bluestone Jewellery",
+      "channel": "@ETNow",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Beneficiary of anti-dumping duties on Chinese refrigerant imports.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Navin Fluorine",
-      "channel": "@NDTVProfitIndia",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Poised to benefit from newly announced chemical import duties.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Hindalco",
-      "channel": "@NDTVProfitIndia",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Metal sector adjustments following revised import frameworks.",
+      "rationale": "Targeting ₹12,000 crore revenue by FY30 with 49% CAGR growth through store expansion and gold hedging.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     }
   ]

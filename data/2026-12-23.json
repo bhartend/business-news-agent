@@ -1,82 +1,533 @@
 {
   "date": "2026-12-23",
-  "market_mood_summary": "Indian equity markets showed resilience with Nifty holding above 25,500 following a sharp recovery, driven by bargain buying in bonds and selective sector outperformance. Broader markets remained mixed amid year-end thin liquidity, persistent FII outflows across key sectors, and global macro headwinds like fluctuating crude prices and US inflation anticipation.",
+  "market_mood_summary": "Indian equity markets exhibited a firm recovery with the Nifty holding above 25,500 and bulls eyeing the 26,000 mark amid easing crude oil prices and bargain buying in government bonds. However, caution persists due to high liquidity deficits, a sliding rupee testing historical lows near 92.95 per dollar, and persistent foreign institutional outflows across key sectors through 2026.",
   "macro_and_corporate_catalysts": [
     {
-      "headline": "TCS Q3 Results & Interim Dividend Schedule",
+      "headline": "Stock Market Closing Update",
       "impact": "Bullish",
-      "details": "TCS announced it will meet on January 12, 2027, to review Q3FY27 results and consider a third interim dividend, with January 16 set as the record date."
+      "details": "Nifty closed 61 points higher at 25,526; Sensex closed 134 points higher at 82,965; Nifty Bank closed 251 points higher at 62,990."
     },
     {
-      "headline": "Vedanta Share Buyback Plan",
-      "impact": "Bullish",
-      "details": "Vedanta announced a share buyback of up to ₹3,400 crore, purchasing up to 8 crore shares at ₹425 per share."
-    },
-    {
-      "headline": "Indian Oil Corporation (IOC) Interim Dividend",
-      "impact": "Bullish",
-      "details": "IOC declared an interim dividend of ₹3 per share for FY27, with December 30, 2026, set as the record date."
-    },
-    {
-      "headline": "Shukra Medtech Bonus Issue & Dividend",
-      "impact": "Bullish",
-      "details": "Board recommended a 1:1 bonus issue and an interim dividend of ₹0.50 per share for FY27, alongside an increase in authorised capital to ₹100 crore."
-    },
-    {
-      "headline": "Svatantra Microfin IPO Listing",
+      "headline": "Apple iOS Vulnerability & Security Update",
       "impact": "Neutral",
-      "details": "Svatantra Microfin made its stock market debut after raising ₹2,115 crore, listing at a nearly 2% premium over its issue price."
+      "details": "Zee Business reported on hacker threats targeting older iPhone versions, emphasizing the necessity of system updates for security."
     },
     {
-      "headline": "Gold Loan LTV Relief by Finance Minister",
+      "headline": "Swiggy Food Trends Report 2026",
       "impact": "Bullish",
-      "details": "Shares of Muthoot Finance, Manappuram Finance, and IIFL Finance rebounded after Finance Minister Nirmala Sitharaman urged lenders to give gold-loan borrowers time to repay before auctioning jewellery."
+      "details": "Biryani retained the top spot with over 10.68 crore orders in 2026. Strawberry Matcha orders surged 216%, and Dubai Chocolate demand jumped 366%."
     },
     {
-      "headline": "Government Pause on Fresh PM Surya Ghar Applications",
+      "headline": "Svatantra lists at 2% premium",
+      "impact": "Bullish",
+      "details": "Svatantra made its market debut listing at a 2% premium."
+    },
+    {
+      "headline": "RBI cyber defense warning to banks",
       "impact": "Bearish",
-      "details": "Solar module makers and related stocks (such as Waaree Energies) faced heavy selling pressure amid falling module prices, oversupply, and the government's pause on fresh PM Surya Ghar applications."
+      "details": "The Reserve Bank of India issued a warning to banks to bolster their cyber defenses."
+    },
+    {
+      "headline": "Nuclear power sector opening up",
+      "impact": "Bullish",
+      "details": "New nuclear act received ministerial nod, paving the way for opening up the nuclear power sector."
+    },
+    {
+      "headline": "S&P cuts Nvidia credit rating",
+      "impact": "Bearish",
+      "details": "S&P Global Ratings downgraded Nvidia's credit rating."
+    },
+    {
+      "headline": "Hitachi Energy India huge capex plan",
+      "impact": "Bullish",
+      "details": "Hitachi Energy's big India bet indicates capex could exceed ₹4,000 crore."
+    },
+    {
+      "headline": "Blume Ventures Fund V closure",
+      "impact": "Bullish",
+      "details": "Blume Ventures closed its fifth flagship fund at ₹2,400 crore backed by the government's RDI Fund, eyeing IPO exits."
+    },
+    {
+      "headline": "NRAI Flags Exploitative Food Delivery App Charges",
+      "impact": "Bearish",
+      "details": "NRAI Hyderabad Chapter highlights that commissions of 30-50%, advertising costs, refunds, and deductions leave restaurants with wafer-thin margins and negative payouts."
+    },
+    {
+      "headline": "World Bank Poverty & Equity Brief data cited in Parliament",
+      "impact": "Bullish",
+      "details": "Finance Minister Nirmala Sitharaman stated that 30.7 crore Indians rose above extreme poverty between 2011 and 2023, with extreme poverty rate declining from 27.1% to 2.6%."
+    },
+    {
+      "headline": "UBS 2027 AI Investment Report",
+      "impact": "Neutral",
+      "details": "UBS highlighted five key risks/arguments for AI investments in 2027: AI agents disrupting advertising/software, growing demand for scarce physical infrastructure, data centre resistance, slower job creation, and institutional portfolio concentration."
+    },
+    {
+      "headline": "SEBI Major Regulatory Overhaul",
+      "impact": "Neutral",
+      "details": "SEBI introduced 5 major decisions including halving investment amounts required for IPOs, overhauling share buying/selling processes, scraping foreign investor regulations, and changes regarding SME IPOs and FPIs."
+    },
+    {
+      "headline": "Delhi Government Electric Bus Procurement",
+      "impact": "Bullish",
+      "details": "Delhi government planned to procure more than 6,130 electric buses, driving a surge in EV-related stocks like Olectra Greentech."
+    },
+    {
+      "headline": "Automobile Year-End Discounts",
+      "impact": "Neutral",
+      "details": "Showrooms offering up to 3 lakh rupees discounts on cars from manufacturers like Tata and Maruti to clear existing December stock before price hikes in January 2027."
+    },
+    {
+      "headline": "Crude Oil Price Correction on Middle East De-escalation",
+      "impact": "Bullish",
+      "details": "Brent crude fell toward $93-$93.42 a barrel after Donald Trump ruled out immediate military action against Iran, easing supply and inflation pressures."
+    },
+    {
+      "headline": "RBI Liquidity Deficit and Bond Yield Movements",
+      "impact": "Neutral",
+      "details": "Indian government bond yields edged lower (2036 bond yield down 4 bps to 7.2757%) amid bargain buying, while the RBI kept liquidity in a deficit above 3.5 trillion rupees and rejected long-term T-bill bids."
+    },
+    {
+      "headline": "Svatantra Microfin IPO Market Debut",
+      "impact": "Bullish",
+      "details": "Ananya Birla-backed Svatantra Microfin made its stock market debut after raising Rs 2,115 crore via IPO, listing at a nearly 2% premium over its issue price."
+    },
+    {
+      "headline": "FII Sectoral Outflows in CY2026",
+      "impact": "Bearish",
+      "details": "Foreign Institutional Investors withdrew over Rs 10,000 crore each from six major Indian sectors in 2026, led by oil and gas, FMCG, automobiles, and power."
+    },
+    {
+      "headline": "US Chip Export Restrictions",
+      "impact": "Bearish",
+      "details": "Fresh US curbs on chip exports to China triggered a severe sell-off in technology stocks, causing Intel and AMD shares to tumble up to 8%."
+    },
+    {
+      "headline": "PM Surya Ghar Solar Policy Pause",
+      "impact": "Bearish",
+      "details": "Indian solar module stocks tumbled up to 82% from peaks due to falling module prices, domestic manufacturing oversupply, and the government's pause on fresh PM Surya Ghar applications."
+    },
+    {
+      "headline": "Gold Loan Relief Directive",
+      "impact": "Bullish",
+      "details": "Lenders including Muthoot Finance, Manappuram Finance, and IIFL Finance rebounded after Finance Minister Nirmala Sitharaman urged lenders to give gold-loan borrowers time to repay before auctioning jewellery."
     }
   ],
   "panelist_stock_mentions": [
     {
-      "ticker_or_company": "Groww",
+      "ticker_or_company": "Apple",
+      "channel": "@ZeeBusiness",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Discussed security vulnerabilities and hacking risks on older iPhone models requiring software updates.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Nifty 50",
+      "channel": "@ZeeBusiness",
+      "stance": "Watch",
+      "target_or_levels": "25,526",
+      "rationale": "Index closing report and market recovery analysis by Anil Singhvi.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "Sensex",
+      "channel": "@ZeeBusiness",
+      "stance": "Watch",
+      "target_or_levels": "82,965",
+      "rationale": "Index closing report and market recovery analysis.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "Nifty Bank",
+      "channel": "@ZeeBusiness",
+      "stance": "Watch",
+      "target_or_levels": "62,990",
+      "rationale": "Banking index closing report and market analysis.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "Swiggy",
+      "channel": "@CNBCAwaaz",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Featured in annual food delivery and consumer trend reports highlighting high-growth items like biryani, strawberry matcha, and Dubai chocolate.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Nvidia",
+      "channel": "@CNBC-TV18",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Credit rating cut by S&P alongside Trump China chip curbs warning.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Hitachi Energy",
+      "channel": "@CNBC-TV18",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Capex could exceed ₹4,000 crore in major India expansion bet.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Svatantra",
+      "channel": "@CNBC-TV18",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Lists at a 2% premium on market debut.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "ElectricPe",
+      "channel": "@CNBC-TV18",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Entered India's electric two-wheeler market with the launch of five scooter models.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Zomato",
+      "channel": "@ETNow",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Faced scrutiny and criticism from NRAI regarding high commissions (30-50%), advertising costs, and deductions affecting restaurant margins.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Swiggy",
+      "channel": "@ETNow",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Highlighted alongside Zomato by NRAI for exploitative delivery charges and deductions impacting restaurant payouts.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Tata Motors",
+      "channel": "@BizTak",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Offering heavy year-end discounts up to 3 lakh rupees to clear out existing inventory ahead of January price increases.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Maruti Suzuki",
+      "channel": "@BizTak",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Highlighted among top losers in Nifty50 and offering year-end discounts while preparing for vehicle price hikes in January 2027.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Olectra Greentech",
+      "channel": "@BizTak",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Shares surged over 13% driven by increased buying interest following the Delhi government's plan to procure more than 6,130 electric buses, backed by an order book exceeding 8,000 buses.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Tech Mahindra",
+      "channel": "@BizTak",
+      "stance": "Sell",
+      "target_or_levels": "N/A",
+      "rationale": "Identified as one of the top losers dragging down the Nifty50 index.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "InterGlobe Aviation",
+      "channel": "@BizTak",
+      "stance": "Sell",
+      "target_or_levels": "N/A",
+      "rationale": "Identified as one of the top losers dragging down the Nifty50 index.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "Bosch",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Hit a 52-week high, rallying up to 33% in a month driven by strong earnings growth outperformance.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Svatantra Microfin",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Successfully listed on D-Street after raising Rs 2,115 crore via IPO at a ~2% premium.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Kotak Mahindra Bank",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Acknowledged as the first institutional lender to back Svatantra Microfin at its inception.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "Axis Bank",
+      "channel": "ET Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Named among Sharekhan's 15 large-cap favourites for 2027 based on expected earnings growth.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Bharti Airtel",
+      "channel": "ET Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Selected as a top large-cap pick by Sharekhan for 2027 equity portfolio strategies.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "ICICI Bank",
+      "channel": "ET Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Featured on Sharekhan's large-cap preferred list alongside an upcoming Q3 results date on Jan 16, 2027.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "JSW Steel",
+      "channel": "ET Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Highlighted by Sharekhan as a core large-cap selection driven by structural economic trends.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "L&T",
+      "channel": "ET Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Included in Sharekhan's 2027 large-cap favourites list targeting earnings-led expansion.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "State Bank of India (SBI)",
+      "channel": "ET Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Named as a top large-cap favourite by Sharekhan for structural positioning in 2027.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Aditya Birla Capital",
+      "channel": "ET Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Selected among Sharekhan's mid-cap favourites for financial sector exposure in 2027.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Minda Corporation",
+      "channel": "ET Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Chosen as a mid-cap favourite by Sharekhan, tapping into auto component themes.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Bharat Dynamics",
+      "channel": "ET Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Highlighted as a preferred mid-cap exposure to the structural defence sector theme by Sharekhan.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Sigma Advanced Systems",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Delivered a stellar 429% return in 2026 to top the multibagger list for firms valued above Rs 1,000 crore.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Sterlite Tech",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Ranked among top multibagger performers in 2026 despite broader index declines.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Prizor Viztech",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Featured prominently among top returning multibagger stocks in CY26.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Bliss GVS Pharma",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Listed among multibagger stocks that rallied strongly in 2026.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Bafna Pharmaceuticals",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Highlighted for strong outlier gains during the 2026 market correction.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Cupid",
+      "channel": "ET Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Noted for robust multibagger returns in 2026 alongside promoter stake accumulation.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Menon Bearings",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Delivered exceptional positive returns defying the broader Sensex and Nifty 3% drop in 2026.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Ind-Swift Laboratories",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Noted among top-performing listed stocks in 2026.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Standard Engineering Technology",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Listed as one of the standout multibaggers of CY26.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Nintec Systems",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Featured among 10 stocks rallying significantly in 2026.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Nupur Recyclers",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Achieved strong relative price gains over the course of 2026.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Tata Capital",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Evaluating a $500 million dollar bond sale in 2027 and expanding its EMTN programme limit to $3 billion.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Brainbees Solutions",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Noted among stocks closing below their Volume Weighted Average Price (VWAP).",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "Voltas",
+      "channel": "ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Flashes an 'RSI Trending Up' technical signal reflecting strengthening price momentum.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "Eternal",
+      "channel": "ET Stocks",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Rose up to 3% alongside market recovery post CAS implementation.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "Hindustan Unilever (HUL)",
+      "channel": "ET Stocks",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Gained up to 3% in market bounce sessions.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "Tata Consultancy Services (TCS)",
+      "channel": "LiveMint Markets",
+      "stance": "Watch",
+      "target_or_levels": "Record date: Jan 16, 2027",
+      "rationale": "Scheduled board meeting on Jan 12, 2027, to review Q3FY27 results and consider a third interim dividend.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Shukra Medtech",
       "channel": "LiveMint Markets",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Recommended by Sudeep Shah of SBI Securities for short-term trading.",
+      "rationale": "Board recommended a 1:1 bonus issue and an interim dividend of ₹0.50 per share alongside authorised capital expansion.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Shalimar Paints",
+      "channel": "LiveMint Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Categorically denied false ED raid rumours; boosted by subsidiary tile export orders worth €10.62 million and a ₹50.30 crore concrete contract.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Groww",
+      "channel": "LiveMint Markets",
+      "stance": "Buy",
+      "target_or_levels": "Short-term target recommended by SBI Securities",
+      "rationale": "Recommended as a top short-term pick for December 24 by Sudeep Shah of SBI Securities.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "SJS Enterprises",
       "channel": "LiveMint Markets",
       "stance": "Buy",
-      "target_or_levels": "N/A",
-      "rationale": "Recommended by Sudeep Shah of SBI Securities for short-term trading.",
+      "target_or_levels": "Short-term target recommended by SBI Securities",
+      "rationale": "Recommended as a top trading buy for December 24 by SBI Securities.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "ITC Hotels",
+      "ticker_or_company": "Intel",
+      "channel": "ET Markets",
+      "stance": "Sell",
+      "target_or_levels": "N/A",
+      "rationale": "Shares tumbled up to 8% due to fresh US curbs on chip exports to China.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "AMD",
       "channel": "LiveMint Markets",
-      "stance": "Buy",
-      "target_or_levels": "₹240",
-      "rationale": "Nomura hiked its target price to ₹240 citing valuation comfort following its demerger from ITC Limited.",
+      "stance": "Hold",
+      "target_or_levels": "N/A",
+      "rationale": "Dropped 6% in US sessions following chip restrictions, though underpinned by strong YTD AI infrastructure demand.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "Cupid",
-      "channel": "LiveMint Markets",
+      "ticker_or_company": "MP Materials",
+      "channel": "ET Markets",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Promoter Aditya Kumar Halwasiya bought 9,20,000 fresh shares, raising his stake to 34.78%.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Olectra Greentech",
-      "channel": "@BizTak",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Surged over 13% driven by Delhi government's plan to procure over 6,130 electric buses, though delivery and valuation challenges remain.",
+      "rationale": "Surged 13% driven by US-China trade tensions, rare-earth supply concerns, and Pentagon price support.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -84,56 +535,64 @@
       "channel": "LiveMint Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Stock recovered 6% after recent losses and cyber-attack concerns, retaining strong YTD performance.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
-    },
-    {
-      "ticker_or_company": "Shalimar Paints",
-      "channel": "LiveMint Markets",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Denied ED raid rumors, while its subsidiaries secured export orders worth €10.62 million and a ₹50.30 crore concrete contract.",
+      "rationale": "Recovered 6% after a cyberattack scare involving unauthorized transactions, maintaining a 50% YTD gain.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "Brainbees Solutions",
-      "channel": "@ET Markets",
-      "stance": "Watch",
-      "target_or_levels": "Below VWAP",
-      "rationale": "Closed below Volume Weighted Average Price, reflecting technical volume positioning.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+      "ticker_or_company": "ITC Hotels",
+      "channel": "LiveMint Markets",
+      "stance": "Buy",
+      "target_or_levels": "₹240",
+      "rationale": "Nomura hiked target price by 17% to ₹240, highlighting valuation comfort post its demerger from ITC Limited.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "Voltas",
-      "channel": "@ET Markets",
-      "stance": "Watch",
-      "target_or_levels": "RSI Trending Up",
-      "rationale": "Flashing RSI Trending Up technical signal indicating strengthening price momentum.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
-    },
-    {
-      "ticker_or_company": "Bosch",
-      "channel": "@ET Markets",
-      "stance": "Watch",
-      "target_or_levels": "52-week High",
-      "rationale": "Hit 52-week high, rallying up to 33% in a month driven by structural earnings growth.",
+      "ticker_or_company": "AGI Infra",
+      "channel": "LiveMint Markets",
+      "stance": "Sell",
+      "target_or_levels": "N/A",
+      "rationale": "Hit a 20% lower circuit, extending recent sharp losses to 40% over two trading sessions.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Suzlon Energy",
       "channel": "LiveMint Markets",
       "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Rebounded from 52-week lows after considerable correction through 2026.",
+      "target_or_levels": "Intraday high ₹31.86",
+      "rationale": "Rebounded from 52-week lows, though down 40% overall in 2026, triggering dip-buying evaluation.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
-      "ticker_or_company": "AGI Infra",
+      "ticker_or_company": "Muthoot Finance",
       "channel": "LiveMint Markets",
-      "stance": "Watch",
-      "target_or_levels": "20% Lower Circuit",
-      "rationale": "Hit 20% lower circuit, crashing 40% in two sessions due to sharp selling pressure.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Rebounded following FM Sitharaman's remarks advising lenders to offer relief to gold-loan borrowers.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Manappuram Finance",
+      "channel": "LiveMint Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Recovered alongside sector peers following supportive regulatory remarks on gold auctions.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "IIFL Finance",
+      "channel": "LiveMint Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Shared in the sector-wide gold loan stock rally post FM's commentary.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Indian Oil Corporation (IOC)",
+      "channel": "LiveMint Markets",
+      "stance": "Buy",
+      "target_or_levels": "Record date: Dec 30, 2026",
+      "rationale": "Declared an interim dividend of ₹3 per share (30% of face value) for FY27.",
+      "Noise_vs_signal": "High Signal (fundamental catalyst)"
     }
   ]
 }

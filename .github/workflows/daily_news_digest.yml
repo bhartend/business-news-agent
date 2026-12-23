@@ -2,8 +2,8 @@ name: Daily Business News Digest
 
 on:
   schedule:
-    # 11:00 UTC = 16:30 IST (Mon-Fri)
-    - cron: "0 11 * * 1-5"
+    # 13:30 UTC = 19:00 IST (Mon-Fri)
+    - cron: "30 13 * * 1-5"
   workflow_dispatch: # Allows manual testing anytime
 
 permissions:

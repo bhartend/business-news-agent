@@ -1,26 +1,26 @@
 {
   "date": "2026-12-23",
-  "market_mood_summary": "Indian equity markets staged a sharp recovery from intra-day lows, with the Sensex rebounding over 500 points and Nifty climbing back above 25,400. Despite earlier pressures like weak Santa Rally expectations and FII selling, sentiment was supported by positive regulatory moves such as SEBI's SME IPO and FPI disclosure relaxations, alongside a strong rally in PSU banks, realty, and pharma stocks.",
+  "market_mood_summary": "Indian equity markets experienced a sharp rebound from day's lows, with the Sensex recovering over 500 points and the Nifty reclaiming the 25,400 level. While early session pressure and global uncertainties initially weighed on sentiment, buying interest across select pharma, PSU banking, and realty stocks helped Dalal Street stage a recovery.",
   "macro_and_corporate_catalysts": [
     {
-      "headline": "SEBI Board Meeting Approves Major SME IPO and FPI Rule Changes",
+      "headline": "SEBI Board Revises SME IPO and FPI Disclosure Rules",
       "impact": "Bullish",
-      "details": "SME IPO application amount reduced to ₹1 Lakh, relief given on promoter lock-in and OFS rules, and additional disclosure norms for FPIs removed."
+      "details": "SEBI approved lowering SME IPO application amounts to ₹1 lakh, provided relief on promoter lock-in and OFS norms, and removed additional disclosure requirements for FPIs."
     },
     {
-      "headline": "Government Anti-Dumping Duties and Import Framework Extension",
+      "headline": "Surge in E-Bus Adoption and Government Scheme Support",
       "impact": "Bullish",
-      "details": "Import-related announcements include anti-dumping duties on Chinese refrigerant and decorative paper imports, and an extension of the electronics import framework for 2027, benefiting stocks like SRF, Navin Fluorine, Hindalco, and Dixon Technologies."
+      "details": "E-bus sales share reached 10.01% of all new bus sales in FY27 (April–November), with 5,291 e-buses registered in 8 months, driven by government EV schemes."
     },
     {
-      "headline": "E-Bus Adoption and Sales Surge in FY27",
+      "headline": "Nifty Pharma Outperformance in 2026",
       "impact": "Bullish",
-      "details": "Electric bus sales share reached 10.01% between April and November, with 5,291 e-buses registered in 8 months, driving heavy momentum in players like JBM Auto and Olectra Greentech."
+      "details": "Nifty Pharma surged nearly 40% in 2026, supported by key product launches, major corporate deals (such as Sun Pharma's $11.75B Organon acquisition), and CDMO opportunities from the China+1 shift."
     },
     {
-      "headline": "Parliamentary Debate on Supplementary Demands",
+      "headline": "Rising Housing Affordability Pressures in Top Cities",
       "impact": "Neutral",
-      "details": "The Centre's ₹1.57 lakh crore extra supplementary spending faced scrutiny in Parliament regarding fiscal discipline, fertilizer subsidies, and MGNREGA allocations."
+      "details": "Knight Frank India's Housing Affordability Index 2026 showed Mumbai affordability at 70% and Delhi at 69%, with developers increasingly concentrating on luxury housing while affordable housing supply shrinks."
     }
   ],
   "panelist_stock_mentions": [
@@ -28,16 +28,16 @@
       "ticker_or_company": "BHEL",
       "channel": "@ETNow",
       "stance": "Buy",
-      "target_or_levels": "Target: ₹480–500 | Stop-Loss: ₹430",
-      "rationale": "Analyst recommendation based on technical chart outlook and recovery potential.",
+      "target_or_levels": "Target: ₹480–500 | Stop Loss: ₹430",
+      "rationale": "Analyst recommendation based on technical chart outlook and anticipated January market recovery.",
       "noise_vs_signal": "Low Signal (intraday trading call)"
     },
     {
-      "ticker_or_company": "Glenmark Pharmaceuticals",
+      "ticker_or_company": "Glenmark",
       "channel": "@ETNow",
       "stance": "Buy",
-      "target_or_levels": "Target: ₹3,500–3,600 | Stop-Loss: ₹3,200",
-      "rationale": "Strong sectoral momentum in pharma alongside broader market appreciation.",
+      "target_or_levels": "Target: ₹3,500–3,600 | Stop Loss: ₹3,200",
+      "rationale": "Recommended by technical analyst, supported by broader sector momentum in pharma.",
       "noise_vs_signal": "Low Signal (intraday trading call)"
     },
     {
@@ -45,23 +45,23 @@
       "channel": "@CNBCAwaaz",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Motilal Oswal bullish report on EMS sector with up to 35% upside potential for Kaynes.",
+      "rationale": "Featured in Motilal Oswal's positive brokerage report on EMS stocks citing strong sectoral growth and robust triggers.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Dixon Technologies",
+      "channel": "@CNBCAwaaz",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Included in Motilal Oswal's bullish EMS sector coverage and highlighted as a beneficiary of electronics manufacturing frameworks.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "JBM Auto",
       "channel": "@CNBC-TV18",
       "stance": "Buy",
-      "target_or_levels": "Upper Circuit Hit (20%)",
-      "rationale": "Benefiting directly from accelerated e-bus adoption and government e-drive schemes.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Bluestone Jewellery",
-      "channel": "@ETNow",
-      "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Targeting ₹12,000 crore revenue by FY30 with 49% CAGR growth through store expansion and gold hedging.",
+      "rationale": "Hit 20% upper circuit as e-bus sales and registrations accelerate significantly under government schemes.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     }
   ]

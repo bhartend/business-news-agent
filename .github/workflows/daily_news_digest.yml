@@ -33,6 +33,12 @@ jobs:
           DIGEST_RECIPIENT: ${{ secrets.DIGEST_RECIPIENT }}
         run: python scripts/fetch_news_digest.py
 
+      - name: Sync digest to Google Sheets
+        env:
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
+        run: python scripts/sync_to_sheets.py
+
       - name: Commit daily JSON archive
         run: |
           if [ -d "data" ] && [ -n "$(git status --porcelain data)" ]; then

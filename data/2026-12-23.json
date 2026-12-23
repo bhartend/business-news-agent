@@ -1,40 +1,72 @@
 {
   "date": "2026-12-23",
-  "market_mood_summary": "Indian equity markets are experiencing selling pressure, missing the expected Christmas 'Santa Rally' as rising crude oil prices and global geopolitical tensions weigh on sentiment. Meanwhile, government policy interventions—such as new anti-dumping and import duty announcements—are bringing specific chemical, metal, and electronics manufacturing stocks into focus.",
+  "market_mood_summary": "The Indian equity market is experiencing downward pressure, missing out on anticipated Christmas 'Santa Rally' momentum amid rising crude oil volatility, FII caution, and broader macroeconomic headwinds. Meanwhile, sector-specific tailwinds are seen in EV stocks, pharmaceuticals, and infrastructure beneficiaries of recent government import duty announcements.",
   "macro_and_corporate_catalysts": [
     {
-      "headline": "Government Anti-Dumping and Import Duty Actions",
+      "headline": "Government Import Duty Announcements & Anti-Dumping Measures",
       "impact": "Bullish",
-      "details": "New import duties and anti-dumping measures targeting Chinese refrigerant and decorative paper imports, alongside the extension of the electronics import framework through 2027, benefit domestic manufacturers like SRF, Navin Fluorine, Hindalco, Dixon Technologies, Kaynes Technology, and ITC."
+      "details": "New import duties and anti-dumping measures on Chinese refrigerant and decorative paper imports, along with extended electronics import frameworks for 2027, benefit domestic manufacturers like SRF, Navin Fluorine, Hindalco, Dixon Technologies, Kaynes Technology, and ITC."
     },
     {
-      "headline": "Rising Crude Oil Prices and Market Sell-off",
+      "headline": "Svatantra Microfin IPO Market Debut",
+      "impact": "Bullish",
+      "details": "Ananya Birla-led Svatantra Microfin listed successfully on the BSE and NSE, growing from ₹5 crore seed capital to a consolidated AUM of ₹25,933 crore, backed by 2.45x oversubscription."
+    },
+    {
+      "headline": "Nifty Pharma 2026 Outperformance & 2027 Outlook",
+      "impact": "Bullish",
+      "details": "Nifty Pharma surged nearly 40% in 2026, driven by key deals like Sun Pharma's $11.75B Organon acquisition, US tariff developments, and Semaglutide patent expiries."
+    },
+    {
+      "headline": "Rising Crude Oil Prices and Market Correction",
       "impact": "Bearish",
-      "details": "Increasing geopolitical tensions and supply uncertainties have driven up crude oil prices, inducing volatility, pressuring the Nifty 50 and Sensex, and stalling anticipated year-end Santa Rally gains."
+      "details": "Escalating crude oil prices and global supply disruptions are triggering a sell-off in domestic indices (Sensex and Nifty), dampening hopes for a year-end Santa Rally."
     },
     {
-      "headline": "Telecom Sector Tariff and ARPU Adjustments",
+      "headline": "Telecom ARPU & 5G Plan Revisions",
       "impact": "Neutral",
-      "details": "Jio and Airtel are shifting focus toward improving Average Revenue Per User (ARPU), with entry-level 5G plan pricing adjustments (e.g., Jio discontinuing the ₹198 plan for a ₹349 entry) signaling potential broader price hikes of up to 20% by late 2027/2028."
-    },
-    {
-      "headline": "Rising UPI Fraud Data Reported in Parliament",
-      "impact": "Bearish",
-      "details": "Parliamentary data revealed over 19.45 lakh UPI-related fraud cases resulting in ₹1,701 crore siphoned off over an 8-month period (April to November), highlighting cybersecurity risks in digital payments."
-    },
-    {
-      "headline": "Wheat Production and Commodity Outlook",
-      "impact": "Neutral",
-      "details": "Shifting farmer preferences toward maize and mustard crops raise concerns of a potential 5-10% decline in wheat production, though overall current supplies and OMSS sales remain active."
+      "details": "Jio discontinued its ₹198 plan, raising entry-level 5G pricing to ₹349, signaling an industry-wide push to improve ARPU with potential tariff hikes of up to 20% expected by late 2027/2028."
     }
   ],
   "panelist_stock_mentions": [
+    {
+      "ticker_or_company": "Olectra Greentech",
+      "channel": "@CNBCAwaaz",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Strong rally in EV stocks backed by a robust order book of over 8,000 electric buses and rising government demand.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "JBM Auto",
+      "channel": "@CNBCAwaaz",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Beneficiary of expanding electric bus business operations and strong tailwinds in the EV mobility sector.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Divi's Lab",
+      "channel": "@CNBC-TV18",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Well-positioned to capitalize on large Contract Development and Manufacturing Organization (CDMO) opportunities arising from the China+1 shift.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Glenmark Pharmaceuticals",
+      "channel": "@CNBC-TV18",
+      "stance": "Hold",
+      "target_or_levels": "N/A",
+      "rationale": "Upside has been largely driven by overall market appreciation rather than significant earnings-led valuation expansion.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
     {
       "ticker_or_company": "SRF",
       "channel": "@NDTVProfitIndia",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Beneficiary of new government anti-dumping duties on Chinese refrigerant imports.",
+      "rationale": "Beneficiary of newly announced anti-dumping duties on Chinese refrigerant imports protecting domestic production.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -42,15 +74,7 @@
       "channel": "@NDTVProfitIndia",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Expected beneficiary of anti-dumping and import duty regulatory changes.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Hindalco",
-      "channel": "@NDTVProfitIndia",
-      "stance": "Buy",
-      "target_or_levels": "N/A",
-      "rationale": "Poised to benefit from fresh government import-related announcements and duty measures.",
+      "rationale": "Direct beneficiary of government trade protection and anti-dumping measures against chemical imports.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -58,7 +82,7 @@
       "channel": "@NDTVProfitIndia",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Stands to gain from the extension of the existing electronics import framework for 2027.",
+      "rationale": "Poised to benefit from the extension of the electronics import framework and localized manufacturing growth.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -66,64 +90,24 @@
       "channel": "@NDTVProfitIndia",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Positioned to benefit from favorable electronic manufacturing import policy extensions.",
+      "rationale": "Strong positioning to capture upside from government electronics manufacturing policy support.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "ITC",
-      "channel": "@NDTVProfitIndia",
-      "stance": "Buy",
+      "ticker_or_company": "Zomato",
+      "channel": "@CNBC-TV18",
+      "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Highlighted as a beneficiary of new import duty and anti-dumping measures on decorative paper.",
+      "rationale": "Under parliamentary and regulatory scrutiny regarding platform advertising fees, restaurant commissions, and discovery algorithms.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "Vedanta Aluminium",
-      "channel": "@CNBCAwaaz",
+      "ticker_or_company": "Swiggy",
+      "channel": "@CNBC-TV18",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Featured in live stock market tracking and global equity trend discussions.",
-      "noise_vs_signal": "Low Signal (intraday trading call)"
-    },
-    {
-      "ticker_or_company": "NBCC",
-      "channel": "@CNBCAwaaz",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Featured in live stock market tracking session.",
-      "noise_vs_signal": "Low Signal (intraday trading call)"
-    },
-    {
-      "ticker_or_company": "BEL",
-      "channel": "@CNBCAwaaz",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Covered under live market trends and benchmark level updates.",
-      "noise_vs_signal": "Low Signal (intraday trading call)"
-    },
-    {
-      "ticker_or_company": "Maruti Suzuki",
-      "channel": "@CNBCAwaaz",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Included in active market momentum and sectoral coverage.",
-      "noise_vs_signal": "Low Signal (intraday trading call)"
-    },
-    {
-      "ticker_or_company": "Grasim Industries",
-      "channel": "@CNBCAwaaz",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Tracked during real-time share market trends and updates.",
-      "noise_vs_signal": "Low Signal (intraday trading call)"
-    },
-    {
-      "ticker_or_company": "Jio Financial Services",
-      "channel": "@CNBCAwaaz",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Mentioned during active financial sector and market movement tracking.",
-      "noise_vs_signal": "Low Signal (intraday trading call)"
+      "rationale": "Faced legislative concerns in Rajya Sabha over rising restaurant listing fees and platform visibility costs.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
     }
   ]
 }

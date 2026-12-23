@@ -1,40 +1,74 @@
 {
   "date": "2026-12-23",
-  "market_mood_summary": "Indian benchmark indices traded cautiously lower with auto and private bank shares dragging benchmarks (Sensex down ~94 points at 82,737 and Nifty down ~39 points at 25,427). Bullion markets experienced sharp corrections as gold fell below the $3,600/oz support level and silver dropped significantly amid US PCE data and Fed rate hike concerns.",
+  "market_mood_summary": "Indian equity markets showed resilience with Nifty holding above 25,500 following a sharp recovery, driven by bargain buying in bonds and selective sector outperformance. Broader markets remained mixed amid year-end thin liquidity, persistent FII outflows across key sectors, and global macro headwinds like fluctuating crude prices and US inflation anticipation.",
   "macro_and_corporate_catalysts": [
     {
-      "headline": "Vedanta Announces ₹3,400 Crore Share Buyback",
+      "headline": "TCS Q3 Results & Interim Dividend Schedule",
       "impact": "Bullish",
-      "details": "Vedanta announced a share buyback of up to ₹3,400 crore, purchasing a maximum of 8 crore shares at ₹425 per share."
+      "details": "TCS announced it will meet on January 12, 2027, to review Q3FY27 results and consider a third interim dividend, with January 16 set as the record date."
     },
     {
-      "headline": "Olectra Greentech Surges 13% on EV Bus Order Expectations",
+      "headline": "Vedanta Share Buyback Plan",
       "impact": "Bullish",
-      "details": "Shares surged over 13% driven by the Delhi government's plan to procure over 6,130 electric buses, adding to an order book exceeding 8,000 buses."
+      "details": "Vedanta announced a share buyback of up to ₹3,400 crore, purchasing up to 8 crore shares at ₹425 per share."
     },
     {
-      "headline": "Svatantra Microfin Lists at 2% Premium",
+      "headline": "Indian Oil Corporation (IOC) Interim Dividend",
+      "impact": "Bullish",
+      "details": "IOC declared an interim dividend of ₹3 per share for FY27, with December 30, 2026, set as the record date."
+    },
+    {
+      "headline": "Shukra Medtech Bonus Issue & Dividend",
+      "impact": "Bullish",
+      "details": "Board recommended a 1:1 bonus issue and an interim dividend of ₹0.50 per share for FY27, alongside an increase in authorised capital to ₹100 crore."
+    },
+    {
+      "headline": "Svatantra Microfin IPO Listing",
       "impact": "Neutral",
-      "details": "Aditya Birla Group's microfinance arm Svatantra Microfin made its market debut, listing at a modest 2% premium on the bourses."
+      "details": "Svatantra Microfin made its stock market debut after raising ₹2,115 crore, listing at a nearly 2% premium over its issue price."
     },
     {
-      "headline": "RBI Issues Cyber Defense Warning to Banks",
+      "headline": "Gold Loan LTV Relief by Finance Minister",
+      "impact": "Bullish",
+      "details": "Shares of Muthoot Finance, Manappuram Finance, and IIFL Finance rebounded after Finance Minister Nirmala Sitharaman urged lenders to give gold-loan borrowers time to repay before auctioning jewellery."
+    },
+    {
+      "headline": "Government Pause on Fresh PM Surya Ghar Applications",
       "impact": "Bearish",
-      "details": "The Reserve Bank of India issued a formal warning to commercial banks to bolster their cyber defense frameworks against emerging threats."
-    },
-    {
-      "headline": "Finance Minister Tables Three GST Amendment Bills in Lok Sabha",
-      "impact": "Neutral",
-      "details": "Union Finance Minister Nirmala Sitharaman tabled the Central Goods and Services Tax (Amendment) Bill 2026, UTGST (Amendment) Bill 2026, and IGST (Amendment) Bill 2026."
+      "details": "Solar module makers and related stocks (such as Waaree Energies) faced heavy selling pressure amid falling module prices, oversupply, and the government's pause on fresh PM Surya Ghar applications."
     }
   ],
   "panelist_stock_mentions": [
     {
-      "ticker_or_company": "Vedanta",
-      "channel": "@BizTak",
-      "stance": "Watch",
-      "target_or_levels": "Buyback price: ₹425 per share",
-      "rationale": "Company announced a ₹3,400 crore buyback for up to 8 crore shares; investors evaluating acceptance ratio and current market valuation.",
+      "ticker_or_company": "Groww",
+      "channel": "LiveMint Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Recommended by Sudeep Shah of SBI Securities for short-term trading.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "SJS Enterprises",
+      "channel": "LiveMint Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Recommended by Sudeep Shah of SBI Securities for short-term trading.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "ITC Hotels",
+      "channel": "LiveMint Markets",
+      "stance": "Buy",
+      "target_or_levels": "₹240",
+      "rationale": "Nomura hiked its target price to ₹240 citing valuation comfort following its demerger from ITC Limited.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Cupid",
+      "channel": "LiveMint Markets",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Promoter Aditya Kumar Halwasiya bought 9,20,000 fresh shares, raising his stake to 34.78%.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -42,16 +76,64 @@
       "channel": "@BizTak",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Stock rallied 13% following Delhi's 6,130 EV bus procurement plan, though execution challenges, high valuation, and cash flows remain watchpoints.",
+      "rationale": "Surged over 13% driven by Delhi government's plan to procure over 6,130 electric buses, though delivery and valuation challenges remain.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "Svatantra Microfin",
-      "channel": "@CNBCAwaaz",
+      "ticker_or_company": "Bank of Maharashtra",
+      "channel": "LiveMint Markets",
       "stance": "Watch",
-      "target_or_levels": "Listed at 2% premium",
-      "rationale": "Marked a major milestone as an Aditya Birla Group company entering the public markets as the 5th most profitable entity in the group.",
+      "target_or_levels": "N/A",
+      "rationale": "Stock recovered 6% after recent losses and cyber-attack concerns, retaining strong YTD performance.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "Shalimar Paints",
+      "channel": "LiveMint Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Denied ED raid rumors, while its subsidiaries secured export orders worth €10.62 million and a ₹50.30 crore concrete contract.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Brainbees Solutions",
+      "channel": "@ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "Below VWAP",
+      "rationale": "Closed below Volume Weighted Average Price, reflecting technical volume positioning.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "Voltas",
+      "channel": "@ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "RSI Trending Up",
+      "rationale": "Flashing RSI Trending Up technical signal indicating strengthening price momentum.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "Bosch",
+      "channel": "@ET Markets",
+      "stance": "Watch",
+      "target_or_levels": "52-week High",
+      "rationale": "Hit 52-week high, rallying up to 33% in a month driven by structural earnings growth.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Suzlon Energy",
+      "channel": "LiveMint Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Rebounded from 52-week lows after considerable correction through 2026.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "AGI Infra",
+      "channel": "LiveMint Markets",
+      "stance": "Watch",
+      "target_or_levels": "20% Lower Circuit",
+      "rationale": "Hit 20% lower circuit, crashing 40% in two sessions due to sharp selling pressure.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     }
   ]
 }

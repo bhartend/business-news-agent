@@ -1,48 +1,51 @@
 {
   "date": "2026-12-23",
-  "market_mood_summary": "Indian equity benchmarks traded relatively flat to under pressure as indices recovered from early morning lows. Global geopolitical tensions, rising crude oil prices, and absence of a strong 'Santa Rally' kept investors cautious, while sector-specific actions in PSU Banks, Realty, EMS, and Pharma provided intermittent support.",
+  "market_mood_summary": "Indian equity markets staged a sharp recovery from intra-day lows, with the Sensex rebounding over 500 points and the Nifty reclaiming the 25,400 mark. Despite earlier concerns over missing out on a 'Santa Rally', strong buying interest in sectors like PSU Banks, Realty, EMS, and Electric Vehicles helped steady the indices.",
   "macro_and_corporate_catalysts": [
     {
-      "headline": "Svatantra Microfin Market Debut",
+      "headline": "Government Import Duty Announcements & Anti-Dumping Measures",
       "impact": "Bullish",
-      "details": "Svatantra Microfin listed successfully on BSE and NSE, scaling its consolidated AUM to ₹25,933 crore from an initial ₹5 crore seed capital, backed by strong institutional demand and 2.45x oversubscription."
+      "details": "New import-related steps, including anti-dumping duties on Chinese refrigerant and decorative paper imports alongside the extension of the electronics import framework for 2027, provided strong domestic manufacturing tailwinds."
     },
     {
-      "headline": "Government Import Duty Announcements",
+      "headline": "Surge in Electric Bus Adoption and Order Books",
       "impact": "Bullish",
-      "details": "New import-related measures including anti-dumping duties on Chinese refrigerant and decorative paper imports, alongside the extension of the electronics import framework for 2027, benefited domestic manufacturers like SRF, Navin Fluorine, Hindalco, Dixon Technologies, Kaynes Technology, and ITC."
+      "details": "E-bus sales reached 10.01% of total new bus sales (5,291 units registered in 8 months between April-November), driven by government scheme-led pushes benefiting players like Olectra Greentech and JBM Auto."
     },
     {
-      "headline": "GST Irregularities Disclosed in Parliament",
-      "impact": "Bearish",
-      "details": "The government named 10 entities, including Infosys, Sporta Technologies (Dream11), WinZO, and NHAI, in connection with corporate GST irregularities amidst 21,000 corporate tax evasion cases totaling ₹3.24 lakh crore."
+      "headline": "Motilal Oswal Bullish Report on EMS Sector",
+      "impact": "Bullish",
+      "details": "Brokerage maintained 'Buy' ratings on 6 EMS stocks including Kaynes Technology, citing growth potential of up to 35%, alongside Dixon Technologies, Syrma SGS, and Amber Enterprises."
     },
     {
-      "headline": "Nifty Pharma 2026 Performance & Outlook",
-      "impact": "Bullish",
-      "details": "Nifty Pharma surged nearly 40% in 2026 driven by key deals, drug launches, US tariff shifts, Semaglutide patent expiries, and Sun Pharma's $11.75 billion Organon acquisition."
-    },
-    {
-      "headline": "Motilal Oswal EMS Sector Report",
-      "impact": "Bullish",
-      "details": "Brokerage maintained a bullish stance on the EMS sector with 'Buy' ratings on 6 stocks, noting up to 35% potential upside led by Kaynes Technology, Dixon Technologies, and others."
+      "headline": "Nifty Pharma 2026 Outperformance & 2027 Outlook",
+      "impact": "Neutral",
+      "details": "Nifty Pharma surged nearly 40% in 2026 driven by key corporate moves like Sun Pharma's $11.75 billion Organon acquisition and US tariff updates, with analysts expecting normalisation rather than single-theme dominance in 2027."
     }
   ],
   "panelist_stock_mentions": [
     {
+      "ticker_or_company": "BHEL",
+      "channel": "@ETNow",
+      "stance": "Buy",
+      "target_or_levels": "Target: ₹480-500, Stop Loss: ₹430",
+      "rationale": "Technical breakout positioning with anticipated upside momentum.",
+      "noise_vs_signal": "Low Signal (intraday trading call)"
+    },
+    {
+      "ticker_or_company": "Glenmark",
+      "channel": "@ETNow",
+      "stance": "Buy",
+      "target_or_levels": "Target: ₹3,500-3,600, Stop Loss: ₹3,200",
+      "rationale": "Strong sectoral pharma momentum and chart structure.",
+      "noise_vs_signal": "Low Signal (intraday trading call)"
+    },
+    {
       "ticker_or_company": "Kaynes Technology",
       "channel": "@CNBCAwaaz",
       "stance": "Buy",
-      "target_or_levels": "Up to 35% upside potential",
-      "rationale": "Motilal Oswal's positive brokerage report and robust growth expectations for the EMS sector.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Dixon Technologies",
-      "channel": "@CNBCAwaaz",
-      "stance": "Buy",
-      "target_or_levels": "N/A",
-      "rationale": "Included in Motilal Oswal's favored EMS stocks list benefiting from manufacturing sector tailwinds.",
+      "target_or_levels": "Up to 35% potential upside",
+      "rationale": "Motilal Oswal bullish report highlighting strong growth triggers in the EMS sector.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -50,7 +53,7 @@
       "channel": "@CNBCAwaaz",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Surging electric bus orders, including a strong order book of over 8,000 buses backed by government EV push.",
+      "rationale": "Robust order book of over 8,000 electric buses and accelerating EV adoption rates.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -58,55 +61,31 @@
       "channel": "@CNBCAwaaz",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Expanded presence and growing order momentum in the electric bus and commercial EV segment.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Divi's Lab",
-      "channel": "@CNBC-TV18",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Well-positioned to capitalize on large contract development and manufacturing organization (CDMO) opportunities from the China+1 shift.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Glenmark Pharmaceuticals",
-      "channel": "@CNBC-TV18",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Recent stock upside driven largely by overall market appreciation rather than earnings-led valuation expansion.",
+      "rationale": "Surging e-bus market share touching upper circuits on heavy industry policy tailwinds.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "SRF",
       "channel": "@NDTVProfitIndia",
-      "stance": "Buy",
+      "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Beneficiary of new government anti-dumping duties on chemical and refrigerant imports from China.",
+      "rationale": "Beneficiary of anti-dumping duties on Chinese refrigerant imports.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Navin Fluorine",
       "channel": "@NDTVProfitIndia",
-      "stance": "Buy",
+      "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Set to gain from protective anti-dumping measures implemented by the government.",
+      "rationale": "Poised to benefit from newly announced chemical import duties.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Hindalco",
       "channel": "@NDTVProfitIndia",
-      "stance": "Buy",
+      "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Poised to benefit from recent import duty announcements impacting the metal sector.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "ITC",
-      "channel": "@NDTVProfitIndia",
-      "stance": "Buy",
-      "target_or_levels": "N/A",
-      "rationale": "Positively impacted by protective import-related policies regarding decorative paper imports.",
+      "rationale": "Metal sector adjustments following revised import frameworks.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     }
   ]

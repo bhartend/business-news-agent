@@ -21,6 +21,13 @@ def get_client() -> gspread.Client:
     return gspread.authorize(creds)
 
 
+def normalize_keys(item: dict) -> dict:
+    """Lowercase all keys in a dict so LLM casing drift (e.g. Noise_vs_signal) doesn't drop values."""
+    if not isinstance(item, dict):
+        return {}
+    return {str(k).strip().lower(): v for k, v in item.items()}
+
+
 def delete_rows_for_date(ws: gspread.Worksheet, date_str: str) -> None:
     col_a = ws.col_values(1)
     # Delete bottom-to-top so row indices don't shift
@@ -137,7 +144,7 @@ def main() -> None:
         print(f"No digest file found at {digest_path}; skipping sheet sync.")
         return
 
-    digest = json.loads(digest_path.read_text(encoding="utf-8"))
+    digest = normalize_keys(json.loads(digest_path.read_text(encoding="utf-8")))
     date_str = digest.get("date", TODAY_IST)
     overwrite = os.environ.get("OVERWRITE_TODAY", "false").lower() == "true"
 
@@ -162,7 +169,7 @@ def main() -> None:
                 s.get("rationale", ""),
                 s.get("noise_vs_signal", ""),
             ]
-            for s in digest.get("panelist_stock_mentions", [])
+            for s in (normalize_keys(item) for item in digest.get("panelist_stock_mentions", []))
         ]
         if stock_rows:
             ws_stocks.append_rows(stock_rows, value_input_option="USER_ENTERED")
@@ -185,7 +192,7 @@ def main() -> None:
                 c.get("impact", ""),
                 c.get("details", ""),
             ]
-            for c in digest.get("macro_and_corporate_catalysts", [])
+            for c in (normalize_keys(item) for item in digest.get("macro_and_corporate_catalysts", []))
         ]
         if macro_rows:
             ws_macro.append_rows(macro_rows, value_input_option="USER_ENTERED")

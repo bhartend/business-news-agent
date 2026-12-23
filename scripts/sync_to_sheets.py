@@ -21,6 +21,104 @@ def get_client() -> gspread.Client:
     return gspread.authorize(creds)
 
 
+def ensure_weekly_audit_row(sh: gspread.Spreadsheet, date_str: str) -> None:
+    d = datetime.date.fromisoformat(date_str)
+    week_start = d - datetime.timedelta(days=d.weekday())  # Monday
+    week_end = week_start + datetime.timedelta(days=6)     # Sunday
+    ws_start_str = week_start.isoformat()
+    ws_end_str = week_end.isoformat()
+
+    ws = sh.worksheet("Weekly_Audit")
+    existing_starts = set(ws.col_values(2)[4:])  # Column B, starting Row 5
+    if ws_start_str in existing_starts:
+        print(f"Weekly_Audit already has week starting {ws_start_str}; skipping.")
+        return
+
+    r = 5
+    row_values = [
+        "",  # Col A gutter
+        ws_start_str,
+        ws_end_str,
+        f'=IF(COUNTIFS(Stock_Mentions!$A:$A, ">="&B{r}, Stock_Mentions!$A:$A, "<="&C{r})=0, "", COUNTIFS(Stock_Mentions!$A:$A, ">="&B{r}, Stock_Mentions!$A:$A, "<="&C{r}))',
+        f'=IF(D{r}="", "", COUNTIFS(Stock_Mentions!$A:$A, ">="&B{r}, Stock_Mentions!$A:$A, "<="&C{r}, Stock_Mentions!$G:$G, "*High Signal*"))',
+        f'=IF(D{r}="", "", COUNTIFS(Stock_Mentions!$A:$A, ">="&B{r}, Stock_Mentions!$A:$A, "<="&C{r}, Stock_Mentions!$G:$G, "*Low Signal*"))',
+        f'=IF(D{r}="", "", IFERROR(TEXTJOIN(", ", TRUE, UNIQUE(FILTER(Stock_Mentions!$B:$B, Stock_Mentions!$A:$A>=B{r}, Stock_Mentions!$A:$A<=C{r}))), ""))',
+        f'=IF(D{r}="", "", IFERROR(TEXTJOIN(" | ", TRUE, FILTER(Macro_Catalysts!$B:$B, Macro_Catalysts!$A:$A>=B{r}, Macro_Catalysts!$A:$A<=C{r}, ISNUMBER(SEARCH("Bullish", Macro_Catalysts!$C:$C)))), ""))',
+        f'=IF(D{r}="", "", IFERROR(TEXTJOIN(" | ", TRUE, FILTER(Macro_Catalysts!$B:$B, Macro_Catalysts!$A:$A>=B{r}, Macro_Catalysts!$A:$A<=C{r}, ISNUMBER(SEARCH("Bearish", Macro_Catalysts!$C:$C)))), ""))',
+        "",  # Key_Narrative_Notes (manual)
+    ]
+    ws.insert_row(row_values, index=r, value_input_option="USER_ENTERED")
+    print(f"Inserted new Weekly_Audit row at Row {r} for {ws_start_str} to {ws_end_str}.")
+
+
+def ensure_monthly_audit_row(sh: gspread.Spreadsheet, date_str: str) -> None:
+    d = datetime.date.fromisoformat(date_str)
+    month_label = d.strftime("%Y-%m")
+    start_date = d.replace(day=1)
+    if d.month == 12:
+        end_date = d.replace(year=d.year + 1, month=1, day=1) - datetime.timedelta(days=1)
+    else:
+        end_date = d.replace(month=d.month + 1, day=1) - datetime.timedelta(days=1)
+
+    ws = sh.worksheet("Monthly_Audit")
+    existing_months = set(ws.col_values(2)[4:])  # Column B, starting Row 5
+    if month_label in existing_months:
+        print(f"Monthly_Audit already has {month_label}; skipping.")
+        return
+
+    r = 5
+    row_values = [
+        "",  # Col A gutter
+        month_label,
+        start_date.isoformat(),
+        end_date.isoformat(),
+        f'=IF(COUNTIFS(Stock_Mentions!$A:$A, ">="&C{r}, Stock_Mentions!$A:$A, "<="&D{r})=0, "", COUNTIFS(Stock_Mentions!$A:$A, ">="&C{r}, Stock_Mentions!$A:$A, "<="&D{r}))',
+        f'=IF(E{r}="", "", COUNTIFS(Stock_Mentions!$A:$A, ">="&C{r}, Stock_Mentions!$A:$A, "<="&D{r}, Stock_Mentions!$G:$G, "*High Signal*"))',
+        f'=IF(E{r}="", "", COUNTIFS(Stock_Mentions!$A:$A, ">="&C{r}, Stock_Mentions!$A:$A, "<="&D{r}, Stock_Mentions!$G:$G, "*Low Signal*"))',
+        f'=IF(E{r}="", "", IFERROR(TEXTJOIN(" | ", TRUE, FILTER(Macro_Catalysts!$B:$B, Macro_Catalysts!$A:$A>=C{r}, Macro_Catalysts!$A:$A<=D{r}, ISNUMBER(SEARCH("Bullish", Macro_Catalysts!$C:$C)))), ""))',
+        f'=IF(E{r}="", "", IFERROR(TEXTJOIN(" | ", TRUE, FILTER(Macro_Catalysts!$B:$B, Macro_Catalysts!$A:$A>=C{r}, Macro_Catalysts!$A:$A<=D{r}, ISNUMBER(SEARCH("Bearish", Macro_Catalysts!$C:$C)))), ""))',
+        f'=IF(E{r}="", "", IFERROR(TEXTJOIN(", ", TRUE, UNIQUE(FILTER(Stock_Mentions!$B:$B, Stock_Mentions!$A:$A>=C{r}, Stock_Mentions!$A:$A<=D{r}))), ""))',
+        "",  # Narrative_Shift_Notes (manual)
+    ]
+    ws.insert_row(row_values, index=r, value_input_option="USER_ENTERED")
+    print(f"Inserted new Monthly_Audit row at Row {r} for {month_label}.")
+
+
+def ensure_quarterly_audit_row(sh: gspread.Spreadsheet, date_str: str) -> None:
+    d = datetime.date.fromisoformat(date_str)
+    q = (d.month - 1) // 3 + 1
+    q_label = f"{d.year}-Q{q}"
+    start_month = (q - 1) * 3 + 1
+    start_date = datetime.date(d.year, start_month, 1)
+    if q == 4:
+        end_date = datetime.date(d.year, 12, 31)
+    else:
+        end_date = datetime.date(d.year, start_month + 3, 1) - datetime.timedelta(days=1)
+
+    ws = sh.worksheet("Quarterly_Audit")
+    existing_quarters = set(ws.col_values(2)[4:])  # Column B, starting Row 5
+    if q_label in existing_quarters:
+        print(f"Quarterly_Audit already has {q_label}; skipping.")
+        return
+
+    r = 5
+    row_values = [
+        "",  # Col A gutter
+        q_label,
+        start_date.isoformat(),
+        end_date.isoformat(),
+        f'=IF(COUNTIFS(Stock_Mentions!$A:$A, ">="&C{r}, Stock_Mentions!$A:$A, "<="&D{r})=0, "", COUNTIFS(Stock_Mentions!$A:$A, ">="&C{r}, Stock_Mentions!$A:$A, "<="&D{r}))',
+        f'=IF(E{r}="", "", COUNTIFS(Stock_Mentions!$A:$A, ">="&C{r}, Stock_Mentions!$A:$A, "<="&D{r}, Stock_Mentions!$G:$G, "*High Signal*"))',
+        f'=IF(E{r}="", "", COUNTIFS(Stock_Mentions!$A:$A, ">="&C{r}, Stock_Mentions!$A:$A, "<="&D{r}, Stock_Mentions!$G:$G, "*Low Signal*"))',
+        f'=IF(E{r}="", "", IFERROR(TEXTJOIN(" | ", TRUE, FILTER(Macro_Catalysts!$B:$B, Macro_Catalysts!$A:$A>=C{r}, Macro_Catalysts!$A:$A<=D{r}, ISNUMBER(SEARCH("Bullish", Macro_Catalysts!$C:$C)))), ""))',
+        f'=IF(E{r}="", "", IFERROR(TEXTJOIN(" | ", TRUE, FILTER(Macro_Catalysts!$B:$B, Macro_Catalysts!$A:$A>=C{r}, Macro_Catalysts!$A:$A<=D{r}, ISNUMBER(SEARCH("Bearish", Macro_Catalysts!$C:$C)))), ""))',
+        f'=IF(E{r}="", "", IFERROR(TEXTJOIN(" | ", TRUE, UNIQUE(FILTER(Macro_Catalysts!$B:$B, Macro_Catalysts!$A:$A>=C{r}, Macro_Catalysts!$A:$A<=D{r}))), ""))',
+        "",  # Quarterly_Narrative_Audit (manual)
+    ]
+    ws.insert_row(row_values, index=r, value_input_option="USER_ENTERED")
+    print(f"Inserted new Quarterly_Audit row at Row {r} for {q_label}.")
+
+
 def main() -> None:
     digest_path = Path("data") / f"{TODAY_IST}.json"
     if not digest_path.exists():
@@ -33,7 +131,7 @@ def main() -> None:
     gc = get_client()
     sh = gc.open_by_key(os.environ["GOOGLE_SHEET_ID"])
 
-    # 1. Sync Stock_Mentions (skip if date already logged to prevent duplicates)
+    # 1. Sync Stock_Mentions
     ws_stocks = sh.worksheet("Stock_Mentions")
     existing_stock_dates = set(ws_stocks.col_values(1)[1:])
     if date_str not in existing_stock_dates:
@@ -74,7 +172,7 @@ def main() -> None:
     else:
         print(f"Macro_Catalysts already has data for {date_str}; skipping.")
 
-    # 3. Sync Market_Mood (with dynamic COUNTIFS formulas)
+    # 3. Sync Market_Mood
     ws_mood = sh.worksheet("Market_Mood")
     existing_mood_dates = set(ws_mood.col_values(1)[1:])
     if date_str not in existing_mood_dates:
@@ -90,6 +188,11 @@ def main() -> None:
         print(f"Appended Market_Mood row {next_row} for {date_str}.")
     else:
         print(f"Market_Mood already has data for {date_str}; skipping.")
+
+    # 4. Auto-insert new period rows at Row 5 (latest on top) if needed
+    ensure_weekly_audit_row(sh, date_str)
+    ensure_monthly_audit_row(sh, date_str)
+    ensure_quarterly_audit_row(sh, date_str)
 
 
 if __name__ == "__main__":

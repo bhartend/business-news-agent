@@ -1,3 +1,4 @@
 google-genai>=1.0.0
 google-api-python-client>=2.100.0
-youtube-transcript-api>=1.2.6
+gspread>=6.0.0
+google-auth>=2.0.0

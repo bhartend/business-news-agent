@@ -1,40 +1,56 @@
 {
   "date": "2026-12-23",
-  "market_mood_summary": "The Indian equity market is experiencing downward pressure, missing out on anticipated Christmas 'Santa Rally' momentum amid rising crude oil volatility, FII caution, and broader macroeconomic headwinds. Meanwhile, sector-specific tailwinds are seen in EV stocks, pharmaceuticals, and infrastructure beneficiaries of recent government import duty announcements.",
+  "market_mood_summary": "Indian equity benchmarks traded relatively flat to under pressure as indices recovered from early morning lows. Global geopolitical tensions, rising crude oil prices, and absence of a strong 'Santa Rally' kept investors cautious, while sector-specific actions in PSU Banks, Realty, EMS, and Pharma provided intermittent support.",
   "macro_and_corporate_catalysts": [
     {
-      "headline": "Government Import Duty Announcements & Anti-Dumping Measures",
+      "headline": "Svatantra Microfin Market Debut",
       "impact": "Bullish",
-      "details": "New import duties and anti-dumping measures on Chinese refrigerant and decorative paper imports, along with extended electronics import frameworks for 2027, benefit domestic manufacturers like SRF, Navin Fluorine, Hindalco, Dixon Technologies, Kaynes Technology, and ITC."
+      "details": "Svatantra Microfin listed successfully on BSE and NSE, scaling its consolidated AUM to ₹25,933 crore from an initial ₹5 crore seed capital, backed by strong institutional demand and 2.45x oversubscription."
     },
     {
-      "headline": "Svatantra Microfin IPO Market Debut",
+      "headline": "Government Import Duty Announcements",
       "impact": "Bullish",
-      "details": "Ananya Birla-led Svatantra Microfin listed successfully on the BSE and NSE, growing from ₹5 crore seed capital to a consolidated AUM of ₹25,933 crore, backed by 2.45x oversubscription."
+      "details": "New import-related measures including anti-dumping duties on Chinese refrigerant and decorative paper imports, alongside the extension of the electronics import framework for 2027, benefited domestic manufacturers like SRF, Navin Fluorine, Hindalco, Dixon Technologies, Kaynes Technology, and ITC."
     },
     {
-      "headline": "Nifty Pharma 2026 Outperformance & 2027 Outlook",
-      "impact": "Bullish",
-      "details": "Nifty Pharma surged nearly 40% in 2026, driven by key deals like Sun Pharma's $11.75B Organon acquisition, US tariff developments, and Semaglutide patent expiries."
-    },
-    {
-      "headline": "Rising Crude Oil Prices and Market Correction",
+      "headline": "GST Irregularities Disclosed in Parliament",
       "impact": "Bearish",
-      "details": "Escalating crude oil prices and global supply disruptions are triggering a sell-off in domestic indices (Sensex and Nifty), dampening hopes for a year-end Santa Rally."
+      "details": "The government named 10 entities, including Infosys, Sporta Technologies (Dream11), WinZO, and NHAI, in connection with corporate GST irregularities amidst 21,000 corporate tax evasion cases totaling ₹3.24 lakh crore."
     },
     {
-      "headline": "Telecom ARPU & 5G Plan Revisions",
-      "impact": "Neutral",
-      "details": "Jio discontinued its ₹198 plan, raising entry-level 5G pricing to ₹349, signaling an industry-wide push to improve ARPU with potential tariff hikes of up to 20% expected by late 2027/2028."
+      "headline": "Nifty Pharma 2026 Performance & Outlook",
+      "impact": "Bullish",
+      "details": "Nifty Pharma surged nearly 40% in 2026 driven by key deals, drug launches, US tariff shifts, Semaglutide patent expiries, and Sun Pharma's $11.75 billion Organon acquisition."
+    },
+    {
+      "headline": "Motilal Oswal EMS Sector Report",
+      "impact": "Bullish",
+      "details": "Brokerage maintained a bullish stance on the EMS sector with 'Buy' ratings on 6 stocks, noting up to 35% potential upside led by Kaynes Technology, Dixon Technologies, and others."
     }
   ],
   "panelist_stock_mentions": [
+    {
+      "ticker_or_company": "Kaynes Technology",
+      "channel": "@CNBCAwaaz",
+      "stance": "Buy",
+      "target_or_levels": "Up to 35% upside potential",
+      "rationale": "Motilal Oswal's positive brokerage report and robust growth expectations for the EMS sector.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Dixon Technologies",
+      "channel": "@CNBCAwaaz",
+      "stance": "Buy",
+      "target_or_levels": "N/A",
+      "rationale": "Included in Motilal Oswal's favored EMS stocks list benefiting from manufacturing sector tailwinds.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
     {
       "ticker_or_company": "Olectra Greentech",
       "channel": "@CNBCAwaaz",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Strong rally in EV stocks backed by a robust order book of over 8,000 electric buses and rising government demand.",
+      "rationale": "Surging electric bus orders, including a strong order book of over 8,000 buses backed by government EV push.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -42,7 +58,7 @@
       "channel": "@CNBCAwaaz",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Beneficiary of expanding electric bus business operations and strong tailwinds in the EV mobility sector.",
+      "rationale": "Expanded presence and growing order momentum in the electric bus and commercial EV segment.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -50,15 +66,15 @@
       "channel": "@CNBC-TV18",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Well-positioned to capitalize on large Contract Development and Manufacturing Organization (CDMO) opportunities arising from the China+1 shift.",
+      "rationale": "Well-positioned to capitalize on large contract development and manufacturing organization (CDMO) opportunities from the China+1 shift.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Glenmark Pharmaceuticals",
       "channel": "@CNBC-TV18",
-      "stance": "Hold",
+      "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Upside has been largely driven by overall market appreciation rather than significant earnings-led valuation expansion.",
+      "rationale": "Recent stock upside driven largely by overall market appreciation rather than earnings-led valuation expansion.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -66,7 +82,7 @@
       "channel": "@NDTVProfitIndia",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Beneficiary of newly announced anti-dumping duties on Chinese refrigerant imports protecting domestic production.",
+      "rationale": "Beneficiary of new government anti-dumping duties on chemical and refrigerant imports from China.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -74,39 +90,23 @@
       "channel": "@NDTVProfitIndia",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Direct beneficiary of government trade protection and anti-dumping measures against chemical imports.",
+      "rationale": "Set to gain from protective anti-dumping measures implemented by the government.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "Dixon Technologies",
+      "ticker_or_company": "Hindalco",
       "channel": "@NDTVProfitIndia",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Poised to benefit from the extension of the electronics import framework and localized manufacturing growth.",
+      "rationale": "Poised to benefit from recent import duty announcements impacting the metal sector.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "Kaynes Technology",
+      "ticker_or_company": "ITC",
       "channel": "@NDTVProfitIndia",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Strong positioning to capture upside from government electronics manufacturing policy support.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Zomato",
-      "channel": "@CNBC-TV18",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Under parliamentary and regulatory scrutiny regarding platform advertising fees, restaurant commissions, and discovery algorithms.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Swiggy",
-      "channel": "@CNBC-TV18",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Faced legislative concerns in Rajya Sabha over rising restaurant listing fees and platform visibility costs.",
+      "rationale": "Positively impacted by protective import-related policies regarding decorative paper imports.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     }
   ]

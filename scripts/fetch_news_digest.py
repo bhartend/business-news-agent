@@ -14,13 +14,13 @@ from googleapiclient.discovery import build
 CHANNEL_HANDLES = [
     "@ZeeBusiness",
     "@CNBCAwaaz",
-    "@cnbctv18digital",
+    "@CNBC-TV18",
     "@ETNow",
     "@NDTVProfitIndia",
     "@BizTak",
 ]
 
-MAX_VIDEOS_PER_CHANNEL = 5
+MAX_VIDEOS_PER_CHANNEL = 10
 IST = ZoneInfo("Asia/Kolkata")
 TODAY_IST = datetime.datetime.now(IST).date()
 

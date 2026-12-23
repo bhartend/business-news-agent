@@ -1,67 +1,56 @@
 {
   "date": "2026-12-23",
-  "market_mood_summary": "Indian equity markets experienced a sharp rebound from day's lows, with the Sensex recovering over 500 points and the Nifty reclaiming the 25,400 level. While early session pressure and global uncertainties initially weighed on sentiment, buying interest across select pharma, PSU banking, and realty stocks helped Dalal Street stage a recovery.",
+  "market_mood_summary": "Indian benchmark indices traded cautiously lower with auto and private bank shares dragging benchmarks (Sensex down ~94 points at 82,737 and Nifty down ~39 points at 25,427). Bullion markets experienced sharp corrections as gold fell below the $3,600/oz support level and silver dropped significantly amid US PCE data and Fed rate hike concerns.",
   "macro_and_corporate_catalysts": [
     {
-      "headline": "SEBI Board Revises SME IPO and FPI Disclosure Rules",
+      "headline": "Vedanta Announces ₹3,400 Crore Share Buyback",
       "impact": "Bullish",
-      "details": "SEBI approved lowering SME IPO application amounts to ₹1 lakh, provided relief on promoter lock-in and OFS norms, and removed additional disclosure requirements for FPIs."
+      "details": "Vedanta announced a share buyback of up to ₹3,400 crore, purchasing a maximum of 8 crore shares at ₹425 per share."
     },
     {
-      "headline": "Surge in E-Bus Adoption and Government Scheme Support",
+      "headline": "Olectra Greentech Surges 13% on EV Bus Order Expectations",
       "impact": "Bullish",
-      "details": "E-bus sales share reached 10.01% of all new bus sales in FY27 (April–November), with 5,291 e-buses registered in 8 months, driven by government EV schemes."
+      "details": "Shares surged over 13% driven by the Delhi government's plan to procure over 6,130 electric buses, adding to an order book exceeding 8,000 buses."
     },
     {
-      "headline": "Nifty Pharma Outperformance in 2026",
-      "impact": "Bullish",
-      "details": "Nifty Pharma surged nearly 40% in 2026, supported by key product launches, major corporate deals (such as Sun Pharma's $11.75B Organon acquisition), and CDMO opportunities from the China+1 shift."
-    },
-    {
-      "headline": "Rising Housing Affordability Pressures in Top Cities",
+      "headline": "Svatantra Microfin Lists at 2% Premium",
       "impact": "Neutral",
-      "details": "Knight Frank India's Housing Affordability Index 2026 showed Mumbai affordability at 70% and Delhi at 69%, with developers increasingly concentrating on luxury housing while affordable housing supply shrinks."
+      "details": "Aditya Birla Group's microfinance arm Svatantra Microfin made its market debut, listing at a modest 2% premium on the bourses."
+    },
+    {
+      "headline": "RBI Issues Cyber Defense Warning to Banks",
+      "impact": "Bearish",
+      "details": "The Reserve Bank of India issued a formal warning to commercial banks to bolster their cyber defense frameworks against emerging threats."
+    },
+    {
+      "headline": "Finance Minister Tables Three GST Amendment Bills in Lok Sabha",
+      "impact": "Neutral",
+      "details": "Union Finance Minister Nirmala Sitharaman tabled the Central Goods and Services Tax (Amendment) Bill 2026, UTGST (Amendment) Bill 2026, and IGST (Amendment) Bill 2026."
     }
   ],
   "panelist_stock_mentions": [
     {
-      "ticker_or_company": "BHEL",
-      "channel": "@ETNow",
-      "stance": "Buy",
-      "target_or_levels": "Target: ₹480–500 | Stop Loss: ₹430",
-      "rationale": "Analyst recommendation based on technical chart outlook and anticipated January market recovery.",
-      "noise_vs_signal": "Low Signal (intraday trading call)"
-    },
-    {
-      "ticker_or_company": "Glenmark",
-      "channel": "@ETNow",
-      "stance": "Buy",
-      "target_or_levels": "Target: ₹3,500–3,600 | Stop Loss: ₹3,200",
-      "rationale": "Recommended by technical analyst, supported by broader sector momentum in pharma.",
-      "noise_vs_signal": "Low Signal (intraday trading call)"
-    },
-    {
-      "ticker_or_company": "Kaynes Technology",
-      "channel": "@CNBCAwaaz",
-      "stance": "Buy",
-      "target_or_levels": "N/A",
-      "rationale": "Featured in Motilal Oswal's positive brokerage report on EMS stocks citing strong sectoral growth and robust triggers.",
+      "ticker_or_company": "Vedanta",
+      "channel": "@BizTak",
+      "stance": "Watch",
+      "target_or_levels": "Buyback price: ₹425 per share",
+      "rationale": "Company announced a ₹3,400 crore buyback for up to 8 crore shares; investors evaluating acceptance ratio and current market valuation.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "Dixon Technologies",
-      "channel": "@CNBCAwaaz",
-      "stance": "Buy",
+      "ticker_or_company": "Olectra Greentech",
+      "channel": "@BizTak",
+      "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Included in Motilal Oswal's bullish EMS sector coverage and highlighted as a beneficiary of electronics manufacturing frameworks.",
+      "rationale": "Stock rallied 13% following Delhi's 6,130 EV bus procurement plan, though execution challenges, high valuation, and cash flows remain watchpoints.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "JBM Auto",
-      "channel": "@CNBC-TV18",
-      "stance": "Buy",
-      "target_or_levels": "N/A",
-      "rationale": "Hit 20% upper circuit as e-bus sales and registrations accelerate significantly under government schemes.",
+      "ticker_or_company": "Svatantra Microfin",
+      "channel": "@CNBCAwaaz",
+      "stance": "Watch",
+      "target_or_levels": "Listed at 2% premium",
+      "rationale": "Marked a major milestone as an Aditya Birla Group company entering the public markets as the 5th most profitable entity in the group.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     }
   ]

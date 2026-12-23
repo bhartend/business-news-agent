@@ -151,7 +151,7 @@ def generate_with_retry(client: genai.Client, prompt: str, attempts: int = 3) ->
     for attempt in range(1, attempts + 1):
         try:
             response = client.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-3.5-flash-lite",
                 contents=prompt,
             )
             return response.text.strip()

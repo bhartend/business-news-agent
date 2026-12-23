@@ -9,7 +9,6 @@ from zoneinfo import ZoneInfo
 
 from google import genai
 from googleapiclient.discovery import build
-from youtube_transcript_api import YouTubeTranscriptApi
 
 # Target Indian business news channel handles
 CHANNEL_HANDLES = [
@@ -21,7 +20,7 @@ CHANNEL_HANDLES = [
     "@BizTak",
 ]
 
-MAX_VIDEOS_PER_CHANNEL = 2
+MAX_VIDEOS_PER_CHANNEL = 5
 IST = ZoneInfo("Asia/Kolkata")
 TODAY_IST = datetime.datetime.now(IST).date()
 
@@ -32,17 +31,6 @@ def get_uploads_playlist_id(youtube, handle: str) -> str | None:
     if not items:
         return None
     return items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
-
-
-def fetch_transcript_text(video_id: str) -> str:
-    try:
-        ytt_api = YouTubeTranscriptApi()
-        fetched = ytt_api.fetch(video_id, languages=["en", "hi"])
-        text = " ".join(snippet.text for snippet in fetched)
-        return text[:8000]  # Keep each video concise for fast processing
-    except Exception as e:
-        print(f"No transcript for {video_id}: {e}")
-        return ""
 
 
 def get_todays_videos(youtube, handle: str) -> list[dict]:
@@ -65,16 +53,15 @@ def get_todays_videos(youtube, handle: str) -> list[dict]:
             continue
 
         video_id = snippet["resourceId"]["videoId"]
-        transcript = fetch_transcript_text(video_id)
-        if not transcript:
-            continue
+        title = snippet.get("title", "").strip()
+        description = snippet.get("description", "").strip()
 
         videos.append({
             "channel": handle,
-            "title": snippet["title"],
+            "title": title,
+            "description": description[:1200],
             "url": f"https://www.youtube.com/watch?v={video_id}",
             "published_ist": published_utc.astimezone(IST).strftime("%I:%M %p IST"),
-            "transcript": transcript,
         })
         if len(videos) >= MAX_VIDEOS_PER_CHANNEL:
             break
@@ -83,12 +70,12 @@ def get_todays_videos(youtube, handle: str) -> list[dict]:
 
 def summarize_with_gemini(client: genai.Client, videos: list[dict]) -> dict:
     combined_content = "\n\n---\n\n".join(
-        f"Channel: {v['channel']}\nTitle: {v['title']} ({v['published_ist']})\nURL: {v['url']}\nTranscript:\n{v['transcript']}"
+        f"Channel: {v['channel']}\nTitle: {v['title']} ({v['published_ist']})\nURL: {v['url']}\nDescription:\n{v['description']}"
         for v in videos
     )
 
     prompt = f"""
-You are a disciplined Indian equity research assistant. Analyze these business news transcripts from {TODAY_IST.isoformat()} (handle Hinglish/Hindi seamlessly).
+You are a disciplined Indian equity research assistant. Analyze these business news video titles and descriptions from {TODAY_IST.isoformat()} (handle Hinglish/Hindi seamlessly).
 
 {combined_content}
 
@@ -109,7 +96,7 @@ Return STRICT, valid JSON matching this schema (no markdown fences):
       "channel": "Source channel",
       "stance": "Buy / Sell / Hold / Watch",
       "target_or_levels": "Exact target/stop-loss if stated, else N/A",
-      "rationale": "Brief reason given by anchor/panelist",
+      "rationale": "Brief reason given in title/description",
       "noise_vs_signal": "High Signal (fundamental catalyst) / Low Signal (intraday trading call)"
     }}
   ]
@@ -188,10 +175,10 @@ def main() -> None:
         all_videos.extend(get_todays_videos(youtube, handle))
 
     if not all_videos:
-        print(f"No segments with transcripts found for {TODAY_IST.isoformat()}.")
+        print(f"No segments found for {TODAY_IST.isoformat()}.")
         return
 
-    print(f"Found {len(all_videos)} transcripts. Sending to Gemini...")
+    print(f"Found {len(all_videos)} video descriptions. Sending to Gemini...")
     digest = summarize_with_gemini(gemini_client, all_videos)
 
     out_dir = Path("data")

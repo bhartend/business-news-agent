@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-24",
+  "market_mood_summary": "Wall Street traded with choppy action as Wall St rose led by Nvidia, while persistent inflation data spurred investor caution. Global markets navigated mixed sentiment as economic indicators balance growth drivers against monetary policy concerns.",
+  "macro_and_corporate_catalysts": [
+    {
+      "headline": "Parliamentary Committee questions Aviation Ministry over frequent airline closures",
+      "impact": "Bearish",
+      "details": "A parliamentary committee raised concerns that 11 airlines have shut down over the last 10 years, noting that an airline shuts down every two to three years."
+    },
+    {
+      "headline": "Svatantra Microfin IPO Listing",
+      "impact": "Neutral",
+      "details": "Ananya Birla’s Svatantra Microfin debuts on D-Street after its ₹2,115 crore IPO was subscribed 2.3x with grey market signals pointing to a muted start."
+    },
+    {
+      "headline": "Kwality Wall's India Acquires Go Zero",
+      "impact": "Bullish",
+      "details": "Kwality Wall's India announced the acquisition of Go Zero, marking a significant strategic consolidation and expansion into the health-focused, low-calorie ice cream and frozen dessert segment."
+    },
+    {
+      "headline": "Government Supplementary Demands for Grants FY 2026-27",
+      "impact": "Neutral",
+      "details": "The Centre sought ₹1.57 lakh crore in additional expenditure with a net cash outgo of ₹1.10 lakh crore, debated and replied to by Finance Minister Nirmala Sitharaman in Rajya Sabha."
+    },
+    {
+      "headline": "US Inflation Data Spurs Market Caution",
+      "impact": "Bearish",
+      "details": "Recent inflation data introduced caution among investors, creating choppy trading conditions despite upward momentum in major tech names like Nvidia."
+    }
+  ],
+  "panelist_stock_mentions": [
+    {
+      "ticker_or_company": "Svatantra Microfin",
+      "channel": "@CNBC-TV18",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Company debuts on D-Street following a 2.3x subscription on its ₹2,115 crore IPO amid muted grey market signals.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Kwality Wall's India",
+      "channel": "@CNBC-TV18",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Announced the acquisition of Go Zero to expand footprint in the health-focused and low-calorie dessert market.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Go Zero",
+      "channel": "@CNBC-TV18",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Acquired by Kwality Wall's India, marking a notable startup exit in the ice cream and frozen dessert segment.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Nvidia",
+      "channel": "LiveMint Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Gained on Wall Street helping push equities higher, though broader market action remained choppy amid inflation caution.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    }
+  ]
+}

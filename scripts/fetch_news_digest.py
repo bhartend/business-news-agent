@@ -58,13 +58,11 @@ def get_video_transcript(video_id: str) -> str:
         try:
             transcript = transcript_list.find_transcript(["en", "hi", "en-IN"])
         except Exception:
-            # Fallback to any available auto-generated transcript
             transcript = next(iter(transcript_list))
         fetched = transcript.fetch()
         full_text = " ".join(chunk.text for chunk in fetched if getattr(chunk, "text", ""))
         return " ".join(full_text.split())[:MAX_TRANSCRIPT_CHARS]
     except Exception:
-        # Compatible fallback for older youtube-transcript-api versions (<1.0)
         try:
             raw = YouTubeTranscriptApi.get_transcript(video_id, languages=["en", "hi", "en-IN"])
             full_text = " ".join(item.get("text", "") for item in raw)
@@ -80,7 +78,7 @@ def get_todays_videos(youtube, handle: str) -> list[dict]:
         return []
 
     resp = youtube.playlistItems().list(
-        part="snippet", playlistId=playlist_id, maxResults=25
+        part="snippet", playlistId=playlist_id, maxResults=50
     ).execute()
 
     videos = []
@@ -147,84 +145,174 @@ def fetch_todays_rss_articles() -> list[dict]:
     return articles
 
 
-def generate_with_retry(client: genai.Client, prompt: str, attempts: int = 3) -> str:
+def generate_json_with_retry(client: genai.Client, prompt: str, attempts: int = 3) -> dict:
     for attempt in range(1, attempts + 1):
         try:
             response = client.models.generate_content(
                 model="gemini-3.5-flash-lite",
                 contents=prompt,
             )
-            return response.text.strip()
+            raw_text = response.text.strip()
+            if raw_text.startswith("```"):
+                raw_text = raw_text.strip("`").removeprefix("json").strip()
+            return json.loads(raw_text)
         except Exception as exc:
             if attempt == attempts:
-                raise
+                print(f"Gemini call failed after {attempts} attempts: {exc}")
+                return {}
             wait_sec = 5 * attempt
             print(f"Gemini call failed (attempt {attempt}/{attempts}): {exc}. Retrying in {wait_sec}s...")
             time.sleep(wait_sec)
-    raise RuntimeError("Unreachable retry state")
+    return {}
 
 
-def summarize_with_gemini(
-    client: genai.Client, videos: list[dict], rss_articles: list[dict]
-) -> dict:
+def extract_from_channel(client: genai.Client, handle: str, videos: list[dict]) -> dict:
     yt_block = "\n\n---\n\n".join(
-        f"Channel: {v['channel']}\n"
         f"Title: {v['title']} ({v['published_ist']})\n"
-        f"URL: {v['url']}\n"
         f"Description:\n{v['description']}\n"
         f"Transcript:\n{v['transcript'] or '[No transcript available]'}"
         for v in videos
     )
 
+    prompt = f"""
+You are a disciplined Indian equity research assistant. Extract EVERY stock, company, IPO, or sector ETF mentioned by {handle} on {TODAY_IST.isoformat()} (handle Hindi/Hinglish/English seamlessly).
+
+RULES:
+1. Extract EVERY single stock, company, or index mentioned by any panelist, guest, or anchor—even brief mentions. Do NOT skip any.
+2. Deduplicate only exact duplicate tickers within this channel.
+3. Classify `noise_vs_signal` strictly as:
+   - "High Signal (fundamental catalyst)" for earnings, buybacks, capex, order wins, M&A, policy/regulatory changes, brokerage target revisions, IPO listings, or management shifts.
+   - "Low Signal (intraday / anchor mention)" for chart/technical calls, intraday targets, stop-loss chatter, routine price moves, or brief passing anchor mentions.
+
+=== {handle} VIDEOS & TRANSCRIPTS ===
+{yt_block}
+
+Return STRICT, valid JSON matching this schema (no markdown fences):
+{{
+  "macro_and_corporate_catalysts": [
+    {{
+      "headline": "Short factual event/trigger",
+      "impact": "Bullish / Bearish / Neutral",
+      "details": "Concrete numbers, policy updates, or earnings facts"
+    }}
+  ],
+  "panelist_stock_mentions": [
+    {{
+      "ticker_or_company": "NSE symbol or exact company name",
+      "channel": "{handle}",
+      "stance": "Buy / Sell / Hold / Watch",
+      "target_or_levels": "Exact target/stop-loss if stated, else N/A",
+      "rationale": "Brief reason given",
+      "noise_vs_signal": "High Signal (fundamental catalyst) / Low Signal (intraday / anchor mention)"
+    }}
+  ]
+}}
+"""
+    return generate_json_with_retry(client, prompt)
+
+
+def extract_from_rss(client: genai.Client, rss_articles: list[dict]) -> dict:
     rss_block = "\n".join(
         f"- [{a['source']}] {a['title']} — {a['summary']}"
         for a in rss_articles
     )
 
     prompt = f"""
-You are a disciplined Indian equity research assistant. Analyze ALL business news YouTube segments (with Hindi/Hinglish/English transcripts) AND market-news RSS items from {TODAY_IST.isoformat()}.
+You are a disciplined Indian equity research assistant. Extract EVERY stock, company, IPO, or sector ETF and major macro/corporate catalyst from these market-news RSS items on {TODAY_IST.isoformat()}.
 
-CRITICAL EXHAUSTIVE EXTRACTION RULES:
-1. Extract EVERY SINGLE stock, company, IPO, or sector ETF mentioned anywhere—whether by a panelist, guest, anchor in passing, or RSS headline. Do NOT skip minor or brief mentions.
-2. Deduplicate only exact (ticker_or_company + channel/source) duplicates from the same day.
-3. Classify EVERY item cleanly into `noise_vs_signal`:
-   - Use "High Signal (fundamental catalyst)" ONLY for structural drivers: earnings, buybacks, capex, order wins, M&A, regulatory/policy changes, brokerage target revisions, IPO listings, or management shifts.
-   - Use "Low Signal (intraday / anchor mention)" for technical/chart calls, intraday targets, stop-loss chatter, routine price moves, or brief passing anchor mentions.
+RULES:
+1. Extract EVERY single stock/company mentioned. Do NOT skip brief mentions.
+2. Provide a 2-3 sentence `market_mood_summary` capturing the overall market tone and index drivers.
+3. Classify `noise_vs_signal` strictly as:
+   - "High Signal (fundamental catalyst)"
+   - "Low Signal (intraday / anchor mention)"
 
-=== LEVEL 1: YOUTUBE VIDEOS & TRANSCRIPTS ===
-{yt_block or 'No YouTube videos found today.'}
-
-=== LEVEL 2: MARKET NEWS RSS FEEDS ===
-{rss_block or 'No RSS articles found today.'}
+=== MARKET NEWS RSS FEEDS ===
+{rss_block}
 
 Return STRICT, valid JSON matching this schema (no markdown fences):
 {{
-  "date": "{TODAY_IST.isoformat()}",
-  "market_mood_summary": "2-3 sentences summarizing the overarching market tone, index drivers, and key narratives across TV and news feeds.",
+  "market_mood_summary": "2-3 sentences summarizing the overarching market tone and index drivers.",
   "macro_and_corporate_catalysts": [
     {{
       "headline": "Short factual event/trigger",
       "impact": "Bullish / Bearish / Neutral",
-      "details": "Concrete numbers, policy updates, or earnings facts worth deeper weekend reading"
+      "details": "Concrete numbers, policy updates, or earnings facts"
     }}
   ],
   "panelist_stock_mentions": [
     {{
       "ticker_or_company": "NSE symbol or exact company name",
-      "channel": "Source YouTube handle (e.g., @CNBCAwaaz) or RSS outlet (e.g., Moneycontrol Markets)",
+      "channel": "Exact RSS source name (e.g., LiveMint Markets, Moneycontrol Markets)",
       "stance": "Buy / Sell / Hold / Watch",
       "target_or_levels": "Exact target/stop-loss if stated, else N/A",
-      "rationale": "Brief reason given in transcript, title, or news headline",
+      "rationale": "Brief reason given",
       "noise_vs_signal": "High Signal (fundamental catalyst) / Low Signal (intraday / anchor mention)"
     }}
   ]
 }}
 """
+    return generate_json_with_retry(client, prompt)
 
-    raw_text = generate_with_retry(client, prompt)
-    if raw_text.startswith("```"):
-        raw_text = raw_text.strip("`").removeprefix("json").strip()
-    return json.loads(raw_text)
+
+def summarize_per_source(
+    client: genai.Client,
+    videos_by_channel: dict[str, list[dict]],
+    rss_articles: list[dict],
+) -> dict:
+    all_mentions: list[dict] = []
+    all_catalysts: list[dict] = []
+    seen_mentions: set[tuple[str, str]] = set()
+    seen_catalysts: set[str] = set()
+    mood_summary = ""
+
+    # 1. Process each YouTube channel individually so none get dropped
+    for handle, vids in videos_by_channel.items():
+        if not vids:
+            continue
+        res = extract_from_channel(client, handle, vids)
+        mentions = res.get("panelist_stock_mentions", [])
+        catalysts = res.get("macro_and_corporate_catalysts", [])
+        print(f"  -> {handle}: extracted {len(mentions)} stock mention(s), {len(catalysts)} catalyst(s).")
+
+        for m in mentions:
+            key = (str(m.get("ticker_or_company", "")).strip().lower(), str(m.get("channel", handle)).strip().lower())
+            if key[0] and key not in seen_mentions:
+                seen_mentions.add(key)
+                all_mentions.append(m)
+
+        for c in catalysts:
+            h = str(c.get("headline", "")).strip().lower()
+            if h and h not in seen_catalysts:
+                seen_catalysts.add(h)
+                all_catalysts.append(c)
+
+    # 2. Process RSS feeds in their own call
+    if rss_articles:
+        res = extract_from_rss(client, rss_articles)
+        mood_summary = res.get("market_mood_summary", "").strip()
+        mentions = res.get("panelist_stock_mentions", [])
+        catalysts = res.get("macro_and_corporate_catalysts", [])
+        print(f"  -> RSS Feeds: extracted {len(mentions)} stock mention(s), {len(catalysts)} catalyst(s).")
+
+        for m in mentions:
+            key = (str(m.get("ticker_or_company", "")).strip().lower(), str(m.get("channel", "")).strip().lower())
+            if key[0] and key not in seen_mentions:
+                seen_mentions.add(key)
+                all_mentions.append(m)
+
+        for c in catalysts:
+            h = str(c.get("headline", "")).strip().lower()
+            if h and h not in seen_catalysts:
+                seen_catalysts.add(h)
+                all_catalysts.append(c)
+
+    return {
+        "date": TODAY_IST.isoformat(),
+        "market_mood_summary": mood_summary or "Daily market digest aggregated across YouTube business news channels and financial RSS feeds.",
+        "macro_and_corporate_catalysts": all_catalysts,
+        "panelist_stock_mentions": all_mentions,
+    }
 
 
 def send_email_digest(digest: dict) -> None:
@@ -283,23 +371,23 @@ def main() -> None:
     youtube = build("youtube", "v3", developerKey=youtube_key)
     gemini_client = genai.Client(api_key=gemini_key)
 
-    all_videos = []
+    videos_by_channel: dict[str, list[dict]] = {}
+    total_videos = 0
     for handle in CHANNEL_HANDLES:
         vids = get_todays_videos(youtube, handle)
         print(f"{handle}: {len(vids)} video(s) found today.")
-        all_videos.extend(vids)
+        videos_by_channel[handle] = vids
+        total_videos += len(vids)
 
     rss_articles = fetch_todays_rss_articles()
     print(f"RSS Feeds: {len(rss_articles)} article(s) found today.")
 
-    if not all_videos and not rss_articles:
+    if total_videos == 0 and not rss_articles:
         print(f"No videos or RSS articles found for {TODAY_IST.isoformat()}.")
         return
 
-    print(
-        f"Sending {len(all_videos)} video transcripts + {len(rss_articles)} RSS items to Gemini..."
-    )
-    digest = summarize_with_gemini(gemini_client, all_videos, rss_articles)
+    print("Running per-source extraction with Gemini...")
+    digest = summarize_per_source(gemini_client, videos_by_channel, rss_articles)
 
     out_dir = Path("data")
     out_dir.mkdir(exist_ok=True)

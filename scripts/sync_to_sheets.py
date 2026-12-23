@@ -21,6 +21,18 @@ def get_client() -> gspread.Client:
     return gspread.authorize(creds)
 
 
+def delete_rows_for_date(ws: gspread.Worksheet, date_str: str) -> None:
+    col_a = ws.col_values(1)
+    # Delete bottom-to-top so row indices don't shift
+    rows_to_delete = [
+        i for i, val in enumerate(col_a, start=1) if i > 1 and val == date_str
+    ]
+    for row_idx in reversed(rows_to_delete):
+        ws.delete_rows(row_idx)
+    if rows_to_delete:
+        print(f"Deleted {len(rows_to_delete)} existing row(s) for {date_str} in {ws.title}.")
+
+
 def ensure_weekly_audit_row(sh: gspread.Spreadsheet, date_str: str) -> None:
     d = datetime.date.fromisoformat(date_str)
     week_start = d - datetime.timedelta(days=d.weekday())  # Monday
@@ -127,6 +139,7 @@ def main() -> None:
 
     digest = json.loads(digest_path.read_text(encoding="utf-8"))
     date_str = digest.get("date", TODAY_IST)
+    overwrite = os.environ.get("OVERWRITE_TODAY", "false").lower() == "true"
 
     gc = get_client()
     sh = gc.open_by_key(os.environ["GOOGLE_SHEET_ID"])
@@ -134,6 +147,10 @@ def main() -> None:
     # 1. Sync Stock_Mentions
     ws_stocks = sh.worksheet("Stock_Mentions")
     existing_stock_dates = set(ws_stocks.col_values(1)[1:])
+    if overwrite and date_str in existing_stock_dates:
+        delete_rows_for_date(ws_stocks, date_str)
+        existing_stock_dates.discard(date_str)
+
     if date_str not in existing_stock_dates:
         stock_rows = [
             [
@@ -156,6 +173,10 @@ def main() -> None:
     # 2. Sync Macro_Catalysts
     ws_macro = sh.worksheet("Macro_Catalysts")
     existing_macro_dates = set(ws_macro.col_values(1)[1:])
+    if overwrite and date_str in existing_macro_dates:
+        delete_rows_for_date(ws_macro, date_str)
+        existing_macro_dates.discard(date_str)
+
     if date_str not in existing_macro_dates:
         macro_rows = [
             [
@@ -175,6 +196,10 @@ def main() -> None:
     # 3. Sync Market_Mood
     ws_mood = sh.worksheet("Market_Mood")
     existing_mood_dates = set(ws_mood.col_values(1)[1:])
+    if overwrite and date_str in existing_mood_dates:
+        delete_rows_for_date(ws_mood, date_str)
+        existing_mood_dates.discard(date_str)
+
     if date_str not in existing_mood_dates:
         next_row = len(ws_mood.col_values(1)) + 1
         mood_row = [

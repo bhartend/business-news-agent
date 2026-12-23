@@ -4,7 +4,16 @@ on:
   schedule:
     # 13:30 UTC = 19:00 IST (Mon-Fri)
     - cron: "30 13 * * 1-5"
-  workflow_dispatch: # Allows manual testing anytime
+  workflow_dispatch:
+    inputs:
+      overwrite_today:
+        description: "Overwrite today's existing date rows in Google Sheets"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 
 permissions:
   contents: write
@@ -37,6 +46,7 @@ jobs:
         env:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
+          OVERWRITE_TODAY: ${{ github.event.inputs.overwrite_today || 'false' }}
         run: python scripts/sync_to_sheets.py
 
       - name: Commit daily JSON archive

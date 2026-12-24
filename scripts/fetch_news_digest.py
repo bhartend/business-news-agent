@@ -41,7 +41,27 @@ MAX_TRANSCRIPT_CHARS = 3500
 MAX_RSS_ITEMS_PER_FEED = 20
 
 IST = ZoneInfo("Asia/Kolkata")
-TODAY_IST = datetime.datetime.now(IST).date()
+
+
+def resolve_target_date(
+    now_ist: datetime.datetime | None = None,
+    env_date: str | None = None,
+) -> datetime.date:
+    """Resolve digest target date (IST), honoring TARGET_DATE override or rolling back early-morning runs."""
+    raw = (os.getenv("TARGET_DATE", "") if env_date is None else env_date).strip()
+    if raw:
+        return datetime.date.fromisoformat(raw)
+
+    now_ist = now_ist or datetime.datetime.now(IST)
+    target = now_ist.date()
+    if 0 <= now_ist.hour < 9:
+        target -= datetime.timedelta(days=1)
+        while target.weekday() >= 5:
+            target -= datetime.timedelta(days=1)
+    return target
+
+
+TODAY_IST = resolve_target_date()
 
 
 def normalize_keys(item: dict) -> dict:
@@ -146,26 +166,48 @@ def get_todays_videos(youtube, handle: str, seen_urls: set[str] | None = None) -
     return videos
 
 
+def parse_rss_entry_date(entry) -> datetime.datetime | None:
+    """Parse an RSS/Atom entry publish date as IST datetime, falling back to feedparser structs."""
+    pub_raw = entry.get("published") or entry.get("updated") or ""
+    if pub_raw:
+        try:
+            pub_dt = parsedate_to_datetime(pub_raw)
+            if pub_dt.tzinfo is None:
+                pub_dt = pub_dt.replace(tzinfo=datetime.timezone.utc)
+            return pub_dt.astimezone(IST)
+        except Exception:
+            pass
+
+    for field in ("published_parsed", "updated_parsed"):
+        parsed_struct = entry.get(field)
+        if parsed_struct:
+            try:
+                return datetime.datetime(*parsed_struct[:6], tzinfo=datetime.timezone.utc).astimezone(IST)
+            except Exception:
+                pass
+    return None
+
+
 def fetch_todays_rss_articles() -> list[dict]:
     """Pull same-day headlines and clean text snippets from Indian financial RSS feeds."""
     articles = []
     seen_urls: set[str] = set()
     for source_name, feed_url in RSS_FEEDS.items():
+        kept = 0
+        skipped_date = 0
+        skipped_dup = 0
         try:
             parsed = feedparser.parse(feed_url)
-            count = 0
             for entry in parsed.entries:
                 pub_raw = entry.get("published") or entry.get("updated") or ""
-                if not pub_raw:
+                pub_dt_ist = parse_rss_entry_date(entry)
+                if pub_dt_ist is None:
+                    if pub_raw:
+                        print(f"Skipping RSS item from {source_name}: unparseable date {pub_raw!r}")
+                    skipped_date += 1
                     continue
-                try:
-                    pub_dt = parsedate_to_datetime(pub_raw)
-                    if pub_dt.tzinfo is None:
-                        pub_dt = pub_dt.replace(tzinfo=datetime.timezone.utc)
-                    if pub_dt.astimezone(IST).date() != TODAY_IST:
-                        continue
-                except Exception:
-                    print(f"Skipping RSS item from {source_name}: unparseable date {pub_raw!r}")
+                if pub_dt_ist.date() != TODAY_IST:
+                    skipped_date += 1
                     continue
 
                 title = entry.get("title", "").strip()
@@ -175,6 +217,7 @@ def fetch_todays_rss_articles() -> list[dict]:
                 link = entry.get("link", "").strip()
                 norm_url = normalize_url(link)
                 if norm_url and norm_url in seen_urls:
+                    skipped_dup += 1
                     continue
                 if norm_url:
                     seen_urls.add(norm_url)
@@ -187,10 +230,15 @@ def fetch_todays_rss_articles() -> list[dict]:
                     "title": title,
                     "summary": clean_summary[:500],
                     "url": link,
+                    "published_ist": pub_dt_ist.strftime("%I:%M %p IST"),
                 })
-                count += 1
-                if count >= MAX_RSS_ITEMS_PER_FEED:
+                kept += 1
+                if kept >= MAX_RSS_ITEMS_PER_FEED:
                     break
+            print(
+                f"  RSS [{source_name}]: kept={kept}, skipped_date={skipped_date}, "
+                f"skipped_dup={skipped_dup} (entries={len(parsed.entries)})"
+            )
         except Exception as exc:
             print(f"Warning: failed to fetch RSS feed {source_name}: {exc}")
     return articles
@@ -358,11 +406,33 @@ def summarize_per_source(
                 seen_catalysts.add(h)
                 all_catalysts.append(c)
 
+    fetched_items = [
+        {
+            "type": "youtube",
+            "source": v.get("channel", handle),
+            "title": v.get("title", ""),
+            "url": v.get("url", ""),
+            "published_ist": v.get("published_ist", ""),
+        }
+        for handle, vids in videos_by_channel.items()
+        for v in vids
+    ] + [
+        {
+            "type": "rss",
+            "source": a.get("source", ""),
+            "title": a.get("title", ""),
+            "url": a.get("url", ""),
+            "published_ist": a.get("published_ist", ""),
+        }
+        for a in rss_articles
+    ]
+
     return {
         "date": TODAY_IST.isoformat(),
         "market_mood_summary": mood_summary or "Daily market digest aggregated across YouTube business news channels and financial RSS feeds.",
         "macro_and_corporate_catalysts": all_catalysts,
         "panelist_stock_mentions": all_mentions,
+        "fetched_items": fetched_items,
     }
 
 
@@ -417,6 +487,7 @@ def send_email_digest(digest: dict) -> None:
 
 
 def main() -> None:
+    print(f"Target digest date (IST): {TODAY_IST.isoformat()}")
     youtube_key = os.environ["YOUTUBE_API_KEY"]
     gemini_key = os.environ["GEMINI_API_KEY"]
 

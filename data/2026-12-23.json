@@ -592,7 +592,7 @@
       "stance": "Buy",
       "target_or_levels": "Record date: Dec 30, 2026",
       "rationale": "Declared an interim dividend of ₹3 per share (30% of face value) for FY27.",
-      "Noise_vs_signal": "High Signal (fundamental catalyst)"
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
     }
   ]
 }

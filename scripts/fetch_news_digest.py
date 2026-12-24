@@ -27,6 +27,8 @@ CHANNEL_HANDLES = [
 ]
 
 # Target Indian market news RSS feeds (Level 2)
+# Note: Read-only check (2026-12-24) found Moneycontrol feeds stale since Apr/Jun 2024
+# and NDTV Profit returning HTTP 403 (Akamai). Kept here pending replacement URLs.
 RSS_FEEDS = {
     "Moneycontrol Markets": "https://www.moneycontrol.com/rss/marketreports.xml",
     "Moneycontrol Business": "https://www.moneycontrol.com/rss/business.xml",
@@ -36,9 +38,12 @@ RSS_FEEDS = {
     "NDTV Profit": "https://www.ndtvprofit.com/feed",
 }
 
-MAX_VIDEOS_PER_CHANNEL = 10
-MAX_TRANSCRIPT_CHARS = 3500
-MAX_RSS_ITEMS_PER_FEED = 20
+TRANSCRIPT_CHUNK_CHARS = 12000
+TRANSCRIPT_CHUNK_OVERLAP = 400
+VIDEO_BATCH_SIZE = 8
+GEMINI_CALL_PAUSE_SEC = 3
+MAX_RSS_ITEMS_PER_FEED = 100
+MAX_SAMPLE_DATES = 3
 
 IST = ZoneInfo("Asia/Kolkata")
 
@@ -100,7 +105,7 @@ def get_uploads_playlist_id(youtube, handle: str) -> str | None:
 
 
 def get_video_transcript(video_id: str) -> str:
-    """Fetch Hindi/English manual or auto-generated transcript; fallback gracefully."""
+    """Fetch full Hindi/English manual or auto-generated transcript; fallback gracefully."""
     try:
         transcript_list = YouTubeTranscriptApi().list(video_id)
         try:
@@ -109,12 +114,12 @@ def get_video_transcript(video_id: str) -> str:
             transcript = next(iter(transcript_list))
         fetched = transcript.fetch()
         full_text = " ".join(chunk.text for chunk in fetched if getattr(chunk, "text", ""))
-        return " ".join(full_text.split())[:MAX_TRANSCRIPT_CHARS]
+        return " ".join(full_text.split())
     except Exception:
         try:
             raw = YouTubeTranscriptApi.get_transcript(video_id, languages=["en", "hi", "en-IN"])
             full_text = " ".join(item.get("text", "") for item in raw)
-            return " ".join(full_text.split())[:MAX_TRANSCRIPT_CHARS]
+            return " ".join(full_text.split())
         except Exception:
             return ""
 
@@ -125,44 +130,66 @@ def get_todays_videos(youtube, handle: str, seen_urls: set[str] | None = None) -
         print(f"Skipping {handle}: channel not found.")
         return []
 
-    resp = youtube.playlistItems().list(
-        part="snippet", playlistId=playlist_id, maxResults=50
-    ).execute()
-
     if seen_urls is None:
         seen_urls = set()
 
     videos = []
-    for item in resp.get("items", []):
-        snippet = item["snippet"]
-        published_utc = datetime.datetime.fromisoformat(
-            snippet["publishedAt"].replace("Z", "+00:00")
-        )
-        if published_utc.astimezone(IST).date() != TODAY_IST:
-            continue
+    page_token: str | None = None
+    reached_older_date = False
 
-        video_id = snippet["resourceId"]["videoId"]
-        video_url = f"https://www.youtube.com/watch?v={video_id}"
-        norm_url = normalize_url(video_url)
-        if norm_url and norm_url in seen_urls:
-            continue
-        if norm_url:
-            seen_urls.add(norm_url)
+    while not reached_older_date:
+        req_kwargs = {
+            "part": "snippet",
+            "playlistId": playlist_id,
+            "maxResults": 50,
+        }
+        if page_token:
+            req_kwargs["pageToken"] = page_token
+        resp = youtube.playlistItems().list(**req_kwargs).execute()
 
-        title = snippet.get("title", "").strip()
-        description = snippet.get("description", "").strip()
-        transcript_text = get_video_transcript(video_id)
-
-        videos.append({
-            "channel": handle,
-            "title": title,
-            "description": description[:1000],
-            "transcript": transcript_text,
-            "url": video_url,
-            "published_ist": published_utc.astimezone(IST).strftime("%I:%M %p IST"),
-        })
-        if len(videos) >= MAX_VIDEOS_PER_CHANNEL:
+        items = resp.get("items", [])
+        if not items:
             break
+
+        for item in items:
+            snippet = item["snippet"]
+            published_utc = datetime.datetime.fromisoformat(
+                snippet["publishedAt"].replace("Z", "+00:00")
+            )
+            published_ist = published_utc.astimezone(IST)
+            pub_date_ist = published_ist.date()
+
+            if pub_date_ist < TODAY_IST:
+                reached_older_date = True
+                break
+            if pub_date_ist > TODAY_IST:
+                continue
+
+            video_id = snippet["resourceId"]["videoId"]
+            video_url = f"https://www.youtube.com/watch?v={video_id}"
+            norm_url = normalize_url(video_url)
+            if norm_url and norm_url in seen_urls:
+                continue
+            if norm_url:
+                seen_urls.add(norm_url)
+
+            title = snippet.get("title", "").strip()
+            description = snippet.get("description", "").strip()
+            transcript_text = get_video_transcript(video_id)
+
+            videos.append({
+                "channel": handle,
+                "title": title,
+                "description": description[:1000],
+                "transcript": transcript_text,
+                "url": video_url,
+                "published_ist": published_ist.strftime("%I:%M %p IST"),
+            })
+
+        page_token = resp.get("nextPageToken")
+        if not page_token:
+            break
+
     return videos
 
 
@@ -196,17 +223,34 @@ def fetch_todays_rss_articles() -> list[dict]:
         kept = 0
         skipped_date = 0
         skipped_dup = 0
+        sample_skipped_dates: list[str] = []
         try:
             parsed = feedparser.parse(feed_url)
+            status = getattr(parsed, "status", None)
+            if status is not None and status >= 400:
+                print(f"  Warning: RSS [{source_name}] returned HTTP {status} (url={feed_url})")
+            elif not parsed.entries:
+                bozo_exc = getattr(parsed, "bozo_exception", None)
+                print(
+                    f"  Warning: RSS [{source_name}] returned 0 entries "
+                    f"(status={status}, bozo={bozo_exc}, url={feed_url})"
+                )
+
             for entry in parsed.entries:
                 pub_raw = entry.get("published") or entry.get("updated") or ""
                 pub_dt_ist = parse_rss_entry_date(entry)
                 if pub_dt_ist is None:
                     if pub_raw:
                         print(f"Skipping RSS item from {source_name}: unparseable date {pub_raw!r}")
+                        if len(sample_skipped_dates) < MAX_SAMPLE_DATES:
+                            sample_skipped_dates.append(f"raw={pub_raw!r} (unparseable)")
                     skipped_date += 1
                     continue
                 if pub_dt_ist.date() != TODAY_IST:
+                    if len(sample_skipped_dates) < MAX_SAMPLE_DATES:
+                        sample_skipped_dates.append(
+                            f"raw={pub_raw!r} -> {pub_dt_ist.strftime('%Y-%m-%d %H:%M IST')}"
+                        )
                     skipped_date += 1
                     continue
 
@@ -239,6 +283,8 @@ def fetch_todays_rss_articles() -> list[dict]:
                 f"  RSS [{source_name}]: kept={kept}, skipped_date={skipped_date}, "
                 f"skipped_dup={skipped_dup} (entries={len(parsed.entries)})"
             )
+            if kept == 0 and sample_skipped_dates:
+                print(f"  RSS [{source_name}] sample skipped dates: {sample_skipped_dates}")
         except Exception as exc:
             print(f"Warning: failed to fetch RSS feed {source_name}: {exc}")
     return articles
@@ -265,9 +311,54 @@ def generate_json_with_retry(client: genai.Client, prompt: str, attempts: int = 
     return {}
 
 
+def chunk_text(
+    text: str,
+    chunk_size: int = TRANSCRIPT_CHUNK_CHARS,
+    overlap: int = TRANSCRIPT_CHUNK_OVERLAP,
+) -> list[str]:
+    """Split long transcript text into overlapping chunks without truncating content."""
+    if not text:
+        return [""]
+    if len(text) <= chunk_size:
+        return [text]
+    step = max(chunk_size - overlap, 1)
+    chunks = []
+    start = 0
+    while start < len(text):
+        end = start + chunk_size
+        chunks.append(text[start:end])
+        if end >= len(text):
+            break
+        start += step
+    return chunks
+
+
+def build_video_batches(
+    videos: list[dict],
+    batch_size: int = VIDEO_BATCH_SIZE,
+    chunk_size: int = TRANSCRIPT_CHUNK_CHARS,
+    overlap: int = TRANSCRIPT_CHUNK_OVERLAP,
+) -> list[list[dict]]:
+    """Expand long video transcripts into overlapping chunks and group into fixed-size batches."""
+    expanded: list[dict] = []
+    for v in videos:
+        chunks = chunk_text(v.get("transcript", ""), chunk_size=chunk_size, overlap=overlap)
+        if len(chunks) == 1:
+            expanded.append(v)
+        else:
+            total = len(chunks)
+            for idx, chunk in enumerate(chunks, start=1):
+                item = dict(v)
+                item["transcript"] = chunk
+                item["chunk_label"] = f"part {idx}/{total}"
+                expanded.append(item)
+    return [expanded[i:i + batch_size] for i in range(0, len(expanded), batch_size)]
+
+
 def extract_from_channel(client: genai.Client, handle: str, videos: list[dict]) -> dict:
     yt_block = "\n\n---\n\n".join(
-        f"Title: {v['title']} ({v['published_ist']})\n"
+        f"Title: {v['title']} ({v['published_ist']}"
+        f"{', ' + v['chunk_label'] if v.get('chunk_label') else ''})\n"
         f"Description:\n{v['description']}\n"
         f"Transcript:\n{v['transcript'] or '[No transcript available]'}"
         for v in videos
@@ -364,18 +455,14 @@ def summarize_per_source(
     seen_mentions: set[tuple[str, str]] = set()
     seen_catalysts: set[str] = set()
     mood_summary = ""
+    gemini_calls = 0
 
-    # 1. Process each YouTube channel individually so none get dropped
-    for handle, vids in videos_by_channel.items():
-        if not vids:
-            continue
-        res = normalize_keys(extract_from_channel(client, handle, vids))
-        mentions = [normalize_keys(m) for m in res.get("panelist_stock_mentions", []) if isinstance(m, dict)]
-        catalysts = [normalize_keys(c) for c in res.get("macro_and_corporate_catalysts", []) if isinstance(c, dict)]
-        print(f"  -> {handle}: extracted {len(mentions)} stock mention(s), {len(catalysts)} catalyst(s).")
-
+    def _merge_results(mentions: list[dict], catalysts: list[dict], default_channel: str) -> None:
         for m in mentions:
-            key = (str(m.get("ticker_or_company", "")).strip().lower(), str(m.get("channel", handle)).strip().lower())
+            key = (
+                str(m.get("ticker_or_company", "")).strip().lower(),
+                str(m.get("channel", default_channel)).strip().lower(),
+            )
             if key[0] and key not in seen_mentions:
                 seen_mentions.add(key)
                 all_mentions.append(m)
@@ -386,25 +473,46 @@ def summarize_per_source(
                 seen_catalysts.add(h)
                 all_catalysts.append(c)
 
+    # 1. Process each YouTube channel in chunked batches so none get truncated or dropped
+    for handle, vids in videos_by_channel.items():
+        if not vids:
+            continue
+        batches = build_video_batches(vids)
+        total_chunk_items = sum(len(b) for b in batches)
+        channel_mentions = 0
+        channel_catalysts = 0
+        for batch_idx, batch in enumerate(batches, start=1):
+            if gemini_calls > 0:
+                time.sleep(GEMINI_CALL_PAUSE_SEC)
+            res = normalize_keys(extract_from_channel(client, handle, batch))
+            gemini_calls += 1
+            mentions = [normalize_keys(m) for m in res.get("panelist_stock_mentions", []) if isinstance(m, dict)]
+            catalysts = [normalize_keys(c) for c in res.get("macro_and_corporate_catalysts", []) if isinstance(c, dict)]
+            channel_mentions += len(mentions)
+            channel_catalysts += len(catalysts)
+            _merge_results(mentions, catalysts, handle)
+            if len(batches) > 1:
+                print(
+                    f"    - {handle} batch {batch_idx}/{len(batches)} "
+                    f"({len(batch)} item(s)): {len(mentions)} mention(s), {len(catalysts)} catalyst(s)."
+                )
+        print(
+            f"  -> {handle}: {len(vids)} video(s) ({total_chunk_items} chunk item(s), "
+            f"{len(batches)} batch(es)) -> extracted {channel_mentions} stock mention(s), "
+            f"{channel_catalysts} catalyst(s)."
+        )
+
     # 2. Process RSS feeds in their own call
     if rss_articles:
+        if gemini_calls > 0:
+            time.sleep(GEMINI_CALL_PAUSE_SEC)
         res = normalize_keys(extract_from_rss(client, rss_articles))
+        gemini_calls += 1
         mood_summary = str(res.get("market_mood_summary", "")).strip()
         mentions = [normalize_keys(m) for m in res.get("panelist_stock_mentions", []) if isinstance(m, dict)]
         catalysts = [normalize_keys(c) for c in res.get("macro_and_corporate_catalysts", []) if isinstance(c, dict)]
         print(f"  -> RSS Feeds: extracted {len(mentions)} stock mention(s), {len(catalysts)} catalyst(s).")
-
-        for m in mentions:
-            key = (str(m.get("ticker_or_company", "")).strip().lower(), str(m.get("channel", "")).strip().lower())
-            if key[0] and key not in seen_mentions:
-                seen_mentions.add(key)
-                all_mentions.append(m)
-
-        for c in catalysts:
-            h = str(c.get("headline", "")).strip().lower()
-            if h and h not in seen_catalysts:
-                seen_catalysts.add(h)
-                all_catalysts.append(c)
+        _merge_results(mentions, catalysts, "")
 
     fetched_items = [
         {

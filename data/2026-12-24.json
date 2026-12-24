@@ -1,272 +1,214 @@
 {
   "date": "2026-12-24",
-  "market_mood_summary": "Global equities found some festive relief following a US-China trade truce extension, though Indian markets faced downward pressure dragged by foreign institutional selling, sticky inflation above RBI tolerance bands, and elevated crude prices above $90/bbl. Defensive sectors like pharmaceuticals outperformed while rate-sensitive sectors, IT, and FMCG experienced weekly losses and tightening liquidity conditions.",
+  "market_mood_summary": "Indian equity markets are experiencing downward pressure, with benchmark indices extending weekly losses due to persistent foreign investor selling, elevated crude oil prices, and rising bond yields. Defensive sectors like pharma outperformed, while IT and FMCG dragged sentiment lower amid cautious Q3 earnings previews and macroeconomic headwinds.",
   "macro_and_corporate_catalysts": [
     {
-      "headline": "Banking Reforms Bill and regulatory updates introduced",
+      "headline": "Gwalior Telecom Manufacturing Zone Investment",
+      "impact": "Bullish",
+      "details": "29 companies reached Gwalior, Madhya Pradesh, to explore investment opportunities in the Telecom Manufacturing Zone, boosting manufacturing and employment."
+    },
+    {
+      "headline": "IndusInd Bank New Management Interview",
+      "impact": "Bullish",
+      "details": "New MD & CEO Rajiv Anand outlined growth plans, business strategy, and steps taken to move past earlier challenges in his first Hindi TV interview."
+    },
+    {
+      "headline": "Free Trade Agreements (FTAs) Boosting Garment Exports",
+      "impact": "Bullish",
+      "details": "Readymade garment exporters expect order books to grow by up to 25% within a year driven by strong international queries following FTA implementations."
+    },
+    {
+      "headline": "Upcoming Regulatory & Banking Rule Changes",
       "impact": "Neutral",
-      "details": "Ongoing legislative developments related to banking sector reforms and cyber fraud prevention frameworks."
+      "details": "New rules regarding banking, UPI, credit cards, and RBI guidelines are set to take effect starting January 1, 2027."
     },
     {
-      "headline": "Government relief measures for new airlines",
-      "impact": "Bullish",
-      "details": "Regulatory and economic support announced for new entrants in the aviation sector."
-    },
-    {
-      "headline": "Telecom Manufacturing Zone groundbreaking in Gwalior",
-      "impact": "Bullish",
-      "details": "Union Home Minister Amit Shah laid the foundation stone for a new Telecom Manufacturing Zone in Gwalior, Madhya Pradesh to boost domestic telecom manufacturing."
-    },
-    {
-      "headline": "Zydus Lifesciences signs MoU for Life Science University at Vibrant Gujarat Summit",
-      "impact": "Bullish",
-      "details": "Zydus Lifesciences has signed an MoU with the Gujarat government to establish a Life Science University, as part of investments leading up to the Vibrant Gujarat Global Summit."
-    },
-    {
-      "headline": "Surge in Refurbished and AI Smartphone Sales in India",
-      "impact": "Bullish",
-      "details": "In 2026, sales of AI-featured refurbished smartphones surged by 204%, smartphones priced above ₹50,000 grew by 95%, and foldable smartphones grew by 36% in India."
-    },
-    {
-      "headline": "US and China extend trade truce",
-      "impact": "Bullish",
-      "details": "The trade truce between the US and China has been extended by six months until July."
-    },
-    {
-      "headline": "Proposed FDI cap hike in PSU banks",
-      "impact": "Bullish",
-      "details": "The government has proposed raising the Foreign Direct Investment (FDI) cap in Public Sector Undertaking (PSU) banks to 49%."
-    },
-    {
-      "headline": "CSB Bank cyberattack admission",
+      "headline": "Sundaram Clayton Boardroom & Management Dispute",
       "impact": "Bearish",
-      "details": "CSB Bank has formally admitted to experiencing a cyberattack."
+      "details": "R Ananda Krishnan resigned from Sundaram Clayton alleging that ongoing TVS family disputes distracted Managing Director Lakshmi Venu from company affairs; SEBI has also flagged issues regarding the appointment of Company Secretary PD Dev Kishan."
     },
     {
-      "headline": "Sundaram-Clayton board exit amid TVS family feud",
+      "headline": "India Market Capitalisation-to-GDP Ratio Crosses 150%",
       "impact": "Neutral",
-      "details": "A Sundaram-Clayton director has quit amid ongoing tensions related to the TVS family feud."
+      "details": "The Buffett Indicator for Dalal Street surpassed 150%, approaching levels last seen nearly two decades ago and sparking debates on market valuations and potential overvaluation."
     },
     {
-      "headline": "Bondata Engineering Bags BharatNet Order",
-      "impact": "Bullish",
-      "details": "Secured a major BharatNet order valued at ₹5,601 crore."
-    },
-    {
-      "headline": "Panacea Biotec Secures UNICEF Contract",
-      "impact": "Bullish",
-      "details": "Secured a contract from UNICEF valued at $37.68 million."
-    },
-    {
-      "headline": "Swan Defence Wins Export Order",
-      "impact": "Bullish",
-      "details": "Won a major export order, reported in stocks-in-focus."
-    },
-    {
-      "headline": "US Proposed Export Controls Modernization Act of 2026",
+      "headline": "Proposed Criminal Liability for Social Media Platforms",
       "impact": "Bearish",
-      "details": "Threatens tighter restrictions on advanced semiconductor chips and chipmaking equipment headed to China, with potential ripple effects on data center verification requirements."
+      "details": "The Indian government introduced a new consultation paper proposing criminal liability for social media platforms and Big Tech firms failing to comply with online safety rules, questioned by Union Minister Ashwini Vaishnaw."
     },
     {
-      "headline": "MeitY Issues New Consultation Paper For AI Framework In India",
+      "headline": "Nvidia $3 Trillion Peak-to-Trough Wipeout & AI Software Comeback",
       "impact": "Neutral",
-      "details": "Ministry of Electronics and Information Technology (MeitY) released a new consultation paper outlining a regulatory and governance framework for Artificial Intelligence in India."
+      "details": "Reflecting on 2026 AI market trends, Nvidia faced a massive peak-to-trough valuation wipeout alongside shifting market sentiment questioning AI productivity worth and software's market comeback."
     },
     {
-      "headline": "UBS India Identifies Top Sectoral Bets For 2027",
-      "impact": "Bullish",
-      "details": "UBS Global Research highlights data centres, defence, power equipment, and grid electrification (low and medium-voltage) as key growth sectors for 2027, driven by strong order books and earnings acceleration."
-    },
-    {
-      "headline": "YES Bank share price crosses ₹20 mark amid stake increase consideration by Japanese financial group and AT-1 bonds legal matter",
-      "impact": "Bullish",
-      "details": "YES Bank shares crossed the ₹20 milestone for the first time in over two months. A large Japanese financial group is considering further increasing its stake, while the bank also manages an ongoing legal matter regarding AT-1 bonds worth ₹8,415 crore."
-    },
-    {
-      "headline": "Indian equity benchmarks decline sharply, extending losing streak",
-      "impact": "Bearish",
-      "details": "BSE Sensex fell 786 points (0.95%) to close at 82,179, and NSE Nifty 50 dropped 246 points (0.96%) to close at 25,280 on December 24, marking a second consecutive losing week with over 45 Nifty constituents ending in the red."
-    },
-    {
-      "headline": "Telecom operators revise entry-level unlimited 5G prepaid plans",
+      "headline": "RBI Bulletin Q3 Economic Outlook and Risks",
       "impact": "Neutral",
-      "details": "Reliance Jio removed its ₹198 unlimited 5G prepaid plan, making the ₹349 plan its cheapest option. Vodafone Idea (Vi) increased its starting unlimited 5G plan price from ₹299 to ₹349 in select telecom circles."
+      "details": "RBI bulletin points to resilient economic momentum in India during Q3 supported by strong merchandise exports, moderate current account deficit, and improving FPI inflows, though inflationary pressures remain broad-based and global risks include tight liquidity, elevated public debt, and AI investment uncertainty."
     },
     {
-      "headline": "US-China Trade Truce Extension",
+      "headline": "IBM Ultimatum on H-1B Visas",
+      "impact": "Bearish",
+      "details": "IBM gave US-based employees on H-1B visas and green card pathways an ultimatum to relocate outside the US or leave by December 31, ending sponsorship for most consulting roles."
+    },
+    {
+      "headline": "GST Amendment Bills Support in Parliament",
       "impact": "Bullish",
-      "details": "Washington and Beijing agreed to extend their trade truce, boosting Wall Street indices (Dow +0.26%, S&P 500 +0.24%, Nasdaq +0.33%) and easing immediate supply-chain concerns."
+      "details": "BJP MP Nishikant Dubey backed the CGST, IGST, and UTGST bills, highlighting startup, MSME, and small business ease of operation changes."
     },
     {
-      "headline": "India November Inflation and Bond Yields",
-      "impact": "Bearish",
-      "details": "November inflation hit 6.17%, staying above the RBI tolerance ceiling for a second straight month, pushing the benchmark 2036 bond yield up 5 bps to 7.2706% amid crude oil remaining above $90."
+      "headline": "MeitY AI Framework Consultation Paper",
+      "impact": "Neutral",
+      "details": "The Ministry of Electronics and Information Technology (MeitY) issued a new consultation paper regarding the AI framework in India."
     },
     {
-      "headline": "Indian Rupee Weakness",
+      "headline": "UBS India Sectoral Outlook for 2027",
+      "impact": "Bullish",
+      "details": "UBS Global Research highlighted data centres, defence, power equipment, and grid electrification as top sectoral bets for earnings acceleration and order execution in 2027."
+    },
+    {
+      "headline": "Banking system liquidity crunch and rising interbank borrowing costs",
       "impact": "Bearish",
-      "details": "The Indian rupee settled at 92.93 per dollar, logging its sharpest weekly fall in sixteen weeks due to firm oil prices, stronger dollar demand, and royalty/dividend corporate outflows."
+      "details": "Availability of money in the banking system has fallen to a multi-year low, causing short-term interbank borrowing rates to rise sharply."
+    },
+    {
+      "headline": "Indian equity indices decline sharply on selling pressure",
+      "impact": "Bearish",
+      "details": "Sensex fell 786 points (0.95%) to close at 82,179, while Nifty 50 dropped 246 points (0.96%) to close at 25,280, extending losses for a second consecutive week."
+    },
+    {
+      "headline": "Telecom operators revise 5G tariff plans upwards",
+      "impact": "Bullish",
+      "details": "Reliance Jio discontinued its ₹198 unlimited 5G plan, making ₹349 its cheapest option, while Vodafone Idea increased starting unlimited 5G plan prices from ₹299 to ₹349."
+    },
+    {
+      "headline": "SEBI proposes extending automated trading restrictions to all UPSI events",
+      "impact": "Neutral",
+      "details": "The Securities and Exchange Board of India proposed expanding automatic trading restrictions to cover all unpublished price-sensitive information, including mergers, acquisitions, and fundraising."
+    },
+    {
+      "headline": "India November inflation prints above RBI tolerance ceiling",
+      "impact": "Bearish",
+      "details": "November inflation hit 6.17%, staying above the Reserve Bank of India's tolerance ceiling for a second consecutive month alongside surging crude prices near $90 per barrel."
+    },
+    {
+      "headline": "CDSL crosses 20 crore active demat accounts milestone",
+      "impact": "Bullish",
+      "details": "Central Depository Services (India) Ltd touched the milestone of 20 crore demat accounts, underscoring strong retail investor participation and structural leadership."
     }
   ],
   "panelist_stock_mentions": [
     {
-      "ticker_or_company": "Zydus Lifesciences",
+      "ticker_or_company": "IndusInd Bank",
+      "channel": "@ZeeBusiness",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "New management transition, strategic roadmap, and business growth plans discussed by CEO Rajiv Anand with Anil Singhvi.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Bharat Electronics Ltd (BEL)",
       "channel": "@CNBCAwaaz",
-      "stance": "Buy",
+      "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Signed a major MoU for establishing a Life Science University at the Vibrant Gujarat Global Summit and focusing on pharma/biotech expansion.",
+      "rationale": "Mentioned regarding recent order flows and updates.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "CSB Bank",
+      "ticker_or_company": "Vedanta",
+      "channel": "@CNBCAwaaz",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Discussed in context of Vedanta Aluminium and corporate buyback developments.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Keystone Realtors",
+      "channel": "@CNBCAwaaz",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Mentioned in corporate business news coverage.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Coforge",
+      "channel": "@CNBCAwaaz",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Covered under routine IT sector and stock market updates.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "IIFL Finance",
+      "channel": "@CNBCAwaaz",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Mentioned in financial and banking sector coverage.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Anant Raj",
+      "channel": "@CNBCAwaaz",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Realty sector stock update.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Hyundai Motor India",
+      "channel": "@CNBCAwaaz",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Mentioned in market and corporate updates.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "SBI",
+      "channel": "@CNBCAwaaz",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Cited in connection with upcoming banking rules changes.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "HDFC Bank",
+      "channel": "@CNBCAwaaz",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Cited in connection with upcoming banking rules changes.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "ICICI Bank",
+      "channel": "@CNBCAwaaz",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Cited in connection with upcoming banking rules changes.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Sundaram Clayton",
       "channel": "@CNBC-TV18",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Admitted to a cyberattack, requiring close monitoring on cybersecurity and operational impacts.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Samsung",
-      "channel": "@CNBC-TV18",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Tax authorities have summoned Samsung's South-West Asia CEO.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Sundaram-Clayton",
-      "channel": "@CNBC-TV18",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "A company director resigned amid the TVS family feud developments.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Nifty 50",
-      "channel": "@ETNow",
-      "stance": "Watch",
-      "target_or_levels": "Drops nearly 1%",
-      "rationale": "Dalal Street faces a bruising session with Nifty 50 dropping nearly 1% amid broad market laggards.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
-    },
-    {
-      "ticker_or_company": "Nifty IT",
-      "channel": "@ETNow",
-      "stance": "Watch",
-      "target_or_levels": "Plunges 2.5%",
-      "rationale": "Nifty IT sinks 2.5% as part of the broader market correction.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
-    },
-    {
-      "ticker_or_company": "Bosch",
-      "channel": "@ETNow",
-      "stance": "Sell",
-      "target_or_levels": "N/A",
-      "rationale": "Listed among the major laggards in the market sell-off session.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
-    },
-    {
-      "ticker_or_company": "SJVN",
-      "channel": "@ETNow",
-      "stance": "Sell",
-      "target_or_levels": "N/A",
-      "rationale": "Listed among the major laggards in the market sell-off session.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
-    },
-    {
-      "ticker_or_company": "HCL Tech",
-      "channel": "@ETNow",
-      "stance": "Sell",
-      "target_or_levels": "N/A",
-      "rationale": "Listed among the major laggards in the market sell-off session.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
-    },
-    {
-      "ticker_or_company": "HUL",
-      "channel": "@ETNow",
-      "stance": "Sell",
-      "target_or_levels": "N/A",
-      "rationale": "Listed among the major laggards in the market sell-off session.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
-    },
-    {
-      "ticker_or_company": "Yes Bank",
-      "channel": "@ETNow",
-      "stance": "Buy",
-      "target_or_levels": "N/A",
-      "rationale": "Bucked the downward market trend as a top gainer/mover in focus.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
-    },
-    {
-      "ticker_or_company": "GMDC",
-      "channel": "@ETNow",
-      "stance": "Buy",
-      "target_or_levels": "N/A",
-      "rationale": "Bucked the downward market trend as a top gainer/mover in focus.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
-    },
-    {
-      "ticker_or_company": "Prime Focus",
-      "channel": "@ETNow",
-      "stance": "Buy",
-      "target_or_levels": "N/A",
-      "rationale": "Bucked the downward market trend as a top gainer/mover in focus.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
-    },
-    {
-      "ticker_or_company": "Bondata Engineering",
-      "channel": "@ETNow",
-      "stance": "Buy",
-      "target_or_levels": "N/A",
-      "rationale": "Bags a massive ₹5,601 crore BharatNet order.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Panacea Biotec",
-      "channel": "@ETNow",
-      "stance": "Buy",
-      "target_or_levels": "N/A",
-      "rationale": "Secures a $37.68 million UNICEF contract.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Swan Defence",
-      "channel": "@ETNow",
-      "stance": "Buy",
-      "target_or_levels": "N/A",
-      "rationale": "Wins a major export order.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Pace Digitech",
-      "channel": "@ETNow",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Tracked for fresh corporate developments.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Gujarat Alkalies",
-      "channel": "@ETNow",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Tracked for fresh corporate developments.",
+      "rationale": "Resignation of R Ananda Krishnan citing family disputes affecting management focus, alongside SEBI scrutiny over company secretary appointment.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Nvidia",
-      "channel": "@ETNow",
+      "channel": "@CNBC-TV18",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Impacted by proposed US chip legislation targeting advanced AI chips.",
+      "rationale": "Highlighting a major $3 trillion peak-to-trough wipeout amid shifting AI sector valuations and software recovery themes in 2026.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "ASML",
+      "ticker_or_company": "TVS Group / TVS",
       "channel": "@ETNow",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Semiconductor equipment business facing potential impacts from proposed US export control bills.",
+      "rationale": "Discussion on family ownership dispute, inheritance, succession, and the legal significance of the 2017 partition, 2020 family arrangement, and 2024 MOU between Lakshmi Venu and Sudarshan.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -274,15 +216,31 @@
       "channel": "@NDTVProfitIndia",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Newly listed steel company gained over 22% since its IPO with improving margins and expansion plans, but faces questions regarding stretched valuations and volatile cash flows.",
+      "rationale": "Newly listed steel company gained over 22% post-IPO with improving margins and expansion plans, but faces stretched valuations and volatile cash flows.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "YES Bank",
+      "ticker_or_company": "Axis Mutual Fund",
+      "channel": "@NDTVProfitIndia",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Explained Specialised Investment Funds (SIFs), long-short strategies, and derivatives use with a ₹10 lakh minimum investment requirement.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Nissan",
+      "channel": "@NDTVProfitIndia",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Discussions around year-end car discounts, resale value, and model-year inventory adjustments ahead of January price hikes.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Yes Bank",
       "channel": "@BizTak",
       "stance": "Watch",
-      "target_or_levels": "Above ₹20",
-      "rationale": "Share price crossed ₹20 amid Japanese financial group stake increase possibilities and ongoing AT-1 bond litigation.",
+      "target_or_levels": "Crossed ₹20 mark",
+      "rationale": "Japanese financial group considering increasing stake, share price crossed ₹20 for the first time in two months amidst pending AT-1 bond legal matters worth ₹8,415 crore.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -290,7 +248,7 @@
       "channel": "@BizTak",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Corporate action announced offering 2 bonus shares for every 1 share held.",
+      "rationale": "Announced a corporate action of 1:2 stock split (1 share for 2 shares).",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -298,7 +256,7 @@
       "channel": "@BizTak",
       "stance": "Sell",
       "target_or_levels": "N/A",
-      "rationale": "Small-cap stock trading under lower-circuit pressure with steep declines of 8-9%.",
+      "rationale": "Small-cap stock crashing with sharp double-digit intraday declines amid broader market sell-off.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
@@ -306,39 +264,31 @@
       "channel": "@BizTak",
       "stance": "Sell",
       "target_or_levels": "N/A",
-      "rationale": "Experiencing sharp selling pressure and lower-circuit drops of 8-9% in small-cap segments.",
+      "rationale": "Small-cap stock witnessing heavy selling pressure and lower-circuit declines.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
-      "ticker_or_company": "Reliance Jio (Jio Platforms)",
+      "ticker_or_company": "Jio Platforms",
       "channel": "@BizTak",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Compared against Bharti Airtel on subscriber base, ARPU, 5G expansion, and JM Financial price targets.",
+      "stance": "Hold",
+      "target_or_levels": "JM Financial price targets",
+      "rationale": "Compared against Bharti Airtel on subscriber base, ARPU, 5G expansion, broadband, and valuations with JM Financial price target assessments.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Bharti Airtel",
       "channel": "@BizTak",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Leading in ARPU compared to Jio; analyzed via JM Financial target prices and telecom sector fundamentals.",
+      "stance": "Hold",
+      "target_or_levels": "JM Financial price targets",
+      "rationale": "Compared against Jio on revenue generation per user (ARPU), 5G footprint, and valuation metrics.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Vodafone Idea (Vi)",
       "channel": "@BizTak",
-      "stance": "Watch",
+      "stance": "Hold",
       "target_or_levels": "N/A",
-      "rationale": "Revised entry-level unlimited 5G plan pricing upward from ₹299 to ₹349 in select circles.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "Svatanra Microfin",
-      "channel": "@BizTak",
-      "stance": "Watch",
-      "target_or_levels": "N/A",
-      "rationale": "Outlining post-listing expansion plans led by Ananya Birla.",
+      "rationale": "Revised entry-level unlimited 5G plan pricing upwards from ₹299 to ₹349 in select circles.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -346,7 +296,7 @@
       "channel": "ET Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Shares more than doubled in four sessions driven by surging interest in traditional paper records amid AI cyberattack fears.",
+      "rationale": "Shares doubled over four sessions amid revived interest in paper records driven by AI cyberattack fears.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -354,7 +304,7 @@
       "channel": "ET Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Gained around 43% in two weeks as investors rotated to physical microfilm and paper records due to AI security fears.",
+      "rationale": "Gained around 43% in two weeks due to rising demand for traditional physical records amid AI security fears.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -362,7 +312,7 @@
       "channel": "ET Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Caught a spillover rally in paper stocks from global AI cyberattack concerns.",
+      "rationale": "Spillover momentum from global paper rally triggered by AI cyberattack concerns.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
@@ -370,7 +320,7 @@
       "channel": "ET Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Benefiting alongside industry peers from renewed demand for physical paper records.",
+      "rationale": "Spillover momentum from global paper rally triggered by AI cyberattack concerns.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
@@ -378,7 +328,7 @@
       "channel": "ET Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Spillover rally in domestic paper stocks on global physical records demand.",
+      "rationale": "Spillover momentum from global paper rally triggered by AI cyberattack concerns.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
@@ -386,7 +336,7 @@
       "channel": "ET Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Expected by Motilal Oswal to lead large-cap growth in a mixed Q3FY27 IT earnings preview.",
+      "rationale": "Motilal Oswal expects large-cap IT growth leadership despite muted discretionary demand and currency headwinds.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -394,7 +344,7 @@
       "channel": "ET Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Positioned as a potential large-cap growth leader in the upcoming Q3 earnings.",
+      "rationale": "Anticipated to lead large-cap IT growth in Q3FY27.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -402,7 +352,7 @@
       "channel": "ET Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Expected to perform among large-cap peers despite broader margin headwinds.",
+      "rationale": "Anticipated to lead large-cap IT growth despite margin pressures.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -410,7 +360,7 @@
       "channel": "ET Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Projected to outperform among mid-tier IT players for Q3FY27.",
+      "rationale": "Expected to outperform among mid-tier IT players for Q3FY27.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -418,55 +368,55 @@
       "channel": "ET Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Expected to outperform within the mid-tier technology segment.",
+      "rationale": "Expected to outperform among mid-tier IT players for Q3FY27.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Tube Investments of India",
       "channel": "ET Markets",
       "stance": "Sell",
-      "target_or_levels": "Fresh 52-week low",
-      "rationale": "Hit fresh 52-week lows, falling nearly 10% over the past month amid a broader market correction.",
+      "target_or_levels": "52-week low",
+      "rationale": "Hit fresh 52-week lows, falling nearly 10% over the past month amid benchmark corrections.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
       "ticker_or_company": "NTPC Green Energy",
       "channel": "ET Markets",
       "stance": "Sell",
-      "target_or_levels": "Fresh 52-week low",
-      "rationale": "Touched a fresh 52-week low amid a sharp decline in the benchmark Sensex.",
+      "target_or_levels": "52-week low",
+      "rationale": "Touched a fresh 52-week low amid broader market declines.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
       "ticker_or_company": "Supreme Industries",
       "channel": "ET Markets",
       "stance": "Sell",
-      "target_or_levels": "Fresh 52-week low",
-      "rationale": "Hit fresh 52-week lows amid equity market declines.",
+      "target_or_levels": "52-week low",
+      "rationale": "Touched a fresh 52-week low amid broader market declines.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
       "ticker_or_company": "Tata Power",
       "channel": "ET Markets",
       "stance": "Sell",
-      "target_or_levels": "Fresh 52-week low",
-      "rationale": "Touched fresh 52-week lows during a sharp market correction.",
+      "target_or_levels": "52-week low",
+      "rationale": "Touched a fresh 52-week low amid broader market declines.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
       "ticker_or_company": "REalloys",
       "channel": "ET Markets",
-      "stance": "Buy",
+      "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Surged 21% following China's rare-earth export curbs and rising critical-minerals demand.",
+      "rationale": "Shares surged 21% following China rare-earth export curbs and rising critical-minerals demand.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Nissan",
       "channel": "ET Markets",
-      "stance": "Buy",
+      "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Surged nearly 15% on reports of potential cooperation talks with Toyota on engine procurement and hybrid technology.",
+      "rationale": "Surged nearly 15% on potential engine procurement and hybrid technology cooperation talks with Toyota.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -474,295 +424,311 @@
       "channel": "ET Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "In potential cooperation talks with Nissan regarding hybrids and engine procurement.",
+      "rationale": "Engaged in potential cooperation talks with Nissan regarding engine procurement and hybrid tech.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "HDFC Bank",
       "channel": "ET Markets",
       "stance": "Buy",
-      "target_or_levels": "Up to 37% upside potential",
-      "rationale": "Featured in Emkay's top stock picks for 2027 based on balance sheets, credit growth, and earnings.",
+      "target_or_levels": "N/A",
+      "rationale": "Emkay top stock pick for 2027 based on strong balance sheets, credit growth, and earnings.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Axis Bank",
       "channel": "ET Markets",
       "stance": "Buy",
-      "target_or_levels": "Up to 37% upside potential",
-      "rationale": "Selected in Emkay's top 2027 stock picks portfolio.",
+      "target_or_levels": "N/A",
+      "rationale": "Emkay top stock pick for 2027 based on banking balance sheets and credit expansion.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "State Bank of India",
       "channel": "ET Markets",
       "stance": "Buy",
-      "target_or_levels": "Up to 37% upside potential",
-      "rationale": "Highlighted as a preferred stock pick by Emkay for 2027.",
+      "target_or_levels": "N/A",
+      "rationale": "Emkay preferred stock for 2027, backed by robust credit growth themes.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Eternal",
       "channel": "ET Markets",
       "stance": "Buy",
-      "target_or_levels": "Up to 37% upside potential",
-      "rationale": "Included in Emkay's 2027 top picks; also flashed a White Marubozu technical pattern.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
+      "target_or_levels": "N/A",
+      "rationale": "Emkay preferred stock pick; also flashed a White Marubozu technical pattern.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
       "ticker_or_company": "SBI Funds Management",
       "channel": "ET Markets",
       "stance": "Buy",
-      "target_or_levels": "Up to 37% upside potential",
-      "rationale": "Named among Emkay's top ideas for 2027.",
+      "target_or_levels": "N/A",
+      "rationale": "Emkay preferred equity pick for 2027.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Vedanta Aluminium Metal",
       "channel": "ET Markets",
       "stance": "Buy",
-      "target_or_levels": "Up to 37% upside potential",
-      "rationale": "Emkay's preferred pick within the metals theme for 2027.",
+      "target_or_levels": "N/A",
+      "rationale": "Emkay preferred stock pick tied to the metals investment theme.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "L&T",
       "channel": "ET Markets",
       "stance": "Buy",
-      "target_or_levels": "Up to 37% upside potential",
-      "rationale": "Highlighted for infrastructure theme participation in Emkay's 2027 list.",
+      "target_or_levels": "N/A",
+      "rationale": "Emkay preferred stock pick under the infrastructure theme.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Adani Ports",
       "channel": "ET Markets",
       "stance": "Buy",
-      "target_or_levels": "Up to 37% upside potential",
-      "rationale": "Preferred stock pick by Emkay citing capacity plans and strong valuation.",
+      "target_or_levels": "Up to 37% upside",
+      "rationale": "Emkay top stock pick for 2027 with significant upside potential based on capacity plans and valuations.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Jindal Steel",
       "channel": "ET Markets",
       "stance": "Buy",
-      "target_or_levels": "Up to 37% upside potential",
-      "rationale": "Included in Emkay's 2027 sector picks under the metals theme.",
+      "target_or_levels": "N/A",
+      "rationale": "Emkay preferred stock pick under the metals theme.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Eicher Motors",
       "channel": "ET Markets",
       "stance": "Buy",
-      "target_or_levels": "Up to 37% upside potential",
-      "rationale": "Featured in Emkay's top stock recommendations for 2027.",
+      "target_or_levels": "N/A",
+      "rationale": "Emkay preferred stock pick for 2027.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Britannia Industries",
       "channel": "ET Markets",
       "stance": "Buy",
-      "target_or_levels": "Up to 37% upside potential",
-      "rationale": "Selected in Emkay's 2027 stock pick list under consumer themes.",
+      "target_or_levels": "N/A",
+      "rationale": "Emkay preferred stock pick under consumer themes.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Bosch",
       "channel": "ET Markets",
       "stance": "Watch",
-      "target_or_levels": "Closed at Rs 3,270 (VWAP Rs 3,041.71)",
-      "rationale": "Closed crossing above its VWAP with a premium of about 7.5%.",
+      "target_or_levels": "Rs 3,270 (VWAP Rs 3,041.71)",
+      "rationale": "Closed crossing above its Volume Weighted Average Price (VWAP) with a ~7.5% premium.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
       "ticker_or_company": "JBM Auto",
       "channel": "ET Markets",
       "stance": "Watch",
-      "target_or_levels": "Closed at Rs 492.45",
-      "rationale": "Closed above VWAP with a 3.4% premium and flashed an RSI Trending Up signal.",
+      "target_or_levels": "Rs 492.45",
+      "rationale": "Closed crossing above VWAP and flashed an RSI Trending Up technical signal.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
       "ticker_or_company": "BLS International Services",
       "channel": "ET Markets",
       "stance": "Watch",
-      "target_or_levels": "Closed at Rs 284.31",
-      "rationale": "Closed crossing above its VWAP with a ~3.1% premium.",
+      "target_or_levels": "Rs 284.31",
+      "rationale": "Closed crossing above its Volume Weighted Average Price (VWAP).",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
       "ticker_or_company": "SJVN",
-      "channel": "ET Markets",
-      "stance": "Watch",
+      "channel": "ET Stocks",
+      "stance": "Buy",
       "target_or_levels": "Above 200-DMA",
-      "rationale": "Gained over 3% and closed above its 200-day moving average.",
+      "rationale": "Gained over 3% and closed above its 200-day moving average, signaling a positive long-term breakout.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
       "ticker_or_company": "Capri Global Capital",
-      "channel": "ET Markets",
-      "stance": "Watch",
+      "channel": "ET Stocks",
+      "stance": "Buy",
       "target_or_levels": "Above 200-DMA",
-      "rationale": "Positive breakout closing above its 200-DMA.",
+      "rationale": "Closed above its 200-day moving average with gains exceeding 3%.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
       "ticker_or_company": "TD Power Systems",
-      "channel": "ET Markets",
-      "stance": "Watch",
+      "channel": "ET Stocks",
+      "stance": "Buy",
       "target_or_levels": "Above 200-DMA",
-      "rationale": "Closed above its 200-DMA showing positive technical momentum.",
+      "rationale": "Closed above its 200-day moving average, indicating strengthening long-term trend.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
       "ticker_or_company": "eClerx Services",
-      "channel": "ET Markets",
-      "stance": "Watch",
+      "channel": "ET Stocks",
+      "stance": "Buy",
       "target_or_levels": "Above 200-DMA",
-      "rationale": "Closed above its 200-day moving average in technical scans.",
+      "rationale": "Closed above its 200-day moving average following a 3%+ gain.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
-      "ticker_or_company": "Bharat Electronics Limited (BEL)",
-      "channel": "ET Stocks / LiveMint Markets",
-      "stance": "Buy",
-      "target_or_levels": "Target price ₹517",
-      "rationale": "Geojit maintained a Buy rating with a ₹517 target after bagging ₹1,035 crore in orders within two weeks, supporting its ₹25,000 crore FY27 inflow target.",
+      "ticker_or_company": "Bharat Electronics Limited",
+      "channel": "ET Stocks",
+      "stance": "Sell",
+      "target_or_levels": "N/A",
+      "rationale": "Dropped 3% in recent index trading session, though backed by strong order inflows elsewhere.",
+      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+    },
+    {
+      "ticker_or_company": "India Gold Metaverse",
+      "channel": "LiveMint Markets",
+      "stance": "Watch",
+      "target_or_levels": "N/A",
+      "rationale": "Clarified it never claimed BIS approval for its GoldSense AI gold-testing device after BIS denial.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Cyient DLM",
       "channel": "LiveMint Markets",
-      "stance": "Watch",
+      "stance": "Sell",
       "target_or_levels": "N/A",
-      "rationale": "Lowered FY27 revenue growth guidance to 20-25% and EBITDA margin to 7.5-8% due to raw material and supply chain issues, backed by a ₹2,813 crore order backlog.",
+      "rationale": "Lowered FY27 revenue growth forecast to 20–25% and EBITDA margin guidance to 7.5–8% due to supply chain disruptions.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "GMDC",
+      "ticker_or_company": "Bharat Electronics Limited",
       "channel": "LiveMint Markets",
       "stance": "Buy",
-      "target_or_levels": "₹462",
-      "rationale": "Shares surged 7.5% on massive volume spikes, snapping a three-week losing streak.",
+      "target_or_levels": "Rs 517",
+      "rationale": "Secured orders worth Rs 1,035 crore in under two weeks, supporting execution and a Rs 25,000 crore FY27 order-inflow target.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
+    },
+    {
+      "ticker_or_company": "Gujarat Mineral Development Corporation",
+      "channel": "LiveMint Markets",
+      "stance": "Watch",
+      "target_or_levels": "Rs 462",
+      "rationale": "Shares surged 7.5% on massive volume spikes, ending a three-week losing streak.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
     },
     {
-      "ticker_or_company": "CDSL",
+      "ticker_or_company": "Central Depository Services (India) Ltd",
       "channel": "LiveMint Markets",
       "stance": "Buy",
-      "target_or_levels": "Target price ₹1,781",
-      "rationale": "Religare Broking recommended a Buy rating with a ₹1,781 target following the milestone of 20 crore demat accounts.",
+      "target_or_levels": "Rs 1,781",
+      "rationale": "Religare Broking recommended Buy following milestone achievement of 20 crore demat accounts reflecting market leadership.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Coal India",
       "channel": "LiveMint Markets",
       "stance": "Watch",
-      "target_or_levels": "₹26.50 per share dividend",
+      "target_or_levels": "Rs 26.50 per share dividend",
       "rationale": "Ranked as 2026's dividend king among metal and mining stocks.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "NALCO",
+      "ticker_or_company": "National Aluminium Company",
       "channel": "LiveMint Markets",
       "stance": "Watch",
-      "target_or_levels": "₹12 per share dividend",
-      "rationale": "Highlighted for strong dividend payouts in 2026.",
+      "target_or_levels": "Rs 12 per share dividend",
+      "rationale": "Paid strong dividend payouts of Rs 12 per share in 2026.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Hindustan Zinc",
       "channel": "LiveMint Markets",
       "stance": "Watch",
-      "target_or_levels": "₹11 per share dividend",
-      "rationale": "Noted among top dividend-paying metal and mining companies for 2026.",
+      "target_or_levels": "Rs 11 per share dividend",
+      "rationale": "Delivered robust dividend distributions of Rs 11 per share in 2026.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "NMDC",
       "channel": "LiveMint Markets",
       "stance": "Watch",
-      "target_or_levels": "₹3.50 per share dividend",
-      "rationale": "Included in a review of 2026 dividend yields for mining stocks.",
+      "target_or_levels": "Rs 3.50 per share dividend",
+      "rationale": "Paid out Rs 3.50 per share in 2026 dividends.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "SC Agrotech",
       "channel": "LiveMint Markets",
       "stance": "Watch",
-      "target_or_levels": "10:1 stock split record date Dec 29",
-      "rationale": "Announced a stock split ahead of year-end.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+      "target_or_levels": "N/A",
+      "rationale": "Announced a 10:1 stock split with a record date of December 29, 2026.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Hypersoft Technologies",
       "channel": "LiveMint Markets",
       "stance": "Watch",
-      "target_or_levels": "1:5 stock split record date Dec 30",
-      "rationale": "Announced stock split before 2026 ends.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+      "target_or_levels": "N/A",
+      "rationale": "Announced a 1:5 stock split with a record date of December 30, 2026.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Muthoot Finance",
       "channel": "LiveMint Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Fell up to 35% in 2026 amid ongoing weakness in gold prices.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+      "rationale": "Shares under pressure, falling up to 35% in 2026 due to weakness in underlying gold prices.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Manappuram Finance",
       "channel": "LiveMint Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Gold financier stock under pressure following weaker gold price trends in 2026.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+      "rationale": "Fell up to 35% in 2026 amid ongoing weakness in gold prices.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "IIFL Finance",
       "channel": "LiveMint Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Fell up to 35% in tandem with gold financier sector weakness.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+      "rationale": "Fell up to 35% in 2026 alongside gold financier sector pressure.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Poly Medicure",
       "channel": "LiveMint Markets",
       "stance": "Buy",
-      "target_or_levels": "Target price ₹2,360",
-      "rationale": "Motilal Oswal initiated coverage with a Buy rating and ₹2,360 target, citing 21% annual revenue growth through FY29 and international recovery.",
+      "target_or_levels": "Rs 2,360",
+      "rationale": "Motilal Oswal initiated coverage with Buy rating, anticipating 21% annual revenue growth through FY29 via international recovery and new product launches.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Shukra Medtech",
       "channel": "LiveMint Markets",
       "stance": "Watch",
-      "target_or_levels": "Dividend ₹0.50, 1:1 bonus issue",
-      "rationale": "Board declared a 1:1 bonus issue and interim dividend with a Jan 11 record date.",
+      "target_or_levels": "N/A",
+      "rationale": "Announced a 1:1 bonus issue and interim dividend of Re 0.50 per share with record date set for January 11.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Aeroflex Industries",
       "channel": "LiveMint Markets",
-      "stance": "Buy",
+      "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Surged 6% on plans to raise ₹200.53 crore, expand liquid cooling capacity, and enter the US market.",
+      "rationale": "Shares surged 6% on plans to raise Rs 200.53 crore, expand liquid cooling capacity, and enter the US market.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
-      "ticker_or_company": "RVNL",
+      "ticker_or_company": "Rail Vikas Nigam Limited",
       "channel": "LiveMint Markets",
       "stance": "Watch",
-      "target_or_levels": "Dividend Re 1 per share",
-      "rationale": "Declared an interim dividend with a record date of December 31.",
+      "target_or_levels": "Re 1 per share dividend",
+      "rationale": "Declared interim dividend of Re 1 per share with record date on December 31, 2026.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Adani Enterprises",
       "channel": "LiveMint Markets",
-      "stance": "Buy",
+      "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Experts view it as offering broad risk-reward potential among the Adani group.",
+      "rationale": "Experts note broad risk-reward potential among the Adani group pack.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -770,15 +736,15 @@
       "channel": "LiveMint Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Evaluated alongside other group entities by experts.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+      "rationale": "Evaluated by experts for investment positioning alongside group peers.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "Adani Power",
       "channel": "LiveMint Markets",
       "stance": "Buy",
       "target_or_levels": "N/A",
-      "rationale": "Stands out favorably among Adani stocks on valuation and profitability metrics.",
+      "rationale": "Stands out favorably among Adani group stocks based on valuation and profitability metrics.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -786,15 +752,15 @@
       "channel": "LiveMint Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Compared by experts for green energy exposure.",
-      "noise_vs_signal": "Low Signal (intraday / anchor mention)"
+      "rationale": "Evaluated by experts for relative valuation within the Adani green portfolio.",
+      "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
       "ticker_or_company": "PhonePe",
       "channel": "LiveMint Markets",
       "stance": "Watch",
       "target_or_levels": "N/A",
-      "rationale": "Reported H1FY27 net profit of ₹201 crore (reversing previous losses), revenue growth of 24.9% to ₹4,889 crore, and prepared a revised IPO filing for 2027.",
+      "rationale": "Turned profitable in H1FY27 with net profit of Rs 201 crore and prepared a revised IPO filing for 2027.",
       "noise_vs_signal": "High Signal (fundamental catalyst)"
     },
     {
@@ -802,47 +768,31 @@
       "channel": "LiveMint Markets",
       "stance": "Sell",
       "target_or_levels": "N/A",
-      "rationale": "Penny tobacco stock crashed 95.95% over the past year.",
+      "rationale": "Penny stock crashed 95.95% over the past year amid severe tobacco company sell-offs.",
       "noise_vs_signal": "Low Signal (intraday / anchor mention)"
-    },
-    {
-      "ticker_or_company": "Can Fin Homes",
-      "channel": "LiveMint Markets",
-      "stance": "Watch",
-      "target_or_levels": "Dividend ₹8.50 per share",
-      "rationale": "Declared an interim dividend for FY27 with a record date of December 29, 2026.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
-    },
-    {
-      "ticker_or_company": "IRCON International",
-      "channel": "LiveMint Markets",
-      "stance": "Watch",
-      "target_or_levels": "Dividend ₹2 per share",
-      "rationale": "Navratna railway PSU approved an interim dividend equal to 100% of face value with a December 31 record date.",
-      "noise_vs_signal": "High Signal (fundamental catalyst)"
     }
   ],
   "fetched_items": [
     {
       "type": "youtube",
       "source": "@ZeeBusiness",
+      "title": "LIVE: राजनाथ सिंह का बड़ा बयान | चौधरी चरण सिंह को याद कर किसानों, ईमानदारी और सिद्धांतों पर रखी बात",
+      "url": "https://www.youtube.com/watch?v=wt3bGYAq-w8",
+      "published_ist": "09:33 PM IST"
+    },
+    {
+      "type": "youtube",
+      "source": "@ZeeBusiness",
+      "title": "LIVE: Telecom Manufacturing Zone के लिए 29 कंपनियां पहुंचीं, निवेश और रोजगार को मिलेगा बढ़ावा",
+      "url": "https://www.youtube.com/watch?v=ULCbF8EHzfw",
+      "published_ist": "09:04 PM IST"
+    },
+    {
+      "type": "youtube",
+      "source": "@ZeeBusiness",
       "title": "LIVE: अटल बिहारी वाजपेयी की जयंती पर लाल किले में कवि सम्मेलन, BJP अध्यक्ष नितिन नबीन का संबोधन",
       "url": "https://www.youtube.com/watch?v=4LNjPggrh_U",
       "published_ist": "08:08 PM IST"
-    },
-    {
-      "type": "youtube",
-      "source": "@ZeeBusiness",
-      "title": "Cyber Fraud: 500 करोड़ के 'ठग्स ऑफ हिंदुस्तान', साइबर ठगों के सामने क्यों लाचार है Banking?India 360",
-      "url": "https://www.youtube.com/watch?v=AGh5j0-g72o",
-      "published_ist": "07:59 PM IST"
-    },
-    {
-      "type": "youtube",
-      "source": "@ZeeBusiness",
-      "title": "LIVE: श्रीनगर के Holy Family Church में Christmas की तैयारी, Father John Paul ने दिया शांति का संदेश",
-      "url": "https://www.youtube.com/watch?v=lwPeCoLqLIo",
-      "published_ist": "07:44 PM IST"
     },
     {
       "type": "youtube",
@@ -854,114 +804,121 @@
     {
       "type": "youtube",
       "source": "@ZeeBusiness",
-      "title": "LIVE: उत्तराखंड की प्रतिभाओं को मिलेगा बड़ा मंच, CM धामी ने फिल्म अवॉर्ड्स को लेकर कही बड़ी बात",
-      "url": "https://www.youtube.com/watch?v=WxMsSXyi8Eg",
-      "published_ist": "07:06 PM IST"
+      "title": "Secret Santa Special: हर उम्र के निवेशकों के लिए क्या है Wealth Creation का प्लान? | Money Guru",
+      "url": "https://www.youtube.com/watch?v=uVdS509OOXE",
+      "published_ist": "09:42 PM IST"
+    },
+    {
+      "type": "youtube",
+      "source": "@ZeeBusiness",
+      "title": "LIVE: श्रीनगर के Holy Family Church में Christmas की तैयारी, Father John Paul ने दिया शांति का संदेश",
+      "url": "https://www.youtube.com/watch?v=lwPeCoLqLIo",
+      "published_ist": "09:42 PM IST"
+    },
+    {
+      "type": "youtube",
+      "source": "@ZeeBusiness",
+      "title": "IndusInd Bank के नए मैनेजमेंट का पहला हिंदी TV Interview, Anil Singhvi से Rajiv Anand की खास बातचीत",
+      "url": "https://www.youtube.com/watch?v=XtCdJibBMlE",
+      "published_ist": "09:40 PM IST"
+    },
+    {
+      "type": "youtube",
+      "source": "@ZeeBusiness",
+      "title": "Secret Santa Fund Picks 2027: हर्षवर्धन रूंगटा के फेवरेट Mutual Funds, नए साल में कहां बनेगा पैसा?",
+      "url": "https://www.youtube.com/watch?v=QV_zQel_LvY",
+      "published_ist": "09:34 PM IST"
+    },
+    {
+      "type": "youtube",
+      "source": "@ZeeBusiness",
+      "title": "Child Financial Planning: बच्चों के भविष्य के लिए कौन-सा Mutual Fund सही? जानिए Pankaj Mathpal से",
+      "url": "https://www.youtube.com/watch?v=CNw15_ITIHY",
+      "published_ist": "09:27 PM IST"
     },
     {
       "type": "youtube",
       "source": "@ZeeBusiness",
       "title": "LIVE: राजकोट पहुंचे अखिलेश यादव का बड़ा बयान | BJP हटाओ, लोकतंत्र और संविधान बचाओ",
       "url": "https://www.youtube.com/watch?v=-44Uujp1ukE",
-      "published_ist": "06:10 PM IST"
-    },
-    {
-      "type": "youtube",
-      "source": "@ZeeBusiness",
-      "title": "'अंग्रेजी में गाली देने से अच्छी लगती है?' Rahul Gandhi पर Amit Shah ने कसा तंज",
-      "url": "https://www.youtube.com/watch?v=inLPg2ei-HA",
-      "published_ist": "08:37 PM IST"
-    },
-    {
-      "type": "youtube",
-      "source": "@ZeeBusiness",
-      "title": "बाजार भारी बिकवाली का शिकार, Banking Reforms Bill से दिल्ली के कोहरे तक बड़ी खबरें | News Live",
-      "url": "https://www.youtube.com/watch?v=0dw9HEaItFo",
-      "published_ist": "08:33 PM IST"
-    },
-    {
-      "type": "youtube",
-      "source": "@ZeeBusiness",
-      "title": "LIVE: अयोध्या और काशी के बाद अब मथुरा की बारी! कृष्ण मंदिर पर स्वामी कैलाशानंद गिरि का बड़ा दावा",
-      "url": "https://www.youtube.com/watch?v=cpyQO5oKbbM",
-      "published_ist": "08:22 PM IST"
-    },
-    {
-      "type": "youtube",
-      "source": "@ZeeBusiness",
-      "title": "LIVE: ग्वालियर में Amit Shah का बड़ा बयान | Telecom Manufacturing Zone का भूमिपूजन",
-      "url": "https://www.youtube.com/watch?v=vEKKhw3gtRs",
-      "published_ist": "08:04 PM IST"
+      "published_ist": "09:22 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBCAwaaz",
-      "title": "2027 Investment Strategy:  2027 में कहां बनेगा पैसा? Market Experts का बड़ा Outlook | Business News",
-      "url": "https://www.youtube.com/watch?v=wX4sk0vh_IU",
-      "published_ist": "08:40 PM IST"
+      "title": "PM Modi | Crude Oil Price | UP Elections 2027  | Cyber law | Awaaz @9 | Breaking News |Top Headlines",
+      "url": "https://www.youtube.com/watch?v=BzKjBEZNSn0",
+      "published_ist": "10:00 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBCAwaaz",
-      "title": "Market Outlook 2027: 2027 में कहां मिलेगा सबसे ज्यादा रिटर्न? कौन से सेक्टर बनेंगे रॉकेट?",
-      "url": "https://www.youtube.com/watch?v=dGS4zhNkW_w",
-      "published_ist": "07:56 PM IST"
+      "title": "Stock Market 2027: Top Sectors & Investment Themes to Watch | 2027 में किन ट्रिगर्स पर रहेगी नजर?",
+      "url": "https://www.youtube.com/watch?v=tg8QZA-y0wQ",
+      "published_ist": "09:30 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBCAwaaz",
-      "title": "The Untold Story of Khan Sir's Car Accident: खान सर ने एक्सीडेंट पर चुप्पी तोड़ी! | N18V |Bihar News",
-      "url": "https://www.youtube.com/watch?v=9bb2v9VdtMk",
-      "published_ist": "08:30 PM IST"
+      "title": "CM Kamal Yojana: घर बैठे कर ले ये काम, जल्द खाते में आएगी CM कमल योजना की दूसरी किस्त!",
+      "url": "https://www.youtube.com/watch?v=ANT-6Tw9M_g",
+      "published_ist": "10:10 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBCAwaaz",
-      "title": "2027 में किन ट्रिगर्स पर रहेगी नजर?  कौन से सेक्टर्स देंगे सबसे ज्यादा रिटर्न?  | N18S",
-      "url": "https://www.youtube.com/watch?v=29vr3DHYQN4",
-      "published_ist": "08:14 PM IST"
+      "title": "Pakistan के प्रधानमंत्री ने पोडियम को बना दिया 'पंचिंग बैग'! | N18S",
+      "url": "https://www.youtube.com/watch?v=0ctF4AXx3Oo",
+      "published_ist": "10:04 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBCAwaaz",
-      "title": "Outlook 2027: बाजार में आएगी तेजी? कौन से सेक्टर्स देंगे सबसे ज्यादा रिटर्न? | Indian Stock Market",
-      "url": "https://www.youtube.com/watch?v=e4ZCmlzCJr0",
-      "published_ist": "08:13 PM IST"
+      "title": "Rules Change 1st January 2027: 1 जनवरी से बैंक ग्राहकों के लिए बदलेंगे ये नियम! | N18L |BREAKING",
+      "url": "https://www.youtube.com/watch?v=pejL6ZxrXss",
+      "published_ist": "10:03 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBCAwaaz",
-      "title": "Evening News: आज की बड़ी खबरें विस्तार से | Top Headlines Today | Awaaz Samachar | CNBC Awaaz",
-      "url": "https://www.youtube.com/watch?v=Wk9W3CXD2Iw",
-      "published_ist": "08:00 PM IST"
+      "title": "FTAs to Boost India's Garment Exports! | FTAs का दिखा असर! गारमेंट एक्सपोर्ट में 25% ग्रोथ की उम्मीद",
+      "url": "https://www.youtube.com/watch?v=t76Xc8VWv5I",
+      "published_ist": "09:40 PM IST"
+    },
+    {
+      "type": "youtube",
+      "source": "@CNBCAwaaz",
+      "title": "🔴 Stock Market LIVE: Watch CNBC Awaaz for Real-Time Share Market Updates | Anuj Singhal | FIIs",
+      "url": "https://www.youtube.com/watch?v=-e7H1_7fA5U",
+      "published_ist": "09:30 PM IST"
+    },
+    {
+      "type": "youtube",
+      "source": "@CNBCAwaaz",
+      "title": "🔴 Final Trade Live Updates: Stock Market Update | Crude Oil | Latest Business News | CNBC Awaaz",
+      "url": "https://www.youtube.com/watch?v=cpY494iAcAQ",
+      "published_ist": "09:30 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBCAwaaz",
       "title": "Awaaz@9 LIVE: दिनभर की हर बड़ी खबर एक जगह, एक नजर! | India Politics, Geopolitics, Market & Crude Oil",
       "url": "https://www.youtube.com/watch?v=IdIqOLqjUyg",
-      "published_ist": "07:58 PM IST"
+      "published_ist": "09:26 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBCAwaaz",
-      "title": "Vibrant Gujarat Summit: गुजरात में निवेश की बहार! जायडस ने साइन किया बड़ा MoU | Zydus",
-      "url": "https://www.youtube.com/watch?v=7X4ykX1P3bQ",
-      "published_ist": "07:55 PM IST"
+      "title": "3 महीने बाद घर लौटे फ्लाईदुबई के पायलट कैप्टन स्मित मच्छार, कॉकपिट हमले को किया था नाकाम | N18S",
+      "url": "https://www.youtube.com/watch?v=sE42UTG0Imk",
+      "published_ist": "09:18 PM IST"
     },
     {
       "type": "youtube",
-      "source": "@CNBCAwaaz",
-      "title": "2027 में विदेश पढ़ने जाना कितना मुश्किल? US से कनाडा तक नए नियमों का असर, समझिए पूरा मामला",
-      "url": "https://www.youtube.com/watch?v=AP_4Ji1pXko",
-      "published_ist": "07:50 PM IST"
-    },
-    {
-      "type": "youtube",
-      "source": "@CNBCAwaaz",
-      "title": "Refurbished Smartphones: पुराने फोन पर बढ़ा भरोसा! Refurbished Smartphone की बिक्री में बंपर उछाल",
-      "url": "https://www.youtube.com/watch?v=XYnNsdN1avI",
-      "published_ist": "07:37 PM IST"
+      "source": "@CNBC-TV18",
+      "title": "🔴Jake Paul Vs Cedric Doumbe Live: Heated Face-off, Weigh-in Chaos & Fight Build-up in Dubai | N18G",
+      "url": "https://www.youtube.com/watch?v=dY0CDuXYXTY",
+      "published_ist": "09:25 PM IST"
     },
     {
       "type": "youtube",
@@ -980,58 +937,65 @@
     {
       "type": "youtube",
       "source": "@CNBC-TV18",
-      "title": "India Business Hour: Tracking The Latest Stock Market Headlines & Top Developments",
-      "url": "https://www.youtube.com/watch?v=RqO93m6vcag",
-      "published_ist": "07:04 PM IST"
+      "title": "AI’s 2026 Plot Twists | Nvidia’s $3T Wipeout and Software’s Comeback | N18S | CNBC TV18",
+      "url": "https://www.youtube.com/watch?v=R-Zpa0BLMsk",
+      "published_ist": "09:56 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBC-TV18",
-      "title": "Vatican Christmas Mass LIVE: Pope Leo XIV Presides Over Christmas Mass at St. Peter's Basilica |N18G",
-      "url": "https://www.youtube.com/watch?v=rs3Ybgi2hKs",
-      "published_ist": "05:59 PM IST"
+      "title": "TVS Family Feud Hits Boardroom: R Ananda Krishnan Resigns From Sundaram Clayton",
+      "url": "https://www.youtube.com/watch?v=ieJFlWolYnU",
+      "published_ist": "09:44 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBC-TV18",
-      "title": "US-China Trade Truce, PSU Bank FDI Hike, Big Tech Warning & Air India Expansion |India Business Hour",
-      "url": "https://www.youtube.com/watch?v=oomfVQrHcus",
-      "published_ist": "08:36 PM IST"
+      "title": "Market Cap-to-GDP Crosses 150%: Is Dalal Street Getting Expensive? | EXPLAINED",
+      "url": "https://www.youtube.com/watch?v=vl1inU_mt3U",
+      "published_ist": "09:39 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBC-TV18",
-      "title": "Bethlehem LIVE: Nativity Church and Manger Square in Bethlehem on Christmas Eve | Jesus Christ |N18G",
-      "url": "https://www.youtube.com/watch?v=aYFBMeDrk2M",
-      "published_ist": "08:36 PM IST"
+      "title": "Social Media Platforms May Face Criminal Liability Under New Govt Proposal | Explained",
+      "url": "https://www.youtube.com/watch?v=RODwRH7Co6A",
+      "published_ist": "09:33 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBC-TV18",
-      "title": "Santa Tracker 2026 LIVE: NORAD Tracks Santa’s Path on Christmas Eve | Christmas Day 2026 | N18G",
-      "url": "https://www.youtube.com/watch?v=buGpVLIIVVw",
-      "published_ist": "08:34 PM IST"
+      "title": "🔴Christmas 2026 LIVE: Pope Leo Holds Christmas Eve Mass at St Peter’s Basilica in Vatican | N18G",
+      "url": "https://www.youtube.com/watch?v=5Sdvc7FO9l0",
+      "published_ist": "09:32 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBC-TV18",
-      "title": "🔴Jake Paul Vs Cedric Doumbe Live: Heated Face-off, Weigh-in Chaos & Fight Build-up in Dubai | N18G",
-      "url": "https://www.youtube.com/watch?v=8gc0xv0Guy4",
-      "published_ist": "08:30 PM IST"
+      "title": "Nearly 240-Year Rarity? Christmas Eve Supermoon Shines Over Madrid | N18G",
+      "url": "https://www.youtube.com/watch?v=525KkF2MEOs",
+      "published_ist": "09:29 PM IST"
     },
     {
       "type": "youtube",
       "source": "@CNBC-TV18",
-      "title": "Netanyahu & Orban Out, Trump Loses Congress: 2026 Was The Year Voters Hit Back | Rewind",
-      "url": "https://www.youtube.com/watch?v=PgFobSL5UX4",
-      "published_ist": "08:24 PM IST"
+      "title": "“April Fool’s Day Yaad Aa Raha Hai, Fiscal Year Nahi?” | FM Sitharaman’s Sharp Comeback | N18S",
+      "url": "https://www.youtube.com/watch?v=_bS3aj0-wnQ",
+      "published_ist": "09:17 PM IST"
     },
     {
       "type": "youtube",
-      "source": "@CNBC-TV18",
-      "title": "BETHLEHEM CELEBRATES CHRISTMAS AGAIN: Patriarch Arrives At Jesus' Birthplace After Two Years | N18G",
-      "url": "https://www.youtube.com/watch?v=OL5iYHQtrX0",
-      "published_ist": "08:23 PM IST"
+      "source": "@ETNow",
+      "title": "Pakistan Launches Fresh Air Raids In Paktika, Taliban Claims Retaliation As Border Tensions Mount",
+      "url": "https://www.youtube.com/watch?v=VnVuEdwIiKc",
+      "published_ist": "10:15 PM IST"
+    },
+    {
+      "type": "youtube",
+      "source": "@ETNow",
+      "title": "Trump's  Christmas Eve's Surprise! Major Announcement Could Change Everything for Americans | LIVE",
+      "url": "https://www.youtube.com/watch?v=-S1LS1acAyM",
+      "published_ist": "10:07 PM IST"
     },
     {
       "type": "youtube",
@@ -1039,20 +1003,6 @@
       "title": "Pam Bondi Explosive Hearing LIVE | Senators Grill Bondi Over Epstein Case | Trump LIVE | Pam Bondi",
       "url": "https://www.youtube.com/watch?v=buHIgTd7NxE",
       "published_ist": "08:31 PM IST"
-    },
-    {
-      "type": "youtube",
-      "source": "@ETNow",
-      "title": "Hospitals vs Insurers: Why Are Cashless Health Insurance Claims Still Delayed? | Business News",
-      "url": "https://www.youtube.com/watch?v=LHKaKEw359w",
-      "published_ist": "08:30 PM IST"
-    },
-    {
-      "type": "youtube",
-      "source": "@ETNow",
-      "title": "Market Crash! Nifty Falls 1%, Nifty IT Sinks 2.5%; Just 6 Stocks Advance | Business News | ET Now",
-      "url": "https://www.youtube.com/watch?v=i3Wn7b53WEU",
-      "published_ist": "07:50 PM IST"
     },
     {
       "type": "youtube",
@@ -1071,44 +1021,51 @@
     {
       "type": "youtube",
       "source": "@ETNow",
-      "title": "POPE LEO XIV LIVE: Powerful Christmas Eve Message to the World! Holy Night Mass at the Vatican",
-      "url": "https://www.youtube.com/watch?v=5CJuXuC4uf4",
-      "published_ist": "06:34 PM IST"
+      "title": "What Just Happened? Rubio Interrupts Christmas Briefing Midway as Trump Is Sidelined | US News Live",
+      "url": "https://www.youtube.com/watch?v=8_rS8F0hZqg",
+      "published_ist": "10:04 PM IST"
     },
     {
       "type": "youtube",
       "source": "@ETNow",
-      "title": "US Inflation Hits 3.4%: Fed Rate Hikes Ahead, Why The World Should Worry? | Top News",
-      "url": "https://www.youtube.com/watch?v=BEiPFeo41vA",
-      "published_ist": "08:45 PM IST"
+      "title": "Nepal's Deadly Floods: Indian Nationals Among 4,568 Dead | Nepal's Himalayan Disaster | Nepal News",
+      "url": "https://www.youtube.com/watch?v=8q4EzszE3Z0",
+      "published_ist": "10:00 PM IST"
     },
     {
       "type": "youtube",
       "source": "@ETNow",
-      "title": "KASH PATEL LIVE: Trump Assassination Plot BOMBSHELL! FBI Director Exposes Powerful Names? | US NEWS",
-      "url": "https://www.youtube.com/watch?v=jt-l9XRVV-4",
-      "published_ist": "08:29 PM IST"
+      "title": "India-Bangladesh Ties: Uncertainty Over Tarique Rahman's Visit And Hasina's Return | Business News",
+      "url": "https://www.youtube.com/watch?v=Txz5dyo33qU",
+      "published_ist": "09:49 PM IST"
     },
     {
       "type": "youtube",
       "source": "@ETNow",
-      "title": "Trump Weighs AI Chip Export Curbs To China: What It Means For India & Global Trade | Business News",
-      "url": "https://www.youtube.com/watch?v=2RQXfCriH9U",
-      "published_ist": "08:15 PM IST"
+      "title": "TVS Family Feud: Does The 2020 Arrangement Settle Ownership Dispute? | Business News | ET Now",
+      "url": "https://www.youtube.com/watch?v=Ya3zc120pxs",
+      "published_ist": "09:45 PM IST"
     },
     {
       "type": "youtube",
       "source": "@ETNow",
-      "title": "Ravi Kishan vs Akhilesh Yadav:BJP MP Reacts To SP Chief’s ‘Gaddar’ Remark #ravikishan #akhileshyadav",
-      "url": "https://www.youtube.com/watch?v=8aQXc5vbI_Y",
-      "published_ist": "08:00 PM IST"
+      "title": "RBI Bulletin Warns Of Global Risks From Tight Liquidity, Debt & AI Uncertainty | Business News",
+      "url": "https://www.youtube.com/watch?v=-7xicIiMhH4",
+      "published_ist": "09:40 PM IST"
     },
     {
       "type": "youtube",
       "source": "@NDTVProfitIndia",
-      "title": "LIVE: NORAD Santa Tracker 2026 | LIVE Tracking Of Santa On Christmas Eve | Santa Tracking LIVE",
-      "url": "https://www.youtube.com/watch?v=SUGqlYbq_mw",
-      "published_ist": "06:21 PM IST"
+      "title": "IBM's Issues 31st December Ultimatum | Here's Why Indians Will Face Huge Pay Cuts & Job Losses",
+      "url": "https://www.youtube.com/watch?v=Z53NKT3DG1c",
+      "published_ist": "10:06 PM IST"
+    },
+    {
+      "type": "youtube",
+      "source": "@NDTVProfitIndia",
+      "title": "Nishikant Dubey Hails GST Reform, Raises Support For CGST, IGST & UTGST Bill",
+      "url": "https://www.youtube.com/watch?v=gVQdVu7T6es",
+      "published_ist": "09:31 PM IST"
     },
     {
       "type": "youtube",
@@ -1168,10 +1125,10 @@
     },
     {
       "type": "youtube",
-      "source": "@NDTVProfitIndia",
-      "title": "Share Bazaar LIVE | Top Stocks To Buy | NDTV Profit Ask Profit | Stock Market LIVE News",
-      "url": "https://www.youtube.com/watch?v=T9aLicYZlJk",
-      "published_ist": "06:57 PM IST"
+      "source": "@BizTak",
+      "title": "BIZ Adda : बैंकों में पैसों की किल्लत से हाहाकार! आया सबसे बड़ा संकट | BIZ Tak",
+      "url": "https://www.youtube.com/watch?v=0q6i8cwGwzE",
+      "published_ist": "09:00 PM IST"
     },
     {
       "type": "youtube",
@@ -1237,23 +1194,23 @@
       "published_ist": "02:08 PM IST"
     },
     {
-      "type": "youtube",
-      "source": "@BizTak",
-      "title": "लिस्टिंग के बाद Svatanra Microfin का बड़ा एक्सपेंशन प्लान ! Biz Tak | Ananya Birla",
-      "url": "https://www.youtube.com/watch?v=rv8vv8PDt74",
-      "published_ist": "01:48 PM IST"
+      "type": "rss",
+      "source": "ET Markets",
+      "title": "Sebi proposes extending automated trading restrictions to all UPSI events",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-wider-automatic-trading-curbs-to-prevent-insider-trading/articleshow/137020097.cms",
+      "published_ist": "08:38 PM IST"
     },
     {
       "type": "rss",
       "source": "ET Markets",
-      "title": "US stocks open higher as US-China trade truce brings Christmas cheer",
+      "title": "US stocks rise on trade optimism, megacap gains ahead of Christmas",
       "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/us-stocks-open-higher-as-us-china-trade-truce-brings-christmas-cheer/articleshow/137019335.cms",
       "published_ist": "08:20 PM IST"
     },
     {
       "type": "rss",
       "source": "ET Markets",
-      "title": "US Stock Market live: Wall Street opens higher as US-China trade truce extension lifts sentiment",
+      "title": "US Stock Market live: US stocks rise on trade optimism, megacap gains ahead of Christmas",
       "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/stock-market-live-updates-dow-jones-nasdaq-sp-500-us-stock-market-futures-us-china-trade-truce-santa-claus-rally-nvidia-micron-intel-ai-stocks-treasury-yields-inflation-news-24th-december-2026/liveblog/137018010.cms",
       "published_ist": "07:10 PM IST"
     },
@@ -1378,7 +1335,7 @@
     },
     {
       "type": "rss",
-      "source": "ET Markets",
+      "source": "ET Stocks",
       "title": "Positive Breakout: These 4 stocks closed above their 200-DMAs",
       "url": "https://economictimes.indiatimes.com/markets/stocks/news/positive-breakout-these-4-stocks-closed-above-their-200-dmas/slideshow/137001494.cms",
       "published_ist": "08:36 AM IST"
@@ -1396,6 +1353,20 @@
       "title": "Stock Market Highlights: Sensex settles 786 pts lower post CAS, Nifty below 25,300; TechM, BEL drop 3% each",
       "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tcs-eicher-motors-share-price-24-december-2026/liveblog/137000374.cms",
       "published_ist": "06:57 AM IST"
+    },
+    {
+      "type": "rss",
+      "source": "LiveMint Markets",
+      "title": "BIS denies certifying AI gold-testing device GoldSense for purity checks; maker issues clarification",
+      "url": "https://www.livemint.com/market/commodities/bis-denies-certifying-ai-gold-testing-device-goldsense-for-purity-checks-maker-issues-clarification-11798129503345.html",
+      "published_ist": "10:11 PM IST"
+    },
+    {
+      "type": "rss",
+      "source": "LiveMint Markets",
+      "title": "US Markets: Xerox shares jump 172% in 6 sessions! What's behind this explosive rally in Nasdaq stock? Explained",
+      "url": "https://www.livemint.com/market/stock-market-news/us-markets-xerox-shares-pop-172-in-6-sessions-whats-behind-this-explosive-rally-in-nasdaq-listed-stock-explained-11798125384343.html",
+      "published_ist": "09:08 PM IST"
     },
     {
       "type": "rss",
@@ -1522,20 +1493,6 @@
       "title": "Penny stock under  ₹10 crashes 95% in 2026; do you own? Hint: It is a tobacco company",
       "url": "https://www.livemint.com/market/stock-market-news/penny-stock-under-rs-10-crashes-95-in-2026-do-you-own-hint-it-is-a-tobacco-company-11798103091402.html",
       "published_ist": "02:38 PM IST"
-    },
-    {
-      "type": "rss",
-      "source": "LiveMint Markets",
-      "title": "₹8.5 per share dividend: Do you own Can Fin Homes shares? Check record date to qualify for cash reward; yield, history",
-      "url": "https://www.livemint.com/market/stock-market-news/rs-8-5-per-share-dividend-do-you-own-can-fin-homes-shares-check-record-date-to-qualify-for-cash-reward-yield-history-11798100389197.html",
-      "published_ist": "02:35 PM IST"
-    },
-    {
-      "type": "rss",
-      "source": "LiveMint Markets",
-      "title": "IRCON dividend out! Navratna railway PSU declares payout - Check record date, amount, stock return, and other details",
-      "url": "https://www.livemint.com/market/stock-market-news/ircon-dividend-out-navratna-railway-psu-declares-payout-check-record-date-amount-stock-return-and-other-details-11798101860310.html",
-      "published_ist": "02:30 PM IST"
     }
   ]
 }

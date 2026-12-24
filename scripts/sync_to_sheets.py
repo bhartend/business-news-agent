@@ -144,7 +144,7 @@ def sync_market_mood_row(
     overwrite: bool,
 ) -> None:
     """Sync Market_Mood row for date_str preserving row-indexed formulas (1-2 API writes)."""
-    existing = retry_sheets_call(ws_mood.get_all_values, value_render_option="FORMULA")
+    existing = retry_sheets_call(ws_mood.get_all_values)
     data_rows = existing[1:] if len(existing) > 1 else []
     matching_indices = [
         i for i, row in enumerate(data_rows, start=2) if row and row[0] == date_str

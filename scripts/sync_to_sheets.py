@@ -12,7 +12,27 @@ SCOPES = [
     "https://www.googleapis.com/auth/drive",
 ]
 IST = ZoneInfo("Asia/Kolkata")
-TODAY_IST = datetime.datetime.now(IST).date().isoformat()
+
+
+def resolve_target_date(
+    now_ist: datetime.datetime | None = None,
+    env_date: str | None = None,
+) -> datetime.date:
+    """Resolve digest target date (IST), honoring TARGET_DATE override or rolling back early-morning runs."""
+    raw = (os.getenv("TARGET_DATE", "") if env_date is None else env_date).strip()
+    if raw:
+        return datetime.date.fromisoformat(raw)
+
+    now_ist = now_ist or datetime.datetime.now(IST)
+    target = now_ist.date()
+    if 0 <= now_ist.hour < 9:
+        target -= datetime.timedelta(days=1)
+        while target.weekday() >= 5:
+            target -= datetime.timedelta(days=1)
+    return target
+
+
+TODAY_IST = resolve_target_date().isoformat()
 
 
 def get_client() -> gspread.Client:
@@ -139,6 +159,7 @@ def ensure_quarterly_audit_row(sh: gspread.Spreadsheet, date_str: str) -> None:
 
 
 def main() -> None:
+    print(f"Sync target date (IST): {TODAY_IST}")
     digest_path = Path("data") / f"{TODAY_IST}.json"
     if not digest_path.exists():
         print(f"No digest file found at {digest_path}; skipping sheet sync.")

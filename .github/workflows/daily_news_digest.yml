@@ -14,6 +14,11 @@ on:
         options:
           - "false"
           - "true"
+      target_date:
+        description: "Optional target IST date override (YYYY-MM-DD); leave blank for auto"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -40,6 +45,7 @@ jobs:
           GMAIL_SENDER: ${{ secrets.GMAIL_SENDER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           DIGEST_RECIPIENT: ${{ secrets.DIGEST_RECIPIENT }}
+          TARGET_DATE: ${{ github.event.inputs.target_date || '' }}
         run: python scripts/fetch_news_digest.py
 
       - name: Sync digest to Google Sheets
@@ -47,6 +53,7 @@ jobs:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
           OVERWRITE_TODAY: ${{ github.event.inputs.overwrite_today || 'false' }}
+          TARGET_DATE: ${{ github.event.inputs.target_date || '' }}
         run: python scripts/sync_to_sheets.py
 
       - name: Commit daily JSON archive

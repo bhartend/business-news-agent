@@ -27,15 +27,11 @@ CHANNEL_HANDLES = [
 ]
 
 # Target Indian market news RSS feeds (Level 2)
-# Note: Read-only check (2026-12-24) found Moneycontrol feeds stale since Apr/Jun 2024
-# and NDTV Profit returning HTTP 403 (Akamai). Kept here pending replacement URLs.
+# Removed stale Moneycontrol feeds (last updated Apr/Jun 2024) and NDTV Profit (HTTP 403 Akamai).
 RSS_FEEDS = {
-    "Moneycontrol Markets": "https://www.moneycontrol.com/rss/marketreports.xml",
-    "Moneycontrol Business": "https://www.moneycontrol.com/rss/business.xml",
     "ET Markets": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
     "ET Stocks": "https://economictimes.indiatimes.com/markets/stocks/rssfeeds/2146842.cms",
     "LiveMint Markets": "https://www.livemint.com/rss/markets",
-    "NDTV Profit": "https://www.ndtvprofit.com/feed",
 }
 
 TRANSCRIPT_CHUNK_CHARS = 12000

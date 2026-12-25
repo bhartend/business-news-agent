@@ -337,11 +337,56 @@ def _parse_retry_delay_seconds(raw_error: str, max_delay: float = GEMINI_MAX_BAC
     return None
 
 
+YT_TRANSCRIPT_BREAKER_ERRORS = frozenset({"RequestBlocked", "IpBlocked"})
+DEFAULT_YT_TRANSCRIPT_BREAKER_THRESHOLD = 3
+
+
+def resolve_yt_breaker_threshold(env_val: str | None = None) -> int:
+    """Parse YT_TRANSCRIPT_BREAKER_THRESHOLD (>= 1), falling back to default 3."""
+    raw = (
+        os.getenv("YT_TRANSCRIPT_BREAKER_THRESHOLD", "") if env_val is None else env_val
+    ).strip()
+    if not raw:
+        return DEFAULT_YT_TRANSCRIPT_BREAKER_THRESHOLD
+    try:
+        parsed = int(raw)
+        return parsed if parsed >= 1 else DEFAULT_YT_TRANSCRIPT_BREAKER_THRESHOLD
+    except ValueError:
+        return DEFAULT_YT_TRANSCRIPT_BREAKER_THRESHOLD
+
+
+class TranscriptCircuitBreaker:
+    """Open after consecutive RequestBlocked/IpBlocked errors to skip remaining fetches."""
+
+    def __init__(self, threshold: int | None = None) -> None:
+        if threshold is None:
+            threshold = resolve_yt_breaker_threshold()
+        self.threshold = max(1, int(threshold))
+        self.consecutive_blocks = 0
+        self.is_open = False
+        self._warned = False
+
+    def record_result(self, status: str, error_name: str = "") -> None:
+        if status == "error" and error_name in YT_TRANSCRIPT_BREAKER_ERRORS:
+            self.consecutive_blocks += 1
+            if not self.is_open and self.consecutive_blocks >= self.threshold:
+                self.is_open = True
+                if not self._warned:
+                    self._warned = True
+                    print(
+                        "YouTube transcript circuit-breaker OPEN (RequestBlocked): "
+                        "skipping remaining transcript fetches for this run."
+                    )
+        else:
+            self.consecutive_blocks = 0
+
+
 def new_transcript_stats() -> dict:
     return {
         "ok": 0,
         "empty": 0,
         "skipped_non_market": 0,
+        "skipped_circuit_open": 0,
         "error": 0,
         "errors": Counter(),
     }
@@ -350,7 +395,9 @@ def new_transcript_stats() -> dict:
 def format_transcript_stats(stats: dict) -> str:
     base = (
         f"ok={stats['ok']}, empty={stats['empty']}, "
-        f"skipped_non_market={stats['skipped_non_market']}, error={stats['error']}"
+        f"skipped_non_market={stats['skipped_non_market']}, "
+        f"skipped_circuit_open={stats.get('skipped_circuit_open', 0)}, "
+        f"error={stats['error']}"
     )
     errors: Counter = stats.get("errors") or Counter()
     if errors:
@@ -397,6 +444,7 @@ def get_todays_videos(
     handle: str,
     seen_urls: set[str] | None = None,
     transcript_stats: dict | None = None,
+    circuit_breaker: TranscriptCircuitBreaker | None = None,
 ) -> list[dict]:
     playlist_id = get_uploads_playlist_id(youtube, handle)
     if not playlist_id:
@@ -453,8 +501,14 @@ def get_todays_videos(
                 transcript_text = ""
                 if transcript_stats is not None:
                     transcript_stats["skipped_non_market"] += 1
+            elif circuit_breaker is not None and circuit_breaker.is_open:
+                transcript_text = ""
+                if transcript_stats is not None:
+                    transcript_stats["skipped_circuit_open"] += 1
             else:
                 transcript_text, tx_status, tx_error = fetch_video_transcript_with_status(video_id)
+                if circuit_breaker is not None:
+                    circuit_breaker.record_result(tx_status, tx_error)
                 if transcript_stats is not None:
                     transcript_stats[tx_status] += 1
                     if tx_error:
@@ -923,6 +977,7 @@ def main() -> None:
 
     videos_by_channel: dict[str, list[dict]] = {}
     seen_video_urls: set[str] = set()
+    transcript_breaker = TranscriptCircuitBreaker()
     total_videos = 0
     for handle in CHANNEL_HANDLES:
         tx_stats = new_transcript_stats()
@@ -931,6 +986,7 @@ def main() -> None:
             handle,
             seen_urls=seen_video_urls,
             transcript_stats=tx_stats,
+            circuit_breaker=transcript_breaker,
         )
         print(
             f"{handle}: {len(vids)} video(s) found today | "

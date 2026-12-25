@@ -564,5 +564,147 @@ class TestSyncToSheetsColumns(unittest.TestCase):
         )
 
 
+class TestRssExpansionAndChannels(unittest.TestCase):
+    def test_etnow_swadesh_in_channels(self):
+        self.assertIn("@ETNowSwadesh", fnd.CHANNEL_HANDLES)
+
+    def test_rss_feeds_include_live_sources_and_skip_dead_domains(self):
+        expected_sources = {
+            "ET Markets",
+            "ET Stocks",
+            "ET Results",
+            "ET IPO",
+            "LiveMint Markets",
+            "LiveMint Companies",
+            "BS Markets",
+            "BS Companies",
+            "CNBC-TV18 Market",
+            "CNBC-TV18 Business",
+            "Hindu BL Markets",
+            "Hindu BL Companies",
+        }
+        self.assertTrue(expected_sources.issubset(set(fnd.RSS_FEEDS.keys())))
+        blocked_or_stale = (
+            "moneycontrol.com",
+            "financialexpress.com",
+            "ndtvprofit.com",
+            "zeebiz.com",
+            "bloombergquint",
+        )
+        for name, url in fnd.RSS_FEEDS.items():
+            for bad in blocked_or_stale:
+                self.assertNotIn(bad, url.lower(), f"{name} unexpectedly uses {bad}")
+
+    def test_fetch_rss_feed_sends_user_agent_and_timeout(self):
+        captured = {}
+
+        class FakeResp:
+            status = 200
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return b"<rss/>"
+
+        def fake_urlopen(req, timeout=None):
+            captured["headers"] = {k.lower(): v for k, v in req.header_items()}
+            captured["timeout"] = timeout
+            return FakeResp()
+
+        with (
+            mock.patch.object(fnd.urllib.request, "urlopen", side_effect=fake_urlopen),
+            mock.patch.object(fnd.feedparser, "parse", return_value=types.SimpleNamespace(entries=[])),
+        ):
+            _, status = fnd.fetch_rss_feed("https://example.com/rss.xml", timeout=12)
+
+        self.assertEqual(status, 200)
+        self.assertEqual(captured["timeout"], 12)
+        self.assertIn("mozilla/5.0", captured["headers"].get("user-agent", "").lower())
+        self.assertIn("application/rss+xml", captured["headers"].get("accept", "").lower())
+
+    def test_fetch_todays_rss_isolates_http_errors_filters_ist_and_dedups(self):
+        import datetime as _dt
+        import urllib.error as _uerr
+
+        target_day = _dt.date(2026, 12, 25)
+        fake_feeds = {
+            "Bad Feed": "https://example.com/bad.rss",
+            "Feed A": "https://example.com/a.rss",
+            "Feed B": "https://example.com/b.rss",
+        }
+        parsed_a = types.SimpleNamespace(
+            entries=[
+                {
+                    "title": "Stock A jumps",
+                    "link": "https://example.com/story-1?utm_source=rss",
+                    "published": "Fri, 25 Dec 2026 09:30:00 +0530",
+                    "summary": "Summary A",
+                },
+                {
+                    "title": "Old UTC-yesterday IST-today check",
+                    "link": "https://example.com/story-2",
+                    # 2026-12-24 20:00 UTC == 2026-12-25 01:30 IST (should KEEP)
+                    "published": "Thu, 24 Dec 2026 20:00:00 +0000",
+                    "summary": "Overnight IST story",
+                },
+                {
+                    "title": "Yesterday IST story",
+                    "link": "https://example.com/story-old",
+                    # 2026-12-24 18:00 UTC == 2026-12-24 23:30 IST (should SKIP)
+                    "published": "Thu, 24 Dec 2026 18:00:00 +0000",
+                    "summary": "Old summary",
+                },
+            ]
+        )
+        parsed_b = types.SimpleNamespace(
+            entries=[
+                {
+                    "title": "Stock A jumps (dup)",
+                    "link": "https://example.com/story-1?utm_medium=feed",
+                    "published": "Fri, 25 Dec 2026 10:00:00 +0530",
+                    "summary": "Dup summary",
+                },
+                {
+                    "title": "Stock B rallies",
+                    "link": "https://example.com/story-3",
+                    "published": "Fri, 25 Dec 2026 11:00:00 +0530",
+                    "summary": "Summary B",
+                },
+            ]
+        )
+
+        def fake_fetch(url):
+            if url.endswith("bad.rss"):
+                raise _uerr.HTTPError(url, 403, "Forbidden", None, None)
+            if url.endswith("a.rss"):
+                return parsed_a, 200
+            return parsed_b, 200
+
+        class FakeSoup:
+            def __init__(self, text, parser):
+                self._text = text
+
+            def get_text(self, sep=" ", strip=True):
+                return self._text.strip() if strip else self._text
+
+        with (
+            mock.patch.object(fnd, "RSS_FEEDS", fake_feeds),
+            mock.patch.object(fnd, "TODAY_IST", target_day),
+            mock.patch.object(fnd, "fetch_rss_feed", side_effect=fake_fetch),
+            mock.patch.object(fnd, "BeautifulSoup", FakeSoup),
+        ):
+            articles = fnd.fetch_todays_rss_articles()
+
+        self.assertEqual(len(articles), 3)
+        self.assertEqual(
+            [a["title"] for a in articles],
+            ["Stock A jumps", "Old UTC-yesterday IST-today check", "Stock B rallies"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

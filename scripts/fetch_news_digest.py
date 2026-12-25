@@ -4,6 +4,8 @@ import os
 import re
 import smtplib
 import time
+import urllib.error
+import urllib.request
 from collections import Counter
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -24,17 +26,43 @@ CHANNEL_HANDLES = [
     "@CNBCAwaaz",
     "@CNBC-TV18",
     "@ETNow",
+    "@ETNowSwadesh",  # UCD3CdwT8lTCe5ZGHbUBxmWA
     "@NDTVProfitIndia",
     "@BizTak",
 ]
 
 # Target Indian market news RSS feeds (Level 2)
-# Removed stale Moneycontrol feeds (last updated Apr/Jun 2024) and NDTV Profit (HTTP 403 Akamai).
+# Verified HTTP 200 & active (Dec 2026) with browser User-Agent headers.
+# Skipped dead/stale/blocked feeds:
+# - Moneycontrol XMLs (stale Apr 2024; brokeragerecommendations.xml returns HTTP 503)
+# - Financial Express / ZeeBiz (HTTP 403)
+# - NDTV Profit (HTTP 403 Akamai; legacy bloombergquint S3 feed stale Jan 2026)
+# - Business Standard Quarterly Results (stale Apr 2022)
 RSS_FEEDS = {
     "ET Markets": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
     "ET Stocks": "https://economictimes.indiatimes.com/markets/stocks/rssfeeds/2146842.cms",
+    "ET Results": "https://economictimes.indiatimes.com/markets/stocks/earnings/rssfeeds/2146843.cms",
+    "ET IPO": "https://economictimes.indiatimes.com/markets/ipos/fpos/rssfeeds/14655708.cms",
     "LiveMint Markets": "https://www.livemint.com/rss/markets",
+    "LiveMint Companies": "https://www.livemint.com/rss/companies",
+    "BS Markets": "https://www.business-standard.com/rss/markets-106.rss",
+    "BS Companies": "https://www.business-standard.com/rss/companies-101.rss",
+    "CNBC-TV18 Market": "https://www.cnbctv18.com/commonfeeds/v1/cne/rss/market.xml",
+    "CNBC-TV18 Business": "https://www.cnbctv18.com/commonfeeds/v1/cne/rss/business.xml",
+    "Hindu BL Markets": "https://www.thehindubusinessline.com/markets/feeder/default.rss",
+    "Hindu BL Companies": "https://www.thehindubusinessline.com/companies/feeder/default.rss",
 }
+
+RSS_USER_AGENT = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+RSS_REQUEST_HEADERS = {
+    "User-Agent": RSS_USER_AGENT,
+    "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+RSS_TIMEOUT_SEC = 15
 
 TRANSCRIPT_CHUNK_CHARS = 12000
 TRANSCRIPT_CHUNK_OVERLAP = 400
@@ -552,6 +580,15 @@ def parse_rss_entry_date(entry) -> datetime.datetime | None:
     return None
 
 
+def fetch_rss_feed(feed_url: str, timeout: int = RSS_TIMEOUT_SEC):
+    """Fetch an RSS/Atom feed with browser User-Agent headers and parse via feedparser."""
+    req = urllib.request.Request(feed_url, headers=RSS_REQUEST_HEADERS)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        status = getattr(resp, "status", None)
+        raw = resp.read()
+    return feedparser.parse(raw), status
+
+
 def fetch_todays_rss_articles() -> list[dict]:
     """Pull same-day headlines and clean text snippets from Indian financial RSS feeds."""
     articles = []
@@ -562,11 +599,18 @@ def fetch_todays_rss_articles() -> list[dict]:
         skipped_dup = 0
         sample_skipped_dates: list[str] = []
         try:
-            parsed = feedparser.parse(feed_url)
-            status = getattr(parsed, "status", None)
+            try:
+                parsed, status = fetch_rss_feed(feed_url)
+            except urllib.error.HTTPError as http_exc:
+                print(
+                    f"  Warning: RSS [{source_name}] returned HTTP {http_exc.code} "
+                    f"({http_exc.reason}, url={feed_url})"
+                )
+                continue
             if status is not None and status >= 400:
                 print(f"  Warning: RSS [{source_name}] returned HTTP {status} (url={feed_url})")
-            elif not parsed.entries:
+                continue
+            if not parsed.entries:
                 bozo_exc = getattr(parsed, "bozo_exception", None)
                 print(
                     f"  Warning: RSS [{source_name}] returned 0 entries "

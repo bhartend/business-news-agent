@@ -196,14 +196,154 @@ class TestTranscriptPreFilterAndDiagnostics(unittest.TestCase):
         stats = fnd.new_transcript_stats()
         stats["ok"] = 2
         stats["skipped_non_market"] = 5
+        stats["skipped_circuit_open"] = 4
         stats["error"] = 3
         stats["errors"]["IpBlocked"] = 2
         stats["errors"]["NoTranscriptFound"] = 1
         rendered = fnd.format_transcript_stats(stats)
         self.assertIn("ok=2", rendered)
         self.assertIn("skipped_non_market=5", rendered)
+        self.assertIn("skipped_circuit_open=4", rendered)
         self.assertIn("IpBlocked=2", rendered)
         self.assertIn("NoTranscriptFound=1", rendered)
+
+
+class TestTranscriptCircuitBreaker(unittest.TestCase):
+    def _fake_youtube(self, video_specs):
+        items = [
+            {
+                "snippet": {
+                    "publishedAt": f"{fnd.TODAY_IST.isoformat()}T09:00:00Z",
+                    "resourceId": {"videoId": vid},
+                    "title": title,
+                    "description": desc,
+                }
+            }
+            for vid, title, desc in video_specs
+        ]
+
+        class FakeRequest:
+            def __init__(self, payload):
+                self._payload = payload
+
+            def execute(self):
+                return self._payload
+
+        class FakePlaylistItems:
+            def list(self, **kwargs):
+                return FakeRequest({"items": items})
+
+        return types.SimpleNamespace(playlistItems=lambda: FakePlaylistItems())
+
+    def test_threshold_env_parsing(self):
+        self.assertEqual(fnd.resolve_yt_breaker_threshold(""), 3)
+        self.assertEqual(fnd.resolve_yt_breaker_threshold("5"), 5)
+        self.assertEqual(fnd.resolve_yt_breaker_threshold("0"), 3)
+        self.assertEqual(fnd.resolve_yt_breaker_threshold("bad"), 3)
+        with mock.patch.dict(os.environ, {"YT_TRANSCRIPT_BREAKER_THRESHOLD": "2"}, clear=False):
+            self.assertEqual(fnd.TranscriptCircuitBreaker().threshold, 2)
+
+    def test_opens_after_three_consecutive_blocks_and_warns_once(self):
+        breaker = fnd.TranscriptCircuitBreaker(threshold=3)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            breaker.record_result("error", "RequestBlocked")
+            breaker.record_result("error", "IpBlocked")
+            self.assertFalse(breaker.is_open)
+            breaker.record_result("error", "RequestBlocked")
+            self.assertTrue(breaker.is_open)
+            breaker.record_result("error", "IpBlocked")
+        expected_msg = (
+            "YouTube transcript circuit-breaker OPEN (RequestBlocked): "
+            "skipping remaining transcript fetches for this run."
+        )
+        self.assertEqual(buf.getvalue().count(expected_msg), 1)
+
+    def test_resets_consecutive_count_on_ok_empty_or_other_errors(self):
+        breaker = fnd.TranscriptCircuitBreaker(threshold=3)
+        breaker.record_result("error", "RequestBlocked")
+        breaker.record_result("error", "IpBlocked")
+        breaker.record_result("ok", "")
+        self.assertEqual(breaker.consecutive_blocks, 0)
+        self.assertFalse(breaker.is_open)
+
+        breaker.record_result("error", "RequestBlocked")
+        breaker.record_result("error", "VideoUnplayable")
+        self.assertEqual(breaker.consecutive_blocks, 0)
+        self.assertFalse(breaker.is_open)
+
+        breaker.record_result("error", "IpBlocked")
+        breaker.record_result("error", "RequestBlocked")
+        breaker.record_result("empty", "")
+        self.assertEqual(breaker.consecutive_blocks, 0)
+        self.assertFalse(breaker.is_open)
+
+    def test_get_todays_videos_skips_remaining_across_channels_when_open(self):
+        ch1 = self._fake_youtube([
+            ("v1", "Market Close Nifty", "Desc #NIFTY"),
+            ("v2", "Stock Picks Today", "Desc #BEL"),
+            ("v3", "IPO Update India", "Desc #IPO"),
+            ("v4", "Earnings Preview", "Desc #TCS"),
+        ])
+        ch2 = self._fake_youtube([
+            ("v5", "Bank Nifty Outlook", "Desc #BANKNIFTY"),
+        ])
+        stats1 = fnd.new_transcript_stats()
+        stats2 = fnd.new_transcript_stats()
+        breaker = fnd.TranscriptCircuitBreaker(threshold=3)
+
+        fetch_calls = []
+
+        def fake_fetch(vid):
+            fetch_calls.append(vid)
+            return "", "error", "RequestBlocked" if vid != "v2" else "IpBlocked"
+
+        buf = io.StringIO()
+        with (
+            mock.patch.object(fnd, "get_uploads_playlist_id", return_value="pl_1"),
+            mock.patch.object(fnd, "fetch_video_transcript_with_status", side_effect=fake_fetch),
+            redirect_stdout(buf),
+        ):
+            vids1 = fnd.get_todays_videos(
+                ch1, "@ZeeBusiness", transcript_stats=stats1, circuit_breaker=breaker
+            )
+            vids2 = fnd.get_todays_videos(
+                ch2, "@CNBCAwaaz", transcript_stats=stats2, circuit_breaker=breaker
+            )
+
+        self.assertEqual(fetch_calls, ["v1", "v2", "v3"])
+        self.assertEqual(stats1["error"], 3)
+        self.assertEqual(stats1["skipped_circuit_open"], 1)
+        self.assertEqual(stats2["error"], 0)
+        self.assertEqual(stats2["skipped_circuit_open"], 1)
+        self.assertEqual(vids1[3]["transcript"], "")
+        self.assertEqual(vids1[3]["description"], "Desc #TCS")
+        self.assertEqual(vids2[0]["transcript"], "")
+        self.assertEqual(vids2[0]["description"], "Desc #BANKNIFTY")
+        self.assertEqual(buf.getvalue().count("circuit-breaker OPEN"), 1)
+
+    def test_normal_run_keeps_breaker_closed(self):
+        ch = self._fake_youtube([
+            ("v1", "Nifty Update", "Desc 1"),
+            ("v2", "Sensex Update", "Desc 2"),
+        ])
+        stats = fnd.new_transcript_stats()
+        breaker = fnd.TranscriptCircuitBreaker(threshold=3)
+
+        with (
+            mock.patch.object(fnd, "get_uploads_playlist_id", return_value="pl_ok"),
+            mock.patch.object(
+                fnd, "fetch_video_transcript_with_status", return_value=("some text", "ok", "")
+            ),
+        ):
+            vids = fnd.get_todays_videos(
+                ch, "@ETNow", transcript_stats=stats, circuit_breaker=breaker
+            )
+
+        self.assertFalse(breaker.is_open)
+        self.assertEqual(stats["ok"], 2)
+        self.assertEqual(stats["skipped_circuit_open"], 0)
+        self.assertEqual([v["transcript"] for v in vids], ["some text", "some text"])
 
 
 class TestGeminiRetryAndMerge(unittest.TestCase):

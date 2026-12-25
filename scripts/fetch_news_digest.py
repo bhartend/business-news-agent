@@ -1,8 +1,10 @@
 import datetime
 import json
 import os
+import re
 import smtplib
 import time
+from collections import Counter
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.utils import parsedate_to_datetime
@@ -37,9 +39,162 @@ RSS_FEEDS = {
 TRANSCRIPT_CHUNK_CHARS = 12000
 TRANSCRIPT_CHUNK_OVERLAP = 400
 VIDEO_BATCH_SIZE = 8
-GEMINI_CALL_PAUSE_SEC = 3
+GEMINI_CALL_PAUSE_SEC = 5
+GEMINI_MAX_BACKOFF_SEC = 60.0
 MAX_RSS_ITEMS_PER_FEED = 100
 MAX_SAMPLE_DATES = 3
+
+ASSET_CLASSES = (
+    "Indian Equity",
+    "Indian IPO",
+    "Index",
+    "Global Equity",
+    "Sector/ETF",
+    "Unlisted/Group",
+)
+ASSET_CLASS_LOOKUP = {label.lower(): label for label in ASSET_CLASSES}
+
+# Confirmed canonical ticker/company mappings (lowercased keys -> canonical display label).
+# Intentionally excludes unverified IPO names (e.g., Ujin Pharma, Appl Containers).
+ALIAS_MAP: dict[str, str] = {
+    "bel": "BEL",
+    "bharat electronics": "BEL",
+    "bharat electronics ltd": "BEL",
+    "bharat electronics limited": "BEL",
+    "bel (bharat electronics)": "BEL",
+    "bharat electronics (bel)": "BEL",
+    "bharat electronics limited (bel)": "BEL",
+    "sbi": "SBI",
+    "sbin": "SBI",
+    "state bank of india": "SBI",
+    "state bank of india (sbi)": "SBI",
+    "yes bank": "Yes Bank",
+    "yesbank": "Yes Bank",
+    "adanipower": "Adani Power",
+    "adani power": "Adani Power",
+    "adani power ltd": "Adani Power",
+    "sundaram clayton": "Sundaram-Clayton",
+    "sundaram-clayton": "Sundaram-Clayton",
+    "bondata engineering": "Bondada Engineering",
+    "bondada engineering": "Bondada Engineering",
+    "svatanra microfin": "Svatantra Microfin",
+    "svatanra": "Svatantra Microfin",
+    "svatantra": "Svatantra Microfin",
+    "svatantra microfin": "Svatantra Microfin",
+    "iif finance": "IIFL Finance",
+    "iifl finance": "IIFL Finance",
+}
+
+# Pre-LLM speech-to-text / ticker-spelling normalization (longest phrase first).
+STT_ALIAS_REPLACEMENTS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bbondata\s+engineering\b", re.I), "Bondada Engineering"),
+    (re.compile(r"\bsvatanra\s+microfin\b", re.I), "Svatantra Microfin"),
+    (re.compile(r"\bsvatanra\b(?!\s+microfin)", re.I), "Svatantra Microfin"),
+    (re.compile(r"\biif\s+finance\b", re.I), "IIFL Finance"),
+    (re.compile(r"\bsundaram\s+clayton\b", re.I), "Sundaram-Clayton"),
+    (re.compile(r"\badanipower\b", re.I), "Adani Power"),
+    (re.compile(r"\byesbank\b", re.I), "Yes Bank"),
+    (re.compile(r"\bSBIN\b"), "SBI"),
+]
+
+# Conservative fallback sets used only when the LLM omits or garbles asset_class.
+KNOWN_INDEX_NAMES = {
+    "nifty",
+    "nifty 50",
+    "nifty bank",
+    "bank nifty",
+    "sensex",
+    "gift nifty",
+    "india vix",
+    "nifty it",
+    "nifty midcap",
+    "nifty smallcap",
+    "dow jones",
+    "nasdaq",
+    "s&p 500",
+    "hang seng",
+    "nikkei",
+    "ftse",
+    "dax",
+    "kospi",
+}
+KNOWN_GLOBAL_NAMES = {
+    "apple",
+    "nvidia",
+    "intel",
+    "amd",
+    "meta",
+    "spacex",
+    "asml",
+    "broadcom",
+    "ibm",
+    "samsung",
+    "nissan",
+    "xerox",
+    "kodak",
+    "decathlon",
+    "ikea",
+    "h&m",
+    "flydubai",
+    "carlsberg",
+    "mp materials",
+    "microsoft",
+    "alphabet",
+    "google",
+    "amazon",
+    "tesla",
+    "tsmc",
+    "toyota",
+    "qualcomm",
+    "oracle",
+}
+KNOWN_SECTOR_NAMES = {
+    "psu banks",
+    "psu bank",
+    "it sector",
+    "pharma sector",
+    "auto sector",
+}
+
+# Light pre-filter to skip obvious non-market general news before fetching YouTube transcripts.
+# Only skips when NON_MARKET_TITLE_RE matches AND MARKET_KEEP_TITLE_RE does not.
+NON_MARKET_TITLE_RE = re.compile(
+    r"(?:"
+    r"\b(?:weather|snowfall|fog|rain(?:fall)?|imd alert|heatwave|earthquake|cyclone|pollution|aqi|"
+    r"election|elections|assembly poll|vidhan sabha|election commission|nda meeting|congress|bjp|aap|tmc|dmk|samajwadi|"
+    r"firing|murder|rape|robbery|theft|arrested|police|crime|encounter|traffic|blast|accident|"
+    r"t20i?|ipl|odi|test match|cricket|stadium|football|olympics|world cup|"
+    r"bollywood|trailer|movie|box office|web series|celebrity|bigg boss|entertainment|"
+    r"temple|school|annual function|festival|"
+    r"pakistan|afghanistan|bangladesh|roast|empty chair|obama|clint eastwood|"
+    r"rahul gandhi|amit shah|akhilesh|kejriwal|cm kamal yojana)\b"
+    r"|मौसम|बर्फबारी|बर्फ|कोहरे|कोहरा|बारिश|धुंध|प्रदूषण|"
+    r"चुनाव|गठबंधन|रैली|जन संवाद|सपा|कांग्रेस|बीजेपी|"
+    r"फायरिंग|हत्या|पुलिस|ट्रैफिक|हादसा|अपराध|चोरी|लूट|"
+    r"क्रिकेट|मैच|बॉलीवुड|सिनेमा|समारोह|मंदिर|दर्शन|स्कूल|"
+    r"पाकिस्तान|अफगानिस्तान|बांग्लादेश|हसीना|ढाका"
+    r")",
+    re.I,
+)
+
+MARKET_KEEP_TITLE_RE = re.compile(
+    r"(?:"
+    r"\b(?:stock|stocks|share|shares|market|markets|nifty|sensex|bank nifty|bse|nse|ipo|listing|"
+    r"earnings|q[1-4]|results|profit|revenue|margin|capex|order|dividend|buyback|split|bonus|"
+    r"target|stop[- ]?loss|buy|sell|hold|bull|bear|rally|crash|fall|fii|dii|f&o|btst|stbt|"
+    r"gdp|inflation|cpi|wpi|rbi|fed|rate cut|tariff|budget|tax|gst|ltcg|sebi|fdi|rupee|usd|"
+    r"crude|oil|gold|silver|copper|bond|yield|bank|banking|it sector|it stocks|pharma|auto|metal|power|defence|"
+    r"telecom|aviation|airline|steel|cement|realty|fmcg|infra|energy|solar|ev|ai|chip|semiconductor|"
+    r"brokerage|broker|dealer|dealing room|watchlist|buzzing|radar|outlook|picks|gems|chart|"
+    r"multibagger|valuation|portfolio|mutual fund|etf|amc|finance|financial|loan|credit|debt|merger|"
+    r"acquisition|export|import|fta|trade|manufacturing|startup|sector|economy|economic|reform|bill|"
+    r"business|company|corporate|ceo|cfo|md|management|interview|founder|promoter|invest|investor|"
+    r"coal|mining|mine|railway|defense|cyber|fraud|scam|ed|cbi|wealth|money)\b"
+    r"|शेयर|बाजार|निफ्टी|सेंसेक्स|बैंक निफ्टी|आईपीओ|कमाई|नतीजे|मुनाफा|निवेश|कारोबार|अर्थव्यवस्था|"
+    r"बजट|टैक्स|आरबीआई|रुपया|सोना|चांदी|कच्चा तेल|प्रॉपर्टी|डिफेंस|बैंक|कंपनी|बिजनेस|इकोनॉमी"
+    r")",
+    re.I,
+)
 
 IST = ZoneInfo("Asia/Kolkata")
 
@@ -100,8 +255,112 @@ def get_uploads_playlist_id(youtube, handle: str) -> str | None:
     return items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
 
 
-def get_video_transcript(video_id: str) -> str:
-    """Fetch full Hindi/English manual or auto-generated transcript; fallback gracefully."""
+def should_skip_transcript(title: str) -> bool:
+    """Return True for obvious non-market general news clips (politics/crime/weather/sports)."""
+    if not title:
+        return False
+    return bool(NON_MARKET_TITLE_RE.search(title) and not MARKET_KEEP_TITLE_RE.search(title))
+
+
+def normalize_transcript_aliases(text: str) -> str:
+    """Apply pre-LLM Hindi/Hinglish STT and ticker-spelling normalizations."""
+    if not text:
+        return ""
+    out = text
+    for pattern, replacement in STT_ALIAS_REPLACEMENTS:
+        out = pattern.sub(replacement, out)
+    return out
+
+
+def canonicalize_ticker(name: object) -> str:
+    """Map confirmed spelling/ticker variants to a single canonical display label."""
+    cleaned = " ".join(str(name or "").split()).strip()
+    if not cleaned:
+        return ""
+    return ALIAS_MAP.get(cleaned.lower(), cleaned)
+
+
+def normalize_speaker(value: object) -> str:
+    """Normalize anchor/panelist attribution, defaulting to 'N/A' when absent."""
+    cleaned = " ".join(str(value or "").split()).strip()
+    if not cleaned or cleaned.lower() in {"n/a", "na", "none", "null", "unknown", "unattributed"}:
+        return "N/A"
+    return cleaned
+
+
+def normalize_asset_class(value: object, ticker_name: str = "") -> str:
+    """Validate LLM asset_class against ASSET_CLASSES with conservative fallbacks."""
+    cleaned = " ".join(str(value or "").split()).strip()
+    if cleaned.lower() in ASSET_CLASS_LOOKUP:
+        return ASSET_CLASS_LOOKUP[cleaned.lower()]
+
+    tl = " ".join(str(ticker_name or "").split()).strip().lower()
+    if tl in KNOWN_INDEX_NAMES:
+        return "Index"
+    if tl in KNOWN_GLOBAL_NAMES:
+        return "Global Equity"
+    if tl in KNOWN_SECTOR_NAMES or tl.endswith(" etf"):
+        return "Sector/ETF"
+    if re.search(r"\bipo\b", tl):
+        return "Indian IPO"
+    return "Indian Equity"
+
+
+def _sanitize_error_text(raw: object, api_key: str = "", max_len: int = 240) -> str:
+    """Collapse whitespace, redact API keys/tokens, and truncate error text for logs."""
+    snippet = re.sub(r"\s+", " ", str(raw or "")).strip()
+    if api_key:
+        snippet = snippet.replace(api_key, "***")
+    snippet = re.sub(r"(key=)[^&\s\"']+", r"\1***", snippet, flags=re.I)
+    snippet = re.sub(r"AIza[A-Za-z0-9_-]{16,}", "***", snippet)
+    if len(snippet) > max_len:
+        snippet = snippet[: max_len - 3].rstrip() + "..."
+    return snippet
+
+
+def _parse_retry_delay_seconds(raw_error: str, max_delay: float = GEMINI_MAX_BACKOFF_SEC) -> float | None:
+    """Parse Gemini 429 retryDelay seconds from RPC error text, capped at max_delay."""
+    if not raw_error:
+        return None
+    for pat in (
+        r"retryDelay['\"]?\s*[:=]\s*['\"]?(\d+(?:\.\d+)?)s",
+        r"Please retry in\s+(\d+(?:\.\d+)?)s",
+    ):
+        match = re.search(pat, raw_error, re.I)
+        if match:
+            try:
+                delay = float(match.group(1))
+                if delay >= 0:
+                    return min(max_delay, delay + 1.0)
+            except ValueError:
+                continue
+    return None
+
+
+def new_transcript_stats() -> dict:
+    return {
+        "ok": 0,
+        "empty": 0,
+        "skipped_non_market": 0,
+        "error": 0,
+        "errors": Counter(),
+    }
+
+
+def format_transcript_stats(stats: dict) -> str:
+    base = (
+        f"ok={stats['ok']}, empty={stats['empty']}, "
+        f"skipped_non_market={stats['skipped_non_market']}, error={stats['error']}"
+    )
+    errors: Counter = stats.get("errors") or Counter()
+    if errors:
+        top = ", ".join(f"{name}={count}" for name, count in errors.most_common(5))
+        return f"{base} (errors: {top})"
+    return base
+
+
+def fetch_video_transcript_with_status(video_id: str) -> tuple[str, str, str]:
+    """Fetch Hindi/English manual or auto transcript and return (text, status, error_name)."""
     try:
         transcript_list = YouTubeTranscriptApi().list(video_id)
         try:
@@ -110,17 +369,35 @@ def get_video_transcript(video_id: str) -> str:
             transcript = next(iter(transcript_list))
         fetched = transcript.fetch()
         full_text = " ".join(chunk.text for chunk in fetched if getattr(chunk, "text", ""))
-        return " ".join(full_text.split())
-    except Exception:
+        cleaned = " ".join(full_text.split())
+        return (cleaned, "ok", "") if cleaned else ("", "empty", "")
+    except (AttributeError, TypeError) as api_exc:
+        # Fallback strictly for legacy youtube-transcript-api < 1.0 where .list() does not exist
+        if not hasattr(YouTubeTranscriptApi, "get_transcript"):
+            return "", "error", type(api_exc).__name__
         try:
             raw = YouTubeTranscriptApi.get_transcript(video_id, languages=["en", "hi", "en-IN"])
             full_text = " ".join(item.get("text", "") for item in raw)
-            return " ".join(full_text.split())
-        except Exception:
-            return ""
+            cleaned = " ".join(full_text.split())
+            return (cleaned, "ok", "") if cleaned else ("", "empty", "")
+        except Exception as exc:
+            return "", "error", type(exc).__name__
+    except Exception as exc:
+        return "", "error", type(exc).__name__
 
 
-def get_todays_videos(youtube, handle: str, seen_urls: set[str] | None = None) -> list[dict]:
+def get_video_transcript(video_id: str) -> str:
+    """Fetch full Hindi/English manual or auto-generated transcript; fallback gracefully."""
+    text, _, _ = fetch_video_transcript_with_status(video_id)
+    return text
+
+
+def get_todays_videos(
+    youtube,
+    handle: str,
+    seen_urls: set[str] | None = None,
+    transcript_stats: dict | None = None,
+) -> list[dict]:
     playlist_id = get_uploads_playlist_id(youtube, handle)
     if not playlist_id:
         print(f"Skipping {handle}: channel not found.")
@@ -171,7 +448,17 @@ def get_todays_videos(youtube, handle: str, seen_urls: set[str] | None = None) -
 
             title = snippet.get("title", "").strip()
             description = snippet.get("description", "").strip()
-            transcript_text = get_video_transcript(video_id)
+
+            if should_skip_transcript(title):
+                transcript_text = ""
+                if transcript_stats is not None:
+                    transcript_stats["skipped_non_market"] += 1
+            else:
+                transcript_text, tx_status, tx_error = fetch_video_transcript_with_status(video_id)
+                if transcript_stats is not None:
+                    transcript_stats[tx_status] += 1
+                    if tx_error:
+                        transcript_stats["errors"][tx_error] += 1
 
             videos.append({
                 "channel": handle,
@@ -286,7 +573,14 @@ def fetch_todays_rss_articles() -> list[dict]:
     return articles
 
 
-def generate_json_with_retry(client: genai.Client, prompt: str, attempts: int = 3) -> dict:
+def generate_json_with_retry(
+    client: genai.Client,
+    prompt: str,
+    attempts: int = 3,
+    api_key: str = "",
+    sleep_fn=time.sleep,
+) -> dict:
+    key = api_key or os.getenv("GEMINI_API_KEY", "")
     for attempt in range(1, attempts + 1):
         try:
             response = client.models.generate_content(
@@ -298,12 +592,18 @@ def generate_json_with_retry(client: genai.Client, prompt: str, attempts: int = 
                 raw_text = raw_text.strip("`").removeprefix("json").strip()
             return json.loads(raw_text)
         except Exception as exc:
+            raw_exc = str(exc)
+            sanitized = _sanitize_error_text(raw_exc, api_key=key)
             if attempt == attempts:
-                print(f"Gemini call failed after {attempts} attempts: {exc}")
+                print(f"Gemini call failed after {attempts} attempts: {sanitized}")
                 return {}
-            wait_sec = 5 * attempt
-            print(f"Gemini call failed (attempt {attempt}/{attempts}): {exc}. Retrying in {wait_sec}s...")
-            time.sleep(wait_sec)
+            parsed_delay = _parse_retry_delay_seconds(raw_exc) if "429" in raw_exc or "resource_exhausted" in raw_exc.lower() else None
+            wait_sec = parsed_delay if parsed_delay is not None else float(5 * attempt)
+            print(
+                f"Gemini call failed (attempt {attempt}/{attempts}): {sanitized}. "
+                f"Retrying in {wait_sec:.1f}s..."
+            )
+            sleep_fn(wait_sec)
     return {}
 
 
@@ -353,22 +653,30 @@ def build_video_batches(
 
 def extract_from_channel(client: genai.Client, handle: str, videos: list[dict]) -> dict:
     yt_block = "\n\n---\n\n".join(
-        f"Title: {v['title']} ({v['published_ist']}"
+        f"Title: {normalize_transcript_aliases(v['title'])} ({v['published_ist']}"
         f"{', ' + v['chunk_label'] if v.get('chunk_label') else ''})\n"
-        f"Description:\n{v['description']}\n"
-        f"Transcript:\n{v['transcript'] or '[No transcript available]'}"
+        f"Description:\n{normalize_transcript_aliases(v['description'])}\n"
+        f"Transcript:\n{normalize_transcript_aliases(v['transcript']) or '[No transcript available]'}"
         for v in videos
     )
 
     prompt = f"""
-You are a disciplined Indian equity research assistant. Extract EVERY stock, company, IPO, or sector ETF mentioned by {handle} on {TODAY_IST.isoformat()} (handle Hindi/Hinglish/English seamlessly).
+You are a disciplined Indian equity research assistant. Extract EVERY stock, company, IPO, index, or sector ETF mentioned by {handle} on {TODAY_IST.isoformat()} (handle Hindi/Hinglish/English seamlessly).
 
 RULES:
-1. Extract EVERY single stock, company, or index mentioned by any panelist, guest, or anchor—even brief mentions. Do NOT skip any.
+1. Extract EVERY single stock, company, IPO, or index mentioned by any panelist, guest, or anchor—even brief mentions. Do NOT skip any.
 2. Deduplicate only exact duplicate tickers within this channel.
 3. Classify `noise_vs_signal` strictly as:
    - "High Signal (fundamental catalyst)" for earnings, buybacks, capex, order wins, M&A, policy/regulatory changes, brokerage target revisions, IPO listings, or management shifts.
    - "Low Signal (intraday / anchor mention)" for chart/technical calls, intraday targets, stop-loss chatter, routine price moves, or brief passing anchor mentions.
+4. Populate `anchor_or_panelist` with the named anchor, guest, analyst, management executive, or brokerage if explicitly mentioned in the title/description/transcript, else "N/A".
+5. Classify `asset_class` strictly as one of:
+   - "Indian Equity" (NSE/BSE listed Indian stocks)
+   - "Indian IPO" (upcoming or newly listing Indian IPOs)
+   - "Index" (Nifty, Nifty 50, Bank Nifty, Sensex, Dow Jones, Nasdaq, S&P 500, etc.)
+   - "Global Equity" (foreign/non-Indian listed companies like Apple, Nvidia, ASML, Xerox, Kodak, etc.)
+   - "Sector/ETF" (sector buckets or ETFs like PSU Banks, Gold ETF, etc.)
+   - "Unlisted/Group" (private/unlisted companies, mutual funds/AMCs, or conglomerates without a specific listed ticker mentioned)
 
 === {handle} VIDEOS & TRANSCRIPTS ===
 {yt_block}
@@ -389,7 +697,9 @@ Return STRICT, valid JSON matching this schema (no markdown fences):
       "stance": "Buy / Sell / Hold / Watch",
       "target_or_levels": "Exact target/stop-loss if stated, else N/A",
       "rationale": "Brief reason given",
-      "noise_vs_signal": "High Signal (fundamental catalyst) / Low Signal (intraday / anchor mention)"
+      "noise_vs_signal": "High Signal (fundamental catalyst) / Low Signal (intraday / anchor mention)",
+      "anchor_or_panelist": "Named anchor/guest/analyst/brokerage/executive if stated, else N/A",
+      "asset_class": "Indian Equity | Indian IPO | Index | Global Equity | Sector/ETF | Unlisted/Group"
     }}
   ]
 }}
@@ -399,12 +709,12 @@ Return STRICT, valid JSON matching this schema (no markdown fences):
 
 def extract_from_rss(client: genai.Client, rss_articles: list[dict]) -> dict:
     rss_block = "\n".join(
-        f"- [{a['source']}] {a['title']} — {a['summary']}"
+        f"- [{a['source']}] {normalize_transcript_aliases(a['title'])} — {normalize_transcript_aliases(a['summary'])}"
         for a in rss_articles
     )
 
     prompt = f"""
-You are a disciplined Indian equity research assistant. Extract EVERY stock, company, IPO, or sector ETF and major macro/corporate catalyst from these market-news RSS items on {TODAY_IST.isoformat()}.
+You are a disciplined Indian equity research assistant. Extract EVERY stock, company, IPO, index, or sector ETF and major macro/corporate catalyst from these market-news RSS items on {TODAY_IST.isoformat()}.
 
 RULES:
 1. Extract EVERY single stock/company mentioned. Do NOT skip brief mentions.
@@ -412,6 +722,9 @@ RULES:
 3. Classify `noise_vs_signal` strictly as:
    - "High Signal (fundamental catalyst)"
    - "Low Signal (intraday / anchor mention)"
+4. Populate `anchor_or_panelist` with the named analyst, brokerage, or management executive if stated, else "N/A".
+5. Classify `asset_class` strictly as one of:
+   - "Indian Equity" | "Indian IPO" | "Index" | "Global Equity" | "Sector/ETF" | "Unlisted/Group"
 
 === MARKET NEWS RSS FEEDS ===
 {rss_block}
@@ -429,11 +742,13 @@ Return STRICT, valid JSON matching this schema (no markdown fences):
   "panelist_stock_mentions": [
     {{
       "ticker_or_company": "NSE symbol or exact company name",
-      "channel": "Exact RSS source name (e.g., LiveMint Markets, Moneycontrol Markets)",
+      "channel": "Exact RSS source name (e.g., LiveMint Markets, ET Markets)",
       "stance": "Buy / Sell / Hold / Watch",
       "target_or_levels": "Exact target/stop-loss if stated, else N/A",
       "rationale": "Brief reason given",
-      "noise_vs_signal": "High Signal (fundamental catalyst) / Low Signal (intraday / anchor mention)"
+      "noise_vs_signal": "High Signal (fundamental catalyst) / Low Signal (intraday / anchor mention)",
+      "anchor_or_panelist": "Named analyst/brokerage/executive if stated, else N/A",
+      "asset_class": "Indian Equity | Indian IPO | Index | Global Equity | Sector/ETF | Unlisted/Group"
     }}
   ]
 }}
@@ -455,13 +770,20 @@ def summarize_per_source(
 
     def _merge_results(mentions: list[dict], catalysts: list[dict], default_channel: str) -> None:
         for m in mentions:
-            key = (
-                str(m.get("ticker_or_company", "")).strip().lower(),
-                str(m.get("channel", default_channel)).strip().lower(),
-            )
-            if key[0] and key not in seen_mentions:
+            raw_ticker = m.get("ticker_or_company", "")
+            canonical_ticker = canonicalize_ticker(raw_ticker)
+            if not canonical_ticker:
+                continue
+            channel = str(m.get("channel", default_channel)).strip() or default_channel
+            key = (canonical_ticker.lower(), channel.lower())
+            if key not in seen_mentions:
                 seen_mentions.add(key)
-                all_mentions.append(m)
+                normalized = dict(m)
+                normalized["ticker_or_company"] = canonical_ticker
+                normalized["channel"] = channel
+                normalized["anchor_or_panelist"] = normalize_speaker(m.get("anchor_or_panelist"))
+                normalized["asset_class"] = normalize_asset_class(m.get("asset_class"), canonical_ticker)
+                all_mentions.append(normalized)
 
         for c in catalysts:
             h = str(c.get("headline", "")).strip().lower()
@@ -556,7 +878,8 @@ def send_email_digest(digest: dict) -> None:
     stocks_html = "".join(
         f"<tr><td><b>{s.get('ticker_or_company', '')}</b></td><td>{s.get('channel', '')}</td>"
         f"<td>{s.get('stance', '')}</td><td>{s.get('target_or_levels', 'N/A')}</td>"
-        f"<td>{s.get('rationale', '')}</td><td>{s.get('noise_vs_signal', '')}</td></tr>"
+        f"<td>{s.get('rationale', '')}</td><td>{s.get('noise_vs_signal', '')}</td>"
+        f"<td>{s.get('anchor_or_panelist', 'N/A')}</td><td>{s.get('asset_class', '')}</td></tr>"
         for s in (normalize_keys(item) for item in digest.get("panelist_stock_mentions", []))
     )
 
@@ -570,7 +893,7 @@ def send_email_digest(digest: dict) -> None:
       <h3>All Stock Mentions (Exhaustive — Noise vs. Signal)</h3>
       <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; font-size: 13px;">
         <tr style="background: #f2f2f2;">
-          <th>Stock</th><th>Source</th><th>Stance</th><th>Levels</th><th>Rationale</th><th>Signal</th>
+          <th>Stock</th><th>Source</th><th>Stance</th><th>Levels</th><th>Rationale</th><th>Signal</th><th>Anchor/Panelist</th><th>Asset Class</th>
         </tr>
         {stocks_html}
       </table>
@@ -602,8 +925,17 @@ def main() -> None:
     seen_video_urls: set[str] = set()
     total_videos = 0
     for handle in CHANNEL_HANDLES:
-        vids = get_todays_videos(youtube, handle, seen_urls=seen_video_urls)
-        print(f"{handle}: {len(vids)} video(s) found today.")
+        tx_stats = new_transcript_stats()
+        vids = get_todays_videos(
+            youtube,
+            handle,
+            seen_urls=seen_video_urls,
+            transcript_stats=tx_stats,
+        )
+        print(
+            f"{handle}: {len(vids)} video(s) found today | "
+            f"transcripts: {format_transcript_stats(tx_stats)}"
+        )
         videos_by_channel[handle] = vids
         total_videos += len(vids)
 

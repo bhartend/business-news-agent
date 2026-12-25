@@ -306,7 +306,7 @@ def main() -> None:
     gc = get_client()
     sh = retry_sheets_call(gc.open_by_key, os.environ["GOOGLE_SHEET_ID"])
 
-    # 1. Sync Stock_Mentions (1-2 write requests)
+    # 1. Sync Stock_Mentions (1-2 write requests); keep A:G frozen, append H:I
     ws_stocks = retry_sheets_call(sh.worksheet, "Stock_Mentions")
     stock_rows = [
         [
@@ -317,6 +317,8 @@ def main() -> None:
             s.get("target_or_levels", "N/A"),
             s.get("rationale", ""),
             s.get("noise_vs_signal", ""),
+            s.get("anchor_or_panelist") or "N/A",
+            s.get("asset_class", ""),
         ]
         for s in (normalize_keys(item) for item in digest.get("panelist_stock_mentions", []))
     ]
